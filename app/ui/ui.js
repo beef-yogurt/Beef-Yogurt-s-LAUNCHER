@@ -32,7 +32,7 @@ function draw() {
   Sound.theme((!going || going === 'clean') && mode !== 'shelf' && g.theme && !lost.has(g.id) ? 'art/' + g.theme : '');
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
   if (g.job && !g.installed) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
-  $('#wipe').hidden = !(mode === 'disc' && under && !going && canClean(g));
+  $('#wipe').hidden = !(mode === 'disc' && under && !going && canClean(g) && !washed.has(g.id)) /* once a disc is clean, the button is gone for good */;
   $('#say').textContent = status(); $('#say').classList.toggle('idle', WEB && !S.games.some(g => g.error || g.job || g.running) && S.checked && S.online); $('#auto').checked = S.set.auto; $('#self-label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
   const loaded = deck.disc && deck.on && !deck.open; $('#tip').textContent = going ? '' : note || (mode === 'open' && lost.has(g.id) ? `This disc is on the floor. ${WEB ? 'Refresh the page' : 'Press F5'} to get it back` : loaded && mode !== 'disc' ? 'Press Play on the player' : mode === 'disc' ? 'Drag the edge to turn it. Pull the middle to the player' : mode === 'open' ? g.state === 'soon' ? S.checked && S.online ? 'No disc yet. This one is coming soon' : 'No disc here' : deck.disc === g.id ? '' : 'Pull the disc by its middle, down to the player' : ''); if (mode === 'shelf' && !going && !turned && !$('#tip').textContent && S.games.length > 1) try { if (!localStorage.getItem('order')) tip('Hold a case to move it'); } catch { }
   const inside = S.all.find(x => x.id === deck.disc); deck.text = going && going !== 'clean' ? 'Loading' : note ? note : deck.open ? inside?.name || 'Open' : inside?.name || 'No disc'; document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === tab); });
@@ -131,7 +131,7 @@ function news(g) {
 }
 /** an update is shown once by itself. After that it waits behind the Update button */
 function announce() {
-  if (WEB || !S || S.set.auto || box.open || book.on() || going || mode !== 'shelf' || document.hidden) return; const g = S.games.find(g => { if (g.state !== 'update' || g.running) return false; try { return localStorage.getItem('told-' + g.id) !== g.build; } catch { return false; } }); if (!g) return;
+  if (WEB || !S || S.set.auto || box.open || give?.open || book.on() || going || mode !== 'shelf' || document.hidden) return; const g = S.games.find(g => { if (g.state !== 'update' || g.running) return false; try { return localStorage.getItem('told-' + g.id) !== g.build; } catch { return false; } }); if (!g) return;
   try { localStorage.setItem('told-' + g.id, g.build); } catch { } pick(S.games.indexOf(g)); news(g);
 }
 const book = (() => {
@@ -160,8 +160,17 @@ const book = (() => {
   return api;
 })();
 
+/** a click on the logo: ways to give the owner something. Only there when brand.json has a "donate" list */
+const give = $('#give'); if (give) {
+  $('#brand').addEventListener('click', () => { if (!going) give.showModal(); });
+  give.addEventListener('click', async e => {
+    if (e.target === give || e.target.closest('[value=no]')) return give.close(); const b = e.target.closest('[data-copy]'); if (!b) return; let ok = false;
+    try { await navigator.clipboard.writeText(b.dataset.copy); ok = true; } catch { const r = document.createRange(); r.selectNodeContents(give.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); ok = document.execCommand('copy'); }
+    b.textContent = ok ? 'Copied' : 'Select it above'; setTimeout(() => { b.textContent = 'Copy address'; }, 2000);
+  });
+}
 document.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
+  if (e.target.closest('#give, #brand')) return; const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.tab) return toTab(b.dataset.tab); if (b.dataset.win) return launcher.win(b.dataset.win); if (b.closest('dialog')) return box.close(b.value || 'no'); if (b.id === 'self') return launcher.do('restart'); if (b.id === 'app') return launcher.app(); if (b.id === 'hub') return page(document.body.dataset.repo); if (b.id === 'prev') return pick(sel - 1); if (b.id === 'next') return pick(sel + 1);
   const g = G(), a = b.dataset.act; if (!g || !a) return; if (a === 'fwd') return book.turn(1); if (a === 'back') return book.turn(-1); if (a === 'shut') return book.shut();
   if (a === 'open') return go('open'); if (a === 'close') return go('shelf'); if (a === 'take') return go('disc'); if (a === 'putback') return go('open'); if (a === 'read') return book.open(g); if (a === 'turn') { turned = !turned; return draw(); }
@@ -170,7 +179,7 @@ document.addEventListener('click', e => {
   if (['power', 'eject', 'start'].includes(a)) return press(a); if (a === 'clean') return void clean(g); if (a === 'play') return play(g); if (a === 'install') { mode = 'shelf'; turned = false; } launcher.do(a, g.id);
 });
 document.addEventListener('keydown', e => {
-  if (box.open || going) return; const k = e.key; if (book.on()) { if (k === 'ArrowRight') book.turn(1); else if (k === 'ArrowLeft') book.turn(-1); else if (k === 'Escape') book.shut(); else return; return e.preventDefault(); }
+  if (box.open || give?.open || going) return; const k = e.key; if (book.on()) { if (k === 'ArrowRight') book.turn(1); else if (k === 'ArrowLeft') book.turn(-1); else if (k === 'Escape') book.shut(); else return; return e.preventDefault(); }
   if (mode === 'shelf' && e.shiftKey && (k === 'ArrowRight' || k === 'ArrowLeft')) { nudge(k === 'ArrowRight' ? 1 : -1); return e.preventDefault(); }
   if (k.toLowerCase() === 'p' && !e.ctrlKey && !e.metaKey && G() && G().state !== 'soon') return void play(G());
   if (mode === 'open' && k.toLowerCase() === 'm' && G().manual.length) return book.open(G()); // for the keyboard: Enter goes step by step, M reads the manual, P does it all

@@ -3,7 +3,7 @@
 A launcher that shows someone's games and tools as disc cases on a shelf. It runs in the browser (GitHub Pages) and as an app for Windows, Mac and Linux. GitHub Actions builds and publishes everything after a push to `main`. The owner may be a beginner: short, plain answers.
 
 ## The two files that matter
-- `brand.json`: the owner's name, the shelf's title, the owner's sites (shown as icons beside the logo; the icons are in `tools/site-icons.json`), the repository. `node tools/brand.mjs` puts them everywhere else; the build runs it too.
+- `brand.json`: the owner's name, the shelf's title, the owner's sites (shown as icons in the top bar; the icons are in `tools/site-icons.json`), optionally `donate`, a list of `{ "url": "https://…" }` and `{ "lightning": "name@wallet" }` that opens from the logo (only payment names the owner confirmed), the repository. `node tools/brand.mjs` puts them everywhere else; the build runs it too.
 - `games.json`: everything on the shelf, in order. Fields: `docs/add-a-game.md`. A pushed `games.json` reaches every installed launcher within ten minutes, without a new version.
 
 ## Jobs you'll be asked to do
