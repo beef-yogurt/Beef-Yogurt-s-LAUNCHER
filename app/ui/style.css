@@ -22,6 +22,7 @@ button:focus-visible { outline: 2px dotted #000; outline-offset: -9px; }
 main { position: relative; flex: 1; min-height: 0; margin: 10px 8px 0; border: 3px solid; border-color: var(--in); background: #1b0638; overflow: hidden; }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 #stage { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#stage[hidden], #flat[hidden] { display: none; } #flat { position: absolute; left: 0; right: 0; top: 7%; height: 86%; max-width: 80%; margin: auto; object-fit: contain; } /* a computer without 3D graphics sees the cover alone */
 #stage:focus-visible { outline: 2px dotted #fff; outline-offset: -8px; }
 #tip { position: absolute; left: 0; right: 0; top: 12px; text-align: center; color: #fff; text-shadow: 2px 2px 0 #000; pointer-events: none; }
 .side { position: absolute; top: calc(50% - 38px); width: 46px; height: 76px; padding: 0; display: grid; place-items: center; }

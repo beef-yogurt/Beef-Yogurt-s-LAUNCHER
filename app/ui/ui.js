@@ -4,7 +4,7 @@ const mb = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round
 const day = d => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString(undefined, { month: 'long', day: 'numeric' }); };
 const pct = g => g.job.phase === 'unpack' ? 100 : Math.min(100, Math.floor(100 * g.job.got / g.job.total));
 const btn = (act, text, cls = '') => `<button data-act="${act}" class="${cls}">${text}</button>`, off = text => `<button class="go" disabled>${text}</button>`, G = () => S?.games[sel];
-try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); }
+try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
 
 /** what the big button does right now */
 function big(g) {
@@ -32,6 +32,7 @@ function draw() {
   if (g.job) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
   $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('footer label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
   $('#tip').textContent = going ? '' : mode === 'disc' ? 'Drag the disc to turn it' : mode === 'open' ? g.manual.length ? 'Click the manual to read it, or the disc to pick it up' : 'Click the disc to pick it up' : ''; $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case`);
+  if (!shelf) { $('#flat').src = 'art/' + g.art; $('#flat').alt = g.name; $('#tip').textContent = ''; }
   shelf?.set({ sel, turned, job: S.games.findIndex(g => g.job), ...(going ? {} : { mode }) });
 }
 function pick(i) { if (going || !S || i < 0 || i >= S.games.length) return; if (i !== sel) turned = false; sel = i; try { localStorage.setItem('at', G().id); } catch { } draw(); }
