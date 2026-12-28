@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Battle Chess</title>
+<link rel="icon" href="icon.png">
+<style>html,body{margin:0;height:100%;background:#070912;color:#e8e2d0;font:600 17px system-ui,sans-serif}body{display:grid;place-items:center;text-align:center}img{width:min(56vw,300px);display:block;margin:0 auto 22px}#bar{width:min(70vw,320px);height:6px;background:#232739;margin:14px auto 0}#bar i{display:block;height:100%;width:0;background:#c3202c}</style>
+</head>
+<body><main><img src="logo.png" alt="Battle Chess"><div id="say">Loading</div><div id="bar"><i></i></div></main>
+<script>
+(async () => {
+  const say = document.getElementById('say'), bar = document.querySelector('#bar i');
+  try {
+    const r = await fetch('game.dat'); if (!r.ok) throw new Error('download ' + r.status);
+    const total = +r.headers.get('content-length') || 8448528, parts = []; let got = 0;
+    for (const s = r.body.getReader();;) { const { done, value } = await s.read(); if (done) break; parts.push(value); got += value.length; bar.style.width = Math.min(100, got / total * 100) + '%'; }
+    const all = new Uint8Array(await new Blob(parts).arrayBuffer()), key = Uint8Array.from('2c9c6b47ba3ed30704673042e529ba8049d9104cc743e3c9dbb2e7f6504e718e'.match(/../g), x => parseInt(x, 16));
+    const zip = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: all.subarray(0, 16) }, await crypto.subtle.importKey('raw', key, 'AES-CBC', false, ['decrypt']), all.subarray(16));
+    const raw = new Uint8Array(await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), v = new DataView(raw.buffer), f = {}, t = new TextDecoder();
+    for (let i = 0; i < raw.length;) { const n = v.getUint32(i), l = v.getUint32(i + 4); f[t.decode(raw.subarray(i + 8, i + 8 + n))] = raw.subarray(i + 8 + n, i + 8 + n + l); i += 8 + n + l; }
+    let page = t.decode(f['index.html']); for (const n in f) if (n.endsWith('.js')) { const u = URL.createObjectURL(new Blob([f[n]], { type: 'text/javascript' })); page = page.replace(n, () => u); }
+    document.open(); document.write(page); document.close();
+  } catch (e) { say.textContent = 'The game could not start. Check your connection, then reload the page.'; console.error(e); }
+})();
+</script>
+</body>
+</html>

@@ -32,7 +32,7 @@ On a computer, the app downloads the newest version of every project for you. On
 - **Fair Line** is casual 3D golf: 33 courses, a cart to drive, and up to six players.
 - **Civic EG** is one real 1994 Civic in 3D, down to the washers. Pull it apart and learn to fix it.
 - **StreamSim** is a simulated audience, for practicing streaming.
-- **Battle Chess** is full chess with living statues that fight over every capture. Coming soon.
+- **Battle Chess** is full chess with living statues that fight over every capture. Alone, or against a friend with a join code.
 
 ## Play
 

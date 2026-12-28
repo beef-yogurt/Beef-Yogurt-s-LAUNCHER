@@ -1,0 +1,7 @@
+[
+ { "version": "3.0.0", "date": "2026-12-28", "title": "New armies, and battles with a friend",
+   "notes": ["All ten armies are sculpted again, with faces, armor and joints that move.", "Every piece has two finishers and takes turns between them.", "Play a friend with a five-letter code. You set up the battle together, and it starts when you both accept.", "77 new sounds, and theme music."],
+   "clips": [["packages/news/battle-chess/queen.webp", "A queen takes a bishop"], ["packages/news/battle-chess/king.webp", "A king takes a knight"], ["packages/news/battle-chess/knight.webp", "A knight takes a pawn"]] },
+ { "version": "2.1.0", "date": "2026-12-28", "title": "Theme music", "notes": ["Music before the first move and after the last one."] },
+ { "version": "2.0.0", "date": "2026-12-27", "title": "Living statues", "notes": ["Captures are fought out in the Pit.", "New: the Statues, the Gothic Hall, and an easier first opponent."] }
+]

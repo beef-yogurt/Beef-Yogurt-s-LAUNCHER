@@ -1,7 +1,7 @@
 # Puts the browser version of the shelf on GitHub Pages, with every project that has "pack" in games.json inside. Runs after every change here and every hour.
 name: Browser version
 on:
-  push: { branches: [main], paths: ['app/ui/**', 'app/config.cjs', 'scene/**', 'web/**', 'art/**', 'games.json', 'brand.json', 'tools/**', 'docs/launcher.jpg', '.github/workflows/web.yml'] }
+  push: { branches: [main], paths: ['app/ui/**', 'app/config.cjs', 'scene/**', 'web/**', 'art/**', 'games.json', 'brand.json', 'tools/**', 'packages/**', 'docs/launcher.jpg', '.github/workflows/web.yml'] }
   schedule: [{ cron: '47 * * * *' }]
   workflow_dispatch:
 permissions: { contents: read, pages: write, id-token: write }
@@ -16,7 +16,9 @@ jobs:
         with: { node-version: 22 }
       - name: Get the projects that have no server of their own
         run: for id in $(node tools/pack-project.mjs --list); do node tools/pack-project.mjs "$id" "/tmp/out/$id"; done
-      - run: node tools/build-web.mjs site $(for id in $(node tools/pack-project.mjs --list); do echo "$id=/tmp/out/$id"; done)
+      - name: Pack the finished games that are kept in packages/
+        run: for id in $(ls packages 2>/dev/null | grep -v '^news$'); do mkdir -p "/tmp/out/$id"; cp -r "packages/$id/." "/tmp/out/$id/"; node tools/pack-for-launcher.mjs "--id=$id" "--folder=/tmp/out/$id" "--version=$(jq -r '.[0].version' "packages/news/$id/news.json")" "--notes=packages/news/$id/news.json"; done
+      - run: node tools/build-web.mjs site $(for id in $(ls /tmp/out 2>/dev/null); do echo "$id=/tmp/out/$id"; done)
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

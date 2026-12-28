@@ -2,7 +2,7 @@
 
 The launcher itself is free to use, change and share under the [MIT license](LICENSE).
 
-**These stay Beef Yogurt's and are not part of that license:** the Beef Yogurt name and logo (`app/ui/logo.svg`, `app/ui/logo-wide.svg`, `docs/brand`), everything in `art/` (pictures, themes and voice recordings of his projects), the words in `games.json`, and the pictures in `docs/`. The **Make it mine** button takes them out of your copy.
+**These stay Beef Yogurt's and are not part of that license:** the Beef Yogurt name and logo (`app/ui/logo.svg`, `app/ui/logo-wide.svg`, `docs/brand`), everything in `art/` (pictures, themes and voice recordings of his projects), the finished games in `packages/`, the words in `games.json`, and the pictures in `docs/`. The **Make it mine** button takes them out of your copy.
 
 | Part | From | License |
 |---|---|---|
