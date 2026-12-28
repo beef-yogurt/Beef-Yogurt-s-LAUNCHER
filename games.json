@@ -674,6 +674,215 @@
      ]
     }
    ]
+  },
+  {
+   "id": "battle-chess",
+   "name": "Battle Chess",
+   "art": "battle-chess.jpg",
+   "logo": "bch-logo.png",
+   "type": "condensed",
+   "color": "#5a1a22",
+   "disc": "bch-disc.jpg",
+   "back": {
+    "title": "Every capture is a fight.",
+    "text": "Full chess with living statues. Take a piece and the two of them settle it in the Pit, until one is rubble.",
+    "pics": [
+     "bch-board.jpg",
+     "bch-rook.jpg",
+     "bch-army.jpg"
+    ],
+    "points": [
+     "Ten armies, eleven places to play",
+     "An opponent that grows with you",
+     "Nine battles in the campaign",
+     "Alone or two players, mouse or touch"
+    ]
+   },
+   "manual": [
+    {
+     "title": "How it plays",
+     "pic": "bch-board.jpg",
+     "text": [
+      "It's chess, with every rule you know. The difference is what happens when you take something.",
+      "New to chess? Start anyway. The first opponents miss a lot, and each win brings a slightly sharper one."
+     ]
+    },
+    {
+     "title": "Controls",
+     "keys": [
+      [
+       "Drag a piece",
+       "Move it"
+      ],
+      [
+       "Click, click",
+       "Pick a piece, then a square"
+      ],
+      [
+       "Drag the board",
+       "Look around"
+      ],
+      [
+       "Mouse wheel",
+       "Zoom"
+      ],
+      [
+       "H",
+       "Hint"
+      ],
+      [
+       "U",
+       "Undo"
+      ],
+      [
+       "F",
+       "Flip the board"
+      ],
+      [
+       "T",
+       "Flat 2D view"
+      ],
+      [
+       "R",
+       "Replay the battle"
+      ],
+      [
+       "N",
+       "New battle"
+      ],
+      [
+       "S",
+       "Settings"
+      ]
+     ]
+    },
+    {
+     "title": "Reading the dots",
+     "list": [
+      [
+       "Blue dot",
+       "A safe square."
+      ],
+      [
+       "Red ring",
+       "A piece you can take."
+      ],
+      [
+       "Red dot with !",
+       "You can go there, but you'll be taken. The piece will tell you what it thinks of that."
+      ]
+     ]
+    },
+    {
+     "title": "How they kill",
+     "pic": "bch-knight.jpg",
+     "list": [
+      [
+       "Pawn",
+       "Runs them through and throws them."
+      ],
+      [
+       "Knight",
+       "One cut, then a pause."
+      ],
+      [
+       "Bishop",
+       "Lightning, from the inside out."
+      ],
+      [
+       "Rook",
+       "One shot from across the arena."
+      ],
+      [
+       "Queen",
+       "Two arms, then an X."
+      ],
+      [
+       "King",
+       "Splits them crown to base."
+      ]
+     ]
+    },
+    {
+     "title": "The armies",
+     "pic": "bch-army.jpg",
+     "text": [
+      "Statues, Knights, Legion, Arcanists, Celestials, Slimes, Rust Bots, Bone Undead and Wraiths. The Golems join once you've won enough of the campaign.",
+      "Each side picks its own army and two colors."
+     ]
+    },
+    {
+     "title": "Your opponent",
+     "list": [
+      [
+       "The Commander",
+       "Balanced. No weaknesses."
+      ],
+      [
+       "Baron Bloodrush",
+       "Attacks, whatever it costs."
+      ],
+      [
+       "Mother Bastion",
+       "Keeps the king safe above all."
+      ],
+      [
+       "The Jester",
+       "Sets traps and offers gifts."
+      ],
+      [
+       "The Accountant",
+       "Squeezes until you break."
+      ]
+     ]
+    },
+    {
+     "title": "Other ways to play",
+     "list": [
+      [
+       "Campaign",
+       "Nine battles and puzzles that unlock an army and two places."
+      ],
+      [
+       "Chess960",
+       "The back row is shuffled."
+      ],
+      [
+       "Horde",
+       "Your army against 36 pawns."
+      ],
+      [
+       "King of the Hill",
+       "Walk your king to the center and win."
+      ]
+     ]
+    },
+    {
+     "title": "Places",
+     "maps": [
+      [
+       "Gothic Hall",
+       "bch-hall.jpg"
+      ],
+      [
+       "Volcano",
+       "bch-volcano.jpg"
+      ],
+      [
+       "Sunken Atlantis",
+       "bch-ocean.jpg"
+      ],
+      [
+       "Frozen Peak",
+       "bch-snow.jpg"
+      ],
+      [
+       "Enchanted Forest",
+       "bch-forest.jpg"
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

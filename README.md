@@ -27,6 +27,7 @@ On a computer, the app downloads the newest version of every project for you. On
 - **Trigger Line** is an easygoing arcade shooter that teaches you where to aim, alone with bots or online with friends.
 - **Civic EG** is one real 1994 Civic in 3D, down to the washers. Pull it apart and learn to fix it.
 - **StreamSim** is a simulated audience, for practicing streaming.
+- **Battle Chess** is full chess with living statues that fight over every capture. Coming soon.
 
 ## Read the manual
 
