@@ -11,7 +11,7 @@ This is the original, so never run `make-mine` here. One shelf with all of beef-
 - When the owner makes a **new project**, add it with a cover, disc, back, first-made date, disc etching, theme and manual of its own: `docs/add-a-game.md`. A pushed `games.json` reaches every launcher within ten minutes.
 
 ## Rules
-- Battle Chess: the finished, sealed game is in `packages/battle-chess` (made in `Battle-Chess-Source` with `npm run seal`, then copy `dist-web`), its update notes in `packages/news/battle-chess`. `web.yml` puts it on the website, and the apps download it from there. It gets its `github` link (`beef-yogurt/Battle-Chess`) in `games.json` once that repository is public. Before that the link leads nowhere.
+- Battle Chess: the finished, sealed game is in `packages/battle-chess` (made in `Battle-Chess-Source` with `npm run seal`, then copy `dist-web`), its update notes in `packages/news/battle-chess`. `web.yml` puts it on the website, and the apps download it from there. Its public page is `beef-yogurt/Battle-Chess`.
 - Order on the shelf, from the owner: Break Cover, Trigger Line, Fair Line, Battle Chess, Civic EG, StreamSim.
 - This repository is public. Never put code, builds or files of Break Cover or Trigger Line here, only pictures and theme music. Never the Android signing key.
 - The code is open source (MIT), the owner's logo, art, themes and voices are not: `CREDITS.md`. Everything tied to the owner goes in `brand.json` or `games.json`, never in the code, so other people's copies stay clean.
