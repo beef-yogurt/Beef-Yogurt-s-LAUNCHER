@@ -45,7 +45,7 @@ function arrange(games) {
 function reorder({ ids, id }) { try { localStorage.setItem('order', JSON.stringify(ids)); } catch { } S = { ...S, games: ids.map(x => S.games.find(g => g.id === x)).filter(Boolean) }; turned = false; sel = ids.indexOf(id); draw(); }
 function nudge(d) { const ids = S.games.map(g => g.id), id = ids[sel], to = sel + d; if (to < 0 || to >= ids.length) return; ids.splice(sel, 1); ids.splice(to, 0, id); reorder({ ids, id }); }
 function pick(i) { if (going || !S || i < 0 || i >= S.games.length) return; if (i !== sel) turned = false; sel = i; try { localStorage.setItem('at', G().id); } catch { } draw(); }
-const go = m => { if (going) return; if (m === 'open' && mode === 'shelf') Sound.play('case-open'); mode = m; if (m !== 'shelf') turned = false; draw(); };
+const go = m => { if (going) return; if (m === 'open' && mode === 'shelf') Sound.play('case-open', .28); if (m === 'disc') Sound.play('disc-out', .6); mode = m; if (m !== 'shelf') turned = false; draw(); };
 /** a click on something in the scene */
 function touch(h) {
   if (going) return; if (mode === 'disc') { if (h?.act !== 'disc') go('open'); return; } if (!h) return mode === 'open' ? go('shelf') : undefined;
@@ -57,7 +57,7 @@ async function play(g) {
   if (going) return; if (WEB) launcher.warm?.(g); if (g.running) return launcher.do('play', g.id); going = true; draw();
   try {
     if (g.job || !await launcher.do('fresh', g.id)) return; const id = g.id, calm = !shelf || shelf.still(); if (calm) return void await launcher.do('play', id);
-    if (mode === 'shelf') { Sound.play('case-open'); shelf.set({ mode: 'open' }); await wait(420); } if (mode !== 'disc') { shelf.set({ mode: 'disc' }); await wait(620); }
+    if (mode === 'shelf') { Sound.play('case-open', .28); shelf.set({ mode: 'open' }); await wait(420); } if (mode !== 'disc') { Sound.play('disc-out', .6); shelf.set({ mode: 'disc' }); await wait(620); }
     let done; const end = new Promise(r => done = r); shelf.insert([{ at: .22, f: () => Sound.play('tray-open') }, { at: 1.5, f: () => Sound.play('tray-close') }, { at: 2.45, f: () => Sound.play('load', .8) }, { at: 3.35, f: () => Rain.start(g.name) }, { at: 3.7, f: () => done(launcher.do('play', id)) }]); setTimeout(() => done(launcher.do('play', id)), 7500); await end; await wait(700);
   } finally { if (WEB) await wait(4000); Sound.hush(); going = false; mode = 'shelf'; Rain.stop(); shelf?.reset(); draw(); }
 }
@@ -83,10 +83,10 @@ const book = (() => {
   return {
     open(g) {
       const list = [...g.manual]; if (list.length % 2) list.push({ title: 'Notes', pic: '', text: [], keys: [], list: [], maps: [] }); const f = [`<div class="page r front">${g.art ? `<img src="${src(g.art)}" alt="">` : ''}<b class="${g.type}">${g.logo ? `<img src="${src(g.logo)}" alt="${esc(g.name)}">` : esc(g.name)}</b><i>Game manual</i></div>`, ...list.map((p, i) => `<div class="page ${i % 2 ? 'r' : 'l'}">${inner(p, i + 1)}</div>`), `<div class="page l front">${g.disc ? `<img src="${src(g.disc)}" alt="">` : ''}<i>Beef Yogurt's Vibe Projects</i></div>`];
-      el.style.setProperty('--c', g.color); n = f.length / 2; clearTimeout(gone); P.innerHTML = Array.from({ length: n }, (_, i) => `<div class="leaf">${f[i * 2]}${f[i * 2 + 1]}</div>`).join(''); at = one = 0; back = document.activeElement; el.hidden = false; show(); el.querySelector('[data-act=fwd]').focus(); const lift = shelf && !shelf.still(); if (!lift) { el.classList.remove('wait'); setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 350); return; }
+      el.style.setProperty('--c', g.color); n = f.length / 2; clearTimeout(gone); P.innerHTML = Array.from({ length: n }, (_, i) => `<div class="leaf">${f[i * 2]}${f[i * 2 + 1]}</div>`).join(''); at = one = 0; back = document.activeElement; el.classList.remove('gone'); el.classList.toggle('wait', !!shelf && !shelf.still()); /* before it shows, or the dark backdrop flashes */ el.hidden = false; show(); el.querySelector('[data-act=fwd]').focus(); const lift = shelf && !shelf.still(); if (!lift) { el.classList.remove('wait'); setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 350); return; }
       // the manual in the case comes out and up to where the pages are, then they take over
-      el.classList.add('wait'); const a = P.getBoundingClientRect(), b = $('#stage').getBoundingClientRect(), page = P.children[0].getBoundingClientRect(); shelf.set({ reading: { h: page.height, x: (innerWidth / 2) - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2) } }); gone = setTimeout(() => { el.classList.remove('wait'); gone = setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 260); }, 850);
-    }, turn, shut() { clearTimeout(gone); const end = () => { el.hidden = true; el.classList.remove('wait'); P.innerHTML = ''; back?.focus?.(); }; if (!shelf || shelf.still()) return end(); const w = el.classList.contains('wait'); at = one = 0; show(); gone = setTimeout(() => { shelf.set({ reading: null }); end(); }, w ? 0 : 520); }, on: () => !el.hidden, fit() { if (!el.hidden) show(); },
+      const a = P.getBoundingClientRect(), b = $('#stage').getBoundingClientRect(), page = P.children[0].getBoundingClientRect(); shelf.set({ reading: { h: page.height, x: (innerWidth / 2) - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2) } }); gone = setTimeout(() => { el.classList.remove('wait'); gone = setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 260); }, 850);
+    }, turn, shut() { clearTimeout(gone); const end = () => { el.hidden = true; el.classList.remove('wait', 'gone'); P.innerHTML = ''; back?.focus?.(); }; if (!shelf || shelf.still()) return end(); const w = el.classList.contains('wait'); at = one = 0; show(); gone = setTimeout(() => { shelf.set({ reading: null }); if (w) return end(); el.classList.add('gone'); gone = setTimeout(end, 240); }, w ? 0 : 520); }, on: () => !el.hidden, fit() { if (!el.hidden) show(); },
   };
 })();
 
