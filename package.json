@@ -4,14 +4,14 @@
   "version": "1.0.0",
   "private": true,
   "description": "Download, play and update every Beef Yogurt game from one place",
-  "author": "Beef Yogurt",
+  "author": "Beef Yogurt <25575209+beef-yogurt@users.noreply.github.com>",
   "homepage": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER",
   "main": "app/main.cjs",
   "scripts": {
     "start": "npm run scene && electron .",
     "scene": "esbuild scene/scene.js --bundle --minify --format=iife --global-name=Shelf --outfile=app/ui/scene.js",
     "test": "node --test test/library.test.cjs",
-    "dist": "electron-builder --win --publish never"
+    "dist": "electron-builder --publish never"
   },
   "dependencies": {
     "electron-updater": "^6.8.11",
@@ -41,7 +41,14 @@
       ]
     },
     "linux": {
-      "target": "dir"
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "executableName": "beef-yogurts-vibe-projects",
+      "synopsis": "All of Beef Yogurt's projects on one shelf",
+      "artifactName": "Beef-Yogurts-Vibe-Projects-Linux.${ext}"
     },
     "nsis": {
       "oneClick": true,
@@ -51,7 +58,25 @@
     },
     "electronLanguages": [
       "en-US"
-    ]
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "category": "public.app-category.games",
+      "artifactName": "Beef-Yogurts-Vibe-Projects-Mac.${ext}",
+      "extendInfo": {
+        "NSCameraUsageDescription": "StreamSim shows your camera on your practice stream.",
+        "NSMicrophoneUsageDescription": "StreamSim listens so its chat can react to you."
+      }
+    }
   },
   "devDependencies": {
     "@fontsource-variable/big-shoulders-stencil": "^6.0.1",

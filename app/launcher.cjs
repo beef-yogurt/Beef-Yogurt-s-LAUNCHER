@@ -16,7 +16,9 @@ module.exports = () => {
   const keep = () => { try { fs.writeFileSync(setFile, JSON.stringify(set)); } catch { /* not important */ } }, skip = (id, yes) => { set.skip = set.skip.filter(x => x !== id); if (yes) set.skip.push(id); keep(); };
   /** new games arrive by themselves, one after another, unless the player stopped or removed them. Updates only do when the box is ticked */
   let queue = Promise.resolve(); const get = id => { queue = queue.then(() => lib.jobs[id] || (lib.have[id] ? !set.auto || !lib.stale(id) : set.skip.includes(id)) ? null : lib.install(id)).catch(() => { }); };
-  async function look() { await lib.check(); for (const g of lib.games) if (lib.latest[g.id] && !lib.errors[g.id]) get(g.id); up?.checkForUpdates().catch(() => { }); }
+  async function look() { await lib.check(); for (const g of lib.games) if (lib.latest[g.id] && !lib.errors[g.id]) get(g.id); up?.checkForUpdates().catch(() => { }); if (app.isPackaged && process.platform === 'darwin' && !self) newer(); }
+  /** a Mac only lets paid, signed apps replace themselves, so there the launcher just says that a new one is out. The games still update by themselves */
+  const newer = () => net.fetch(conf.page + '/download/latest-mac.yml').then(r => r.ok ? r.text() : '').then(t => { const v = /^version: (\d+)\.(\d+)\.(\d+)\s*$/m.exec(t); if (!v) return; const [a, b] = [v.slice(1), app.getVersion().split('.')].map(x => x.reduce((n, d) => n * 1e5 + +d, 0)); if (a > b) { self = 'page'; push(); } }).catch(() => { });
   /** the newest build before playing, but never keep anyone waiting on a bad connection. The disc hangs over the drive meanwhile */
   async function fresh(id) { if (!lib.have[id]) return false; if (!lib.running(id)) { await Promise.race([lib.check(), new Promise(r => setTimeout(r, 3000))]); if (set.auto && lib.stale(id)) await lib.install(id); else if (lib.jobs[id]) await lib.jobs[id].done; } return !!lib.have[id]; }
   async function play(id) {
@@ -24,7 +26,7 @@ module.exports = () => {
     try {
       if (!lib.have[id]) return; lib.played(id);
       const args = app.isPackaged ? [] : [here, ...process.argv.slice(1).filter(a => /^--(no-sandbox|use-angle=|enable-unsafe-swiftshader|ignore-gpu-blocklist)/.test(a))], env = { ...process.env }; delete env.ELECTRON_RUN_AS_NODE;
-      const k = spawn(process.execPath, [...args, '--play=' + id], { detached: true, stdio: 'ignore', env }); k.unref(); kids[id] = k;
+      const k = spawn(app.isPackaged && process.env.APPIMAGE || process.execPath, [...args, '--play=' + id], { detached: true, stdio: 'ignore', env }); k.unref(); kids[id] = k;
       k.on('error', () => { lib.errors[id] = 'The game couldn\'t be started. Remove it and install it again.'; push(); });
       k.on('exit', () => { delete kids[id]; lib.tidy(id); push(); if (win && !win.isDestroyed() && !Object.keys(kids).length && win.isMinimized()) win.restore(); });
       for (let i = 0; i < 80 && !lib.shown(id) && kids[id]; i++) await new Promise(r => setTimeout(r, 200)); await new Promise(r => setTimeout(r, 350));
@@ -35,7 +37,7 @@ module.exports = () => {
   ipcMain.handle('state', view);
   ipcMain.handle('do', async (e, what, id) => {
     if (what === 'check') return look(); if (what === 'auto') { set.auto = !!id; keep(); push(); if (set.auto) look(); return; }
-    if (what === 'restart' && self === 'ready') { up.quitAndInstall(true, true); return; }
+    if (what === 'restart' && self === 'page') return void shell.openExternal(conf.page); if (what === 'restart' && self === 'ready') { up.quitAndInstall(true, true); return; }
     if (!known(id)) return;
     if (what === 'install') { if (!lib.have[id]) skip(id, false); return void lib.install(id); } if (what === 'cancel') { if (!lib.have[id]) skip(id, true); return lib.cancel(id); } if (what === 'fresh') return fresh(id); if (what === 'play') return play(id); if (what === 'remove') { skip(id, true); return lib.remove(id); }
   });
@@ -58,13 +60,13 @@ module.exports = () => {
       }
       const f = path.join(UI, path.normalize('/' + (p || 'index.html'))); return f.startsWith(UI + path.sep) ? net.fetch(pathToFileURL(f).toString()) : new Response('', { status: 404 });
     });
-    Menu.setApplicationMenu(null);
+    Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }, { label: 'Window', submenu: [{ role: 'minimize' }, { role: 'togglefullscreen' }] }]) : null); // a Mac needs its menu for Quit, copy and paste
     win = new BrowserWindow({ width: 1180, height: 720, minWidth: 860, minHeight: 560, backgroundColor: '#c3c3c3', show: false, title: 'Beef Yogurt\'s Vibe Projects', icon: path.join(UI, 'icon.png'), frame: false, webPreferences: { preload: path.join(__dirname, 'preload.cjs') } });
     win.once('ready-to-show', () => win.show()); win.on('closed', () => { win = null; });
     win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
     win.webContents.on('will-navigate', e => e.preventDefault());
     win.loadURL('launcher://ui/index.html');
-    if (app.isPackaged) { up = require('electron-updater').autoUpdater; up.autoDownload = true; up.on('update-downloaded', () => { self = 'ready'; push(); }); up.on('error', () => { }); }
+    if (app.isPackaged && process.platform !== 'darwin') { up = require('electron-updater').autoUpdater; up.autoDownload = true; if (process.platform === 'linux' && !process.env.APPIMAGE) up.autoInstallOnAppQuit = false; /* that one asks for a password, so only when the button is pressed */ up.on('update-downloaded', () => { self = 'ready'; push(); }); up.on('error', () => { }); }
     look(); setInterval(look, 10 * 60e3); let last = Date.now(); win.on('focus', () => { push(); if (Date.now() - last > 60e3) { last = Date.now(); look(); } });
   });
 };

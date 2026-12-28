@@ -4,9 +4,20 @@ All my projects in one place, as discs on a shelf. Open a case, read the manual,
 
 ![Scrolling the shelf, opening a case, turning the disc and putting it in the drive](docs/play.webp)
 
-### [Play in your browser](https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/) or [download for Windows](https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/latest/download/Beef-Yogurts-Vibe-Projects-Setup.exe)
+### [Play in your browser](https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/)
 
-The browser version needs no download and works on a phone too. The Windows app downloads the newest version of every project for you, and keeps itself up to date.
+Nothing to download, and it works on phones too, iPhone included.
+
+### Or download the app
+
+| | |
+|---|---|
+| **Windows** | [Download the installer](https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/latest/download/Beef-Yogurts-Vibe-Projects-Setup.exe) |
+| **Mac** | [Download the disk image](https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/latest/download/Beef-Yogurts-Vibe-Projects-Mac.dmg), for Apple and Intel Macs |
+| **Linux** | [Download the AppImage](https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/latest/download/Beef-Yogurts-Vibe-Projects-Linux.AppImage), or the [.deb](https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/latest/download/Beef-Yogurts-Vibe-Projects-Linux.deb) for Ubuntu, Debian and Mint |
+| **Android** | [Download the APK](https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/latest/download/Beef-Yogurts-Vibe-Projects-Android.apk) |
+
+On a computer, the app downloads the newest version of every project for you. On Android it opens them live, so they're always up to date and need internet.
 
 ## On the shelf
 
@@ -25,12 +36,17 @@ Every case has one, with the controls and pictures.
 
 ## See what's new before you update
 
-When a project has an update, the Windows app shows what changed, with pictures or clips when there are some. Update right there, play the version you have, or tick **Update by itself** and forget about it.
+When a project has an update, the app shows what changed, with pictures or clips when there are some. Update right there, play the version you have, or tick **Update by itself** and forget about it.
 
 ![A window saying StreamSim 1.5.0 is out, with a picture of the changes and an Update now button](docs/update.jpg)
 
-## If Windows warns you
+## Installing
 
-The app is new and unsigned, so Windows may show a blue "Windows protected your PC" box. Press **More info**, then **Run anyway**.
+The apps are new and unsigned, so your device may ask if you're sure.
+
+- **Windows:** at "Windows protected your PC", press **More info**, then **Run anyway**.
+- **Mac:** drag the app to Applications and open it. When the Mac refuses, open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**.
+- **Linux:** for the AppImage, allow it to run in the file's **Properties**, then double-click it. On Ubuntu, take the .deb.
+- **Android:** open the downloaded file and allow your browser to install apps when it asks.
 
 Copyright 2026 beef-yogurt. All rights reserved.

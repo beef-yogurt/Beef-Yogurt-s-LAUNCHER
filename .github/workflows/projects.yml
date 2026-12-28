@@ -1,7 +1,7 @@
-# StreamSim and the Civic are open projects without a server, so their newest version is packed here for the launcher. Runs every six hours, and does nothing when nothing changed.
+# StreamSim and the Civic are open projects without a server, so their newest version is packed here for the launcher. Runs every hour, and does nothing when nothing changed.
 name: Projects
 on:
-  schedule: [{ cron: '17 */6 * * *' }]
+  schedule: [{ cron: '17 * * * *' }]
   workflow_dispatch:
   push: { branches: [main], paths: ['.github/workflows/projects.yml', 'tools/**'] }
 permissions: { contents: write }

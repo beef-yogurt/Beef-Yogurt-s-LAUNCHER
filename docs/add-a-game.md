@@ -18,6 +18,6 @@ All in `games.json`: `art` is the cover, `logo` an optional picture of the name 
 
 ## What runs by itself
 
-- `release.yml` builds, tries out and releases the Windows app after every change to it.
-- `web.yml` publishes the browser version, after every change and every six hours.
-- `projects.yml` packs StreamSim and the Civic from their public repositories every six hours, since they have no server. Their news comes from their changelogs.
+- `release.yml` builds, tries out and releases the Windows, Mac and Linux apps after every change to them, together with the signed Android app from `android/`.
+- `web.yml` publishes the browser version, after every change and every hour.
+- `projects.yml` packs StreamSim and the Civic from their public repositories every hour, since they have no server. Their news comes from their changelogs.

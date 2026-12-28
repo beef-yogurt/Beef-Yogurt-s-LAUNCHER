@@ -1,13 +1,16 @@
-# Builds the launcher's Windows installer after every change to the launcher itself, tries it out, and releases it. Installed launchers update themselves from here.
+# Builds the launcher for Windows, Mac and Linux after every change to the launcher itself, tries each one out, and releases them together with the Android app.
+# Installed launchers update themselves from here.
 name: Launcher
 on:
-  push: { branches: [main], paths: ['app/**', 'build/**', 'scene/**', 'package.json', 'package-lock.json', '.github/workflows/release.yml'] }
+  push: { branches: [main], paths: ['app/**', 'build/**', 'scene/**', 'package.json', 'package-lock.json', 'android/*.apk', '.github/workflows/release.yml'] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: launcher }
 jobs:
   build:
-    runs-on: windows-latest
+    strategy: { matrix: { include: [{ os: windows-latest, flag: --win }, { os: macos-latest, flag: --mac }, { os: ubuntu-latest, flag: --linux }] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -16,9 +19,10 @@ jobs:
       - run: npm test
       - run: npm run scene
       - run: npm version 1.0.${{ github.run_number }} --no-git-tag-version --allow-same-version
-      - run: npx electron-builder --win --publish never
+      - run: npx electron-builder ${{ matrix.flag }} --publish never
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
-      - name: Install it and start it, like a player would
+      - name: Try it on Windows, like a player would
+        if: runner.os == 'Windows'
         run: |
           Start-Process dist/Beef-Yogurts-Vibe-Projects-Setup.exe -ArgumentList '/S' -Wait
           $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'Beef Yogurts Vibe Projects.exe' | Select-Object -First 1
@@ -28,6 +32,33 @@ jobs:
           if (-not (Get-Process 'Beef Yogurts Vibe Projects' -ErrorAction SilentlyContinue)) { throw 'The launcher closed right after starting.' }
           if (-not (Get-ChildItem $env:APPDATA -Recurse -Filter seen.json -ErrorAction SilentlyContinue)) { throw 'The launcher never reached the game list.' }
           Stop-Process -Name 'Beef Yogurts Vibe Projects' -Force
-      - shell: bash
-        env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "v1.0.${{ github.run_number }}" --target "$GITHUB_SHA" --latest --title "Launcher 1.0.${{ github.run_number }}" --notes "Download **Beef-Yogurts-Vibe-Projects-Setup.exe** and open it." dist/Beef-Yogurts-Vibe-Projects-Setup.exe dist/Beef-Yogurts-Vibe-Projects-Setup.exe.blockmap dist/latest.yml
+      - name: Try it on a Mac
+        if: runner.os == 'macOS'
+        run: |
+          hdiutil attach dist/Beef-Yogurts-Vibe-Projects-Mac.dmg -mountpoint /tmp/disk -nobrowse -quiet; cp -R "/tmp/disk/Beef Yogurts Vibe Projects.app" /Applications/; codesign --verify --deep "/Applications/Beef Yogurts Vibe Projects.app"; lipo -archs "/Applications/Beef Yogurts Vibe Projects.app/Contents/MacOS/Beef Yogurts Vibe Projects"
+          open -a "/Applications/Beef Yogurts Vibe Projects.app"; sleep 45; screencapture -x mac.png || true
+          pgrep -f "Beef Yogurts Vibe Projects.app/Contents/MacOS" || { echo "::error::It closed right after starting"; exit 1; }; find ~/Library/Application\ Support -name seen.json | grep . || { echo "::error::It never reached the game list"; exit 1; }
+          pkill -f "Beef Yogurts Vibe Projects" || true
+      - name: Try both Linux packages
+        if: runner.os == 'Linux'
+        run: |
+          try() { rm -rf ~/.config; "$@" > run.log 2>&1 & sleep 30; import -window root "$N.png" || true; pgrep -f "type=renderer" >/dev/null || { cat run.log; echo "::error::$N closed right after starting"; exit 1; }; find ~/.config -name seen.json | grep . || { echo "::error::$N never reached the game list"; exit 1; }; pkill -f vibe-projects || true; pkill -f Vibe-Projects || true; sleep 3; }
+          sudo apt-get update -q; sudo apt-get install -yq xvfb imagemagick ./dist/Beef-Yogurts-Vibe-Projects-Linux.deb; export DISPLAY=:7; Xvfb :7 -screen 0 1280x800x24 & sleep 2
+          N=deb; try beef-yogurts-vibe-projects; sudo apt-get remove -yq beef-yogurt-launcher
+          chmod +x dist/*.AppImage; N=appimage; try ./dist/Beef-Yogurts-Vibe-Projects-Linux.AppImage
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'shots-${{ runner.os }}', path: '*.png', if-no-files-found: ignore }
+      - uses: actions/upload-artifact@v4
+        with: { name: 'app-${{ runner.os }}', path: "dist/Beef-Yogurts-Vibe-Projects-*\ndist/latest*.yml", retention-days: 3 }
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: app-*, path: out, merge-multiple: true }
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          cp android/*.apk out/ 2>/dev/null || true; ls -l out
+          gh release create "v1.0.${{ github.run_number }}" --target "$GITHUB_SHA" --latest --title "Launcher 1.0.${{ github.run_number }}" --notes-file docs/release-notes.md out/*

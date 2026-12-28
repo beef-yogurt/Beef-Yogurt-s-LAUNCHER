@@ -16,7 +16,7 @@ function row(g) {
   if (g.job) return `<div class="copy"><p><span>${g.job.phase === 'unpack' ? 'Unpacking' : 'Copying new files'}</span><span data-pct></span></p><div class="well"><i></i></div></div>${g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop')}`;
   if (going) return big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (g.manual.length ? btn('read', 'Read manual') : '') + btn('take', 'Take out disc') + btn('close', 'Close case', 'end');
   if (going) return big(g);
-  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Show back') + (g.news.length && !(g.state === 'update' && !S.set.auto) ? btn('news', 'What\'s new') : '') + (WEB ? btn('app', 'Get the Windows app', 'end') : '') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
+  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Show back') + (g.news.length && !(g.state === 'update' && !S.set.auto) ? btn('news', 'What\'s new') : '') + (WEB && launcher.os ? btn('app', `Get the ${launcher.os} app`, 'end') : '') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
 }
 /** the line at the bottom: a problem first, then whatever is going on */
 function status() {
@@ -30,7 +30,7 @@ function draw() {
   if (list !== shown) { shown = list; shelf?.games(S.games); }
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
   if (g.job) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
-  $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('footer label').hidden = WEB; $('#self').hidden = S.self !== 'ready'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
+  $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('footer label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
   $('#tip').textContent = going ? '' : mode === 'disc' ? 'Drag the disc to turn it' : mode === 'open' ? g.manual.length ? 'Click the manual to read it, or the disc to pick it up' : 'Click the disc to pick it up' : ''; $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case`);
   shelf?.set({ sel, turned, job: S.games.findIndex(g => g.job), ...(going ? {} : { mode }) });
 }

@@ -2,6 +2,7 @@
 const REPO = 'beef-yogurt/Beef-Yogurt-s-LAUNCHER';
 module.exports = {
   REPO,
+  page: `https://github.com/${REPO}/releases/latest`,
   list: `https://raw.githubusercontent.com/${REPO}/main/games.json`,
   art: f => `https://raw.githubusercontent.com/${REPO}/main/art/${f}`,
   /** every game's own server hands out its newest build */
