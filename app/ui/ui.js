@@ -81,7 +81,7 @@ const lost = new Set();
 /** a disc lands on the tray. One that was in there and never got played is thrown out; one that was played goes back in its case */
 function seat(id) { const old = deck.disc; if (old && old !== id && old !== deck.played) { lost.add(old); shelf?.toss(old); crash(); } deck.disc = id; deck.played = ''; }
 /** it lands somewhere out of sight. Now and then it hits something */
-const HITS = ['cat', 'dishes', 'ouch', 'ouch-2']; let hitLast = '', calm = 0;
+const HITS = ['cat', 'dishes', 'ouch']; let hitLast = '', calm = 0;
 function crash() { Sound.play('disc-drop', .7); if (++calm < 2 || Math.random() > .38 && calm < 5) return; calm = 0; const l = HITS.filter(x => x !== hitLast); hitLast = l[Math.random() * l.length | 0]; setTimeout(() => Sound.play(hitLast, .75), 820); }
 function drop({ id, home, thrown }) { if (thrown) { lost.add(id); if (G()?.id === id && G().theme) { Sound.cut(); Sound.play('scratch', .28); } crash(); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); draw(); }, 900); } if (home) { seat(id); Sound.play('disc-out', .3); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); draw(); }, 650); } draw(); }
 /** a click on the disc in the open drawer puts it back in its case */
