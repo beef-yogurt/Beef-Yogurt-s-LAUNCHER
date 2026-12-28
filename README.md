@@ -38,6 +38,8 @@ On a computer, the app downloads the newest version of every project for you. On
 
 Pull the disc by its middle down to the player. The drawer opens by itself, or use the player's own buttons. Then press **Play**, and the project loads while the code falls. In a hurry? Press P.
 
+You can slide the player around, and throw a disc. A disc on the floor stays there until you refresh.
+
 The tabs show only games or only tools. The others wait on the shelf at the back.
 
 ## Read the manual

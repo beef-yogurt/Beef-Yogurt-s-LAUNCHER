@@ -17,5 +17,5 @@ This is the original, so never run `make-mine` here. One shelf with all of beef-
 - The code is open source (MIT), the owner's logo, art, themes and voices are not: `CREDITS.md`. Everything tied to the owner goes in `brand.json` or `games.json`, never in the code, so other people's copies stay clean.
 - New manual pages get their voice by themselves (`voices.yml`).
 - The web address contains the repository's name. If it's renamed: `brand.json`, `README.md` and `Shelf.java` (then a newly signed Android app).
-- What the owner asked for on the shelf: no Play button, the disc goes into the player by its middle and Play is on the player; the rim turns the disc; the shelf opens on the first case; the code on the manual's last page is a small secret, so don't point it out.
+- What the owner asked for on the shelf: no Play button, the disc goes into the player by its middle and Play is on the player; the rim turns the disc; the shelf opens on the first case; a disc thrown aside, or pushed out by another before it was played, is gone until the page is loaded again; with a case open, a click anywhere beside it closes it; the way in starts in the player's display, with the word Loading growing out of it; the code on the manual's last page is a small secret, so don't point it out.
 

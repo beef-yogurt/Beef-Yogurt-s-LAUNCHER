@@ -72,6 +72,7 @@ module.exports = () => {
     win.once('ready-to-show', () => win.show()); win.on('closed', () => { win = null; });
     win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
     win.webContents.on('will-navigate', e => e.preventDefault());
+    win.webContents.on('before-input-event', (e, i) => { if (i.type === 'keyDown' && !i.isAutoRepeat && (i.key === 'F5' || (i.control || i.meta) && i.key.toLowerCase() === 'r')) { e.preventDefault(); win.webContents.reload(); } }); // like a page: picks the discs up off the floor
     win.loadURL('launcher://ui/index.html');
     if (app.isPackaged && process.platform !== 'darwin') { up = require('electron-updater').autoUpdater; up.autoDownload = true; if (process.platform === 'linux' && !process.env.APPIMAGE) up.autoInstallOnAppQuit = false; /* that one asks for a password, so only when the button is pressed */ up.on('update-downloaded', () => { self = 'ready'; push(); }); up.on('error', () => { }); }
     look(); setInterval(look, 10 * 60e3); let last = Date.now(); win.on('focus', () => { push(); if (Date.now() - last > 60e3) { last = Date.now(); look(); } });
