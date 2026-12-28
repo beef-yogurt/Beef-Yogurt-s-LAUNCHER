@@ -92,7 +92,7 @@ dialog[open] { display: flex; flex-direction: column; }
 dialog::backdrop { background: #0006; }
 dialog .body { overflow-y: auto; margin: 12px 10px; padding: 14px 16px; background: #fff; border: 2px solid; border-color: var(--in); }
 dialog .body p + p { margin-top: 10px; }
-dialog.wide { width: min(820px, 92vw); } dialog h3 { font-size: 21px; margin-bottom: 8px; } dialog .when { margin: -4px 0 10px; color: #4a4a4a; } dialog hr { border: 0; border-top: 2px solid #c3c3c3; margin: 18px 0 14px; }
+dialog.wide { width: min(820px, 92vw); } dialog h3 { font-size: 21px; margin-bottom: 8px; } dialog .plan { margin: 0 0 14px; padding: 8px 12px; border: 2px solid; border-color: var(--in); } dialog .when { margin: -4px 0 10px; color: #4a4a4a; } dialog hr { border: 0; border-top: 2px solid #c3c3c3; margin: 18px 0 14px; }
 .clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin: 10px 0; } .clips figure { margin: 0; } .clips img { display: block; width: 100%; border: 2px solid; border-color: var(--in); } .clips figcaption { font-size: 16px; margin-top: 4px; }
 dialog ul { padding: 0 0 0 22px; margin-top: 10px; display: grid; gap: 8px; list-style: square; }
 dialog .row { flex-wrap: wrap; justify-content: flex-end; padding: 0 10px 10px; min-height: 0; }

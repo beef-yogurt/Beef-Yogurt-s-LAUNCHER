@@ -24,8 +24,10 @@ function status() {
   const bad = S.games.find(g => g.error && !g.job); if (bad) return `${bad.name}: ${bad.error}`;
   const busy = S.games.find(g => g.job); if (busy) return busy.installed ? `Updating ${busy.name}` : `Installing ${busy.name}, ${mb(busy.job.got)} of ${mb(busy.job.total)}`;
   const run = S.games.find(g => g.running); if (run) return `${run.name} is open`; if (!S.checked) return 'Looking for updates'; if (!S.online) return 'You\'re offline. Installed games still work.';
-  const g = G(), num = /^\d/.test(g?.version) ? ' ' + g.version : ''; return WEB && g ? g.state === 'soon' ? `${g.name} is coming soon` : `${g.name}${num} plays right here in your browser` : !g ? 'No games yet' : g.state === 'new' ? `${g.name} is ready to install, ${mb(g.size)}` : g.state === 'soon' ? `${g.name} is coming soon` : g.state === 'update' ? `${g.name} has an update` : `${g.name}${num} is up to date`;
+  const g = G(), num = /^\d/.test(g?.version) ? ' ' + g.version : '', up = ahead(g); return (WEB && g ? g.state === 'soon' ? `${g.name} is coming soon` : up ? g.name + num : `${g.name}${num} plays right here in your browser` : !g ? 'No games yet' : g.state === 'new' ? `${g.name} is ready to install, ${mb(g.size)}` : g.state === 'soon' ? `${g.name} is coming soon` : g.state === 'update' ? `${g.name} has an update` : `${g.name}${num} is up to date`) + (up ? g.state === 'soon' ? `, planned for ${day(up.date + 'T12:00')}` : `. Next update: ${day(up.date + 'T12:00')}` : '');
 }
+/** the day the next update is planned for, until that day is over: a date that has passed never stays on show */
+const ahead = g => g?.upcoming && new Date(g.upcoming.date + 'T23:59:59') > new Date() ? g.upcoming : null;
 function draw() {
   if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.all].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo, g.github, g.kind]));
   if (list !== shown) { shown = list; shelf?.games(S.all, S.games.map(g => g.id)); } else shelf?.order(S.games.map(g => g.id));
@@ -126,7 +128,8 @@ const onDay = d => /^\d{4}-\d\d-\d\d$/.test(d || '') ? new Date(d + 'T12:00').to
 function news(g) {
   const fresh = g.state === 'update', when = n => onDay(g.dates?.[n.version] || n.date), dated = n => /^[A-Z]/.test(n.version), /* a project without version numbers names its versions by day */
     part = (n, i) => `<section>${i ? '<hr>' : ''}<h3>${n.version && !dated(n) ? `Version ${esc(n.version)}${n.title ? ': ' : ''}` : n.title ? '' : 'New'}${esc(n.title)}</h3>${when(n) ? `<p class="when">Published ${when(n)}</p>` : ''}${n.clips.length ? `<div class="clips">${n.clips.map(c => `<figure><img src="${clip(g, c[0])}" alt="${esc(c[1])}" loading="lazy"><figcaption>${esc(c[1])}</figcaption></figure>`).join('')}</div>` : ''}<ul>${n.notes.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
-  const body = g.news.map(part).join('') || '<p>This update has no notes.</p>', old = `<button value="no">${fresh ? 'Later' : 'OK'}</button>`;
+  const up = ahead(g), plan = `<p class="plan"><b>Next update:</b> ${up ? onDay(up.date) + (up.text ? '. ' + esc(up.text) : '') : 'no date yet'}</p>`;
+  const body = (fresh ? '' : plan) + (g.news.map(part).join('') || '<p>This update has no notes.</p>'), old = `<button value="no">${fresh ? 'Later' : 'OK'}</button>`;
   ask(fresh ? `${g.name}${g.next ? ' ' + g.next : ''} is out` : `What's new in ${g.name}`, body, fresh ? `<button value="yes">Update now, ${mb(g.size)}</button>${g.running ? '' : '<button value="play">Play without updating</button>'}${old}` : old, v => v === 'yes' ? (go('shelf'), launcher.do('install', g.id)) : play(g), 'wide');
 }
 /** an update is shown once by itself. After that it waits behind the Update button */
