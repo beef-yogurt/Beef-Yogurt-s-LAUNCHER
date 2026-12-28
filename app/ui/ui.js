@@ -1,54 +1,50 @@
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-let S = null, at = null, drawn = ''; try { at = localStorage.getItem('at'); } catch { }
+let S = null, shown = ''; const rows = {}, box = $('#box');
 const mb = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(n / 1e6)) + ' MB';
 const day = d => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString(undefined, { month: 'long', day: 'numeric' }); };
-const pct = g => g.job ? g.job.phase === 'unpack' ? 100 : Math.min(100, Math.floor(100 * g.job.got / g.job.total)) : 0;
-const line = g => g.running ? 'Playing now' : g.job ? (g.installed ? 'Updating' : 'Installing') + ` ${pct(g)}%` : { soon: S.checked ? S.online ? 'Coming soon' : 'Can\'t check while offline' : 'Checking', new: 'Not installed', update: 'Update ready', ready: 'Ready to play' }[g.state];
+const pct = g => g.job.phase === 'unpack' ? 100 : Math.min(100, Math.floor(100 * g.job.got / g.job.total));
+const btn = (act, text, cls = '') => `<button data-act="${act}" class="${cls}">${text}</button>`, off = text => `<button class="go" disabled>${text}</button>`;
 
-function rail() {
-  $('#games').innerHTML = S.games.map(g => `<button class="tile" data-at="${g.id}" aria-current="${g.id === at}">${g.art ? `<img src="launcher://art/${g.art}" alt="">` : ''}<b>${esc(g.name)}</b><span>${line(g)}</span></button>`).join('');
+/** the row under a game's picture */
+function row(g) {
+  const news = g.notes.length ? btn('news', 'What\'s new') : '', gone = btn('remove', 'Remove', 'end');
+  if (g.job) return `<div class="copy"><p><span>${g.job.phase === 'unpack' ? 'Unpacking' : 'Copying new files'}</span><span data-pct></span></p><div class="well"><i></i></div></div>${g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop')}`;
+  if (g.running) return btn('play', 'Playing', 'go') + news;
+  if (g.opening) return off('Opening');
+  if (g.state === 'soon') return !S.checked ? off('Checking') : S.online ? off('Coming soon') : btn('check', 'Try again', 'go');
+  if (g.state === 'new') return btn('install', 'Install', 'go') + news;
+  if (g.state === 'update' && !S.set.auto) return btn('install', 'Update', 'go') + btn('play', 'Play old version');
+  return btn('play', 'Play', 'go') + news + gone;
 }
-function page(g) {
-  const v = g.version ? `Version ${esc(g.version)}` : '';
-  $('#main').innerHTML = `${g.art ? `<img id="art" src="launcher://art/${g.art}" alt="">` : ''}
-  <div class="text"><div><h2 class="name">${esc(g.name)}</h2><p class="about">${esc(g.about)}</p></div>
-  ${g.notes.length ? `<section class="new" tabindex="0" aria-label="What's new"><h3>What's new${day(g.date) ? ', ' + day(g.date) : ''}</h3><ul>${g.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul></section>` : ''}</div>
-  <div class="bar"><div class="ribbon"><i></i><i></i><i></i><i></i><i></i></div><button class="main"></button></div>
-  <div class="under"><span id="say"></span><button id="alt" hidden></button><span class="side">${v}</span></div>`;
-}
-/** what the big button does, what the small one does, and what is said next to it */
-function parts(g) {
-  if (g.job) return { b: g.job.phase === 'unpack' ? 'Unpacking' : pct(g) + '%', say: g.job.phase === 'unpack' ? 'Almost there' : `${mb(g.job.got)} of ${mb(g.job.total)}`, alt: g.job.phase === 'unpack' ? null : ['cancel', 'Stop'] };
-  if (g.running) return { b: 'Playing', say: 'The game is open.', alt: ['play', 'Switch to it'] };
-  if (g.opening) return { b: 'Opening', say: '' };
-  if (g.state === 'soon') return S.checked && !S.online ? { b: 'Try again', act: 'check', say: 'Connect to the internet to see if this game is available.' } : { b: S.checked ? 'Coming soon' : 'Checking', say: '' };
-  if (g.state === 'new') return { b: 'Install', act: 'install', say: mb(g.size) + ' download' };
-  if (g.state === 'update') return S.set.auto ? { b: 'Play', act: 'play', say: 'Gets the newest version first.', alt: ['remove', 'Remove from this PC'] } : { b: 'Update', act: 'install', say: `${mb(g.size)} download`, alt: ['play', 'Play without updating'] };
-  return { b: 'Play', act: 'play', say: S.online ? 'You have the newest version.' : 'Offline. Playing the version on this PC.', alt: ['remove', 'Remove from this PC'] };
+/** the line at the bottom: a problem first, then whatever is going on */
+function status() {
+  const bad = S.games.find(g => g.error && !g.job); if (bad) return `${bad.name}: ${bad.error}`;
+  const busy = S.games.find(g => g.job); if (busy) return `${busy.installed ? 'Updating' : 'Installing'} ${busy.name}, ${mb(busy.job.got)} of ${mb(busy.job.total)}`;
+  const on = S.games.find(g => g.running); if (on) return `${on.name} is open`;
+  if (!S.checked) return 'Looking for updates'; if (!S.online) return 'You\'re offline. Installed games still work.';
+  const old = S.games.find(g => g.state === 'update'); if (old) return `${old.name} has an update`;
+  const have = S.games.filter(g => g.installed).length; if (have) return have === 1 ? 'Your game is up to date' : 'Your games are up to date';
+  const next = S.games.find(g => g.state === 'new'); return next ? `${next.name} is ready to install, ${mb(next.size)}` : 'No games out yet';
 }
 function draw() {
-  if (!S) return; if (!S.games.some(g => g.id === at)) at = S.games[0]?.id;
-  const g = S.games.find(g => g.id === at); if (!g) return;
-  const r = JSON.stringify([at, S.games.map(x => [x.id, x.name, x.art])]);
-  if (r !== rail.was) { rail.was = r; const f = document.activeElement?.dataset?.at; rail(); if (f) document.querySelector(`[data-at="${f}"]`)?.focus(); } else for (const x of S.games) $(`[data-at="${x.id}"] span`).textContent = line(x);
-  const k = JSON.stringify([g.id, g.name, g.about, g.art, g.version, g.notes, g.date]); if (k !== drawn) { drawn = k; page(g); }
-  const p = parts(g), b = $('.main'), a = $('#alt'), say = $('#say');
-  b.textContent = p.b; b.disabled = !p.act; b.dataset.act = p.act || '';
-  say.textContent = g.error && !g.job ? g.error : p.say; say.className = g.error && !g.job ? 'bad' : '';
-  a.hidden = !p.alt; if (p.alt) { a.textContent = p.alt[1]; a.dataset.act = p.alt[0]; }
-  $('.ribbon').style.setProperty('--p', g.job ? pct(g) / 100 : g.installed ? 1 : 0);
-  $('#auto').checked = S.set.auto; $('#self').hidden = S.self !== 'ready'; $('#net').textContent = !S.checked ? 'Looking for updates' : S.online ? '' : 'You\'re offline. Installed games still work.';
+  if (!S) return;
+  const list = JSON.stringify(S.games.map(g => [g.id, g.name, g.art, g.type]));
+  if (list !== shown) { shown = list; for (const k in rows) delete rows[k]; $('#games').innerHTML = S.games.map(g => `<section class="game" data-id="${g.id}" aria-label="${esc(g.name)}"><div class="pic">${g.art ? `<img src="launcher://art/${g.art}" alt="">` : ''}<h3 class="${g.type}">${esc(g.name)}</h3></div><div class="row"></div></section>`).join(''); }
+  for (const g of S.games) {
+    const r = $(`[data-id="${g.id}"] .row`), h = row(g);
+    if (rows[g.id] !== h) { rows[g.id] = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
+    if (g.job) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
+  }
+  $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('#self').hidden = S.self !== 'ready';
 }
-async function act(what) {
-  const g = S.games.find(g => g.id === at);
-  if (what === 'remove') { const d = $('#ask'); d.querySelector('h2').textContent = `Remove ${g.name}?`; d.querySelector('p').textContent = 'This deletes the game from this PC. Your progress stays, and you can install it again any time.'; d.returnValue = 'no'; d.showModal(); d.onclose = () => { if (d.returnValue === 'yes') launcher.do('remove', g.id); }; return; }
-  if (what) launcher.do(what, g.id);
-}
+function ask(title, body, buttons, then) { box.querySelector('h2').textContent = title; box.querySelector('.body').innerHTML = body; box.querySelector('.row').innerHTML = buttons; box.returnValue = 'no'; box.onclose = () => { if (box.returnValue === 'yes') then?.(); }; box.showModal(); box.querySelector('.row button').focus(); }
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.at) { at = b.dataset.at; try { localStorage.setItem('at', at); } catch { } draw(); }
-  else if (b.closest('dialog')) $('#ask').close(b.value);
-  else if (b.id === 'self') launcher.do('restart'); else act(b.dataset.act);
+  if (b.dataset.win) return launcher.win(b.dataset.win); if (b.closest('dialog')) return box.close(b.value || 'no'); if (b.id === 'self') return launcher.do('restart');
+  const id = b.closest('[data-id]')?.dataset.id, g = S.games.find(g => g.id === id), a = b.dataset.act; if (!g || !a) return;
+  if (a === 'news') return ask(`What's new in ${g.name}`, `<p>${g.next ? `Version ${esc(g.next)}` : ''}${g.next && day(g.date) ? ', ' : ''}${day(g.date)}</p><ul>${g.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>`, '<button value="no">OK</button>');
+  if (a === 'remove') return ask(`Remove ${g.name}`, '<p>This deletes the game from this PC.</p><p>Your progress stays, and you can install it again any time.</p>', '<button value="no">Keep it</button><button value="yes">Remove</button>', () => launcher.do('remove', id));
+  launcher.do(a, id);
 });
 $('#auto').addEventListener('change', e => launcher.do('auto', e.target.checked));
 launcher.on(s => { S = s; draw(); }); launcher.state().then(s => { S = s; draw(); });

@@ -40,6 +40,7 @@ module.exports = () => {
     if (what === 'install') return void lib.install(id); if (what === 'cancel') return lib.cancel(id); if (what === 'play') return play(id); if (what === 'remove') return lib.remove(id);
   });
 
+  ipcMain.on('win', (e, what) => { if (!win) return; if (what === 'min') win.minimize(); if (what === 'max') win.isMaximized() ? win.unmaximize() : win.maximize(); if (what === 'close') win.close(); });
   app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
   app.on('window-all-closed', () => app.quit());
   app.whenReady().then(() => {
@@ -54,7 +55,7 @@ module.exports = () => {
       const f = path.join(UI, path.normalize('/' + (p || 'index.html'))); return f.startsWith(UI + path.sep) ? net.fetch(pathToFileURL(f).toString()) : new Response('', { status: 404 });
     });
     Menu.setApplicationMenu(null);
-    win = new BrowserWindow({ width: 1180, height: 720, minWidth: 860, minHeight: 560, backgroundColor: '#1b0b2e', show: false, title: 'Beef Yogurt Launcher', icon: path.join(UI, 'icon.png'), titleBarStyle: 'hidden', titleBarOverlay: { color: '#00000000', symbolColor: '#fff4e6', height: 36 }, webPreferences: { preload: path.join(__dirname, 'preload.cjs') } });
+    win = new BrowserWindow({ width: 1180, height: 720, minWidth: 860, minHeight: 560, backgroundColor: '#c3c3c3', show: false, title: 'Beef Yogurt Games', icon: path.join(UI, 'icon.png'), frame: false, webPreferences: { preload: path.join(__dirname, 'preload.cjs') } });
     win.once('ready-to-show', () => win.show()); win.on('closed', () => { win = null; });
     win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
     win.webContents.on('will-navigate', e => e.preventDefault());

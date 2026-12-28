@@ -8,7 +8,7 @@ const text = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 function readCatalog(j) {
   const seen = new Set();
   return (Array.isArray(j?.games) ? j.games : []).filter(g => g && ID.test(g.id) && !seen.has(g.id) && seen.add(g.id))
-    .map(g => ({ id: g.id, name: text(g.name, 60) || g.id, about: text(g.about, 400), art: ART.test(g.art || '') ? g.art : '', from: /^https:\/\/[^\s?#]+$/.test(g.from || '') ? g.from.replace(/\/+$/, '') : '' }));
+    .map(g => ({ id: g.id, name: text(g.name, 60) || g.id, about: text(g.about, 400), art: ART.test(g.art || '') ? g.art : '', type: ['condensed', 'stencil'].includes(g.type) ? g.type : '', from: /^https:\/\/[^\s?#]+$/.test(g.from || '') ? g.from.replace(/\/+$/, '') : '' }));
 }
 function readManifest(j, id) {
   if (!j || j.id !== id || !BUILD.test(j.build || '') || !SHA.test(j.sha256 || '') || !/^[A-Za-z0-9._-]+\.zip$/.test(j.zip || '') || !(j.size > 0)) return null;

@@ -53,8 +53,9 @@
     ]
   },
   "devDependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
-    "@fontsource/shrikhand": "^6.0.0",
+    "@fontsource-variable/big-shoulders-stencil": "^6.0.1",
+    "@fontsource-variable/pixelify-sans": "^6.0.0",
+    "@fontsource/barlow-condensed": "^6.0.1",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "yazl": "^3.3.1"

@@ -4,7 +4,7 @@ All my games in one place. Install the launcher once, and it downloads the games
 
 ### [Download for Windows](https://github.com/beef-yogurt/Launcher/releases/latest/download/Beef-Yogurt-Launcher-Setup.exe)
 
-![The launcher with Break Cover ready to play](docs/launcher.jpg)
+![The launcher with both games installed](docs/launcher.jpg)
 
 Windows may show a blue "Windows protected your PC" box, because the launcher is new and unsigned. Press **More info**, then **Run anyway**.
 

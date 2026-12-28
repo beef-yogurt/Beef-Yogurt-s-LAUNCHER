@@ -2,23 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' launcher:">
-<title>Beef Yogurt Launcher</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' launcher: data:">
+<title>Beef Yogurt Games</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="drag"></div>
-<aside>
-  <h1>beef<br>yogurt</h1>
-  <nav id="games" aria-label="Games"></nav>
-  <div id="foot">
-    <button id="self" hidden>Restart to update launcher</button>
-    <label class="switch"><input type="checkbox" id="auto"><i></i><span>Keep games updated</span></label>
-    <p id="net" role="status"></p>
-  </div>
-</aside>
-<main id="main"></main>
-<dialog id="ask"><h2></h2><p></p><div><button value="no" autofocus>Keep it</button><button value="yes" class="go">Remove</button></div></dialog>
+<header class="bar"><img src="icon.png" alt=""><h1>Beef Yogurt Games</h1>
+  <button data-win="min" aria-label="Minimize"><svg aria-hidden="true" width="14" height="14"><path d="M1 11h9v2H1z"/></svg></button><button data-win="max" aria-label="Maximize"><svg aria-hidden="true" width="14" height="14"><path fill-rule="evenodd" d="M1 1h12v12H1zM3 4h8v7H3z"/></svg></button><button data-win="close" aria-label="Close"><svg aria-hidden="true" width="14" height="14" stroke="#000" stroke-width="2.4"><path d="M2 2l10 10M12 2L2 12"/></svg></button></header>
+<main id="games"></main>
+<footer><span id="say" role="status"></span><button id="self" hidden>Restart to update launcher</button><label><input type="checkbox" id="auto"><i></i>Keep games updated</label></footer>
+<dialog id="box"><div class="bar"><h2></h2><button value="no" aria-label="Close"><svg aria-hidden="true" width="14" height="14" stroke="#000" stroke-width="2.4"><path d="M2 2l10 10M12 2L2 12"/></svg></button></div><div class="body"></div><div class="row"></div></dialog>
 <script src="ui.js"></script>
 </body>
 </html>
