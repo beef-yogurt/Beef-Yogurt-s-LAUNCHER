@@ -945,7 +945,7 @@
   {
    "id": "civic",
    "voice": "craftsman",
-   "take": 2,
+   "take": 3,
    "pack": {"repo": "beef-yogurt/Civic-EG-Living-Manual", "files": ["*.js", "*.css", "index.html", "LICENSE", "NOTICE.md"]},
    "kind": "tool",
    "dates": {"December 27": "2026-12-27"},

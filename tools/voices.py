@@ -14,7 +14,7 @@ CAST = {
   'commentator': ({'bm_george': .6, 'bm_lewis': .4}, .9, 'en-gb', 'lowpass=f=7500'),  # hushed, at the golf course
   'storyteller': ({'bm_fable': .5, 'bm_lewis': .5}, .86, 'en-gb', 'asetrate=24000*0.9,aresample=24000,' + ROOM),  # deep and slow
   'mechanic': ({'am_michael': .7, 'am_adam': .3}, 1.0, 'en-us', 'anull'),
-  'craftsman': ({'jm_kumo': 1}, .92, 'en-us', 'anull'),  # a Japanese man, in English
+  'craftsman': ({'jm_kumo': .65, 'am_puck': .35}, .99, 'en-us', 'asetrate=24000*1.03,aresample=24000,rubberband=pitch=1.12:formant=preserved:pitchq=quality'),  # a Japanese man in his late twenties, in good English
   'streamer': ({'af_bella': .6, 'af_nova': .4}, 1.1, 'en-us', 'anull'),
   'heroine': ({'af_heart': 1}, 1.0, 'en-us', 'anull'),
   'butler': ({'bm_daniel': 1}, .94, 'en-gb', 'anull'),
@@ -25,14 +25,11 @@ for f in os.listdir('art'):
   if f.startswith('say-') and f not in want: os.remove('art/' + f)
 todo = [j for j in jobs if not os.path.exists('art/' + j['file'])]; print(len(todo), 'pages to record')
 if todo: k = Kokoro(os.path.join(sys.argv[1], 'kokoro-v1.0.onnx'), os.path.join(sys.argv[1], 'voices-v1.0.bin'))
-# how a Japanese speaker says English sounds that Japanese doesn't have. Enough to hear, and every word stays clear
-ACCENT = {'craftsman': [('ɚ', 'a'), ('ɹ', 'ɾ'), ('æ', 'a'), ('ʌ', 'a'), ('ɐ', 'a'), ('ɪ', 'i'), ('ʊ', 'u'), ('θ', 's'), ('ð', 'z'), ('oʊ', 'oː'), ('ɑː', 'aː')]}
 KEYS = {'W A S D': 'W, A, S, D', 'Ctrl': 'Control', 'Esc': 'Escape', 'RMB': 'Right mouse button', 'LMB': 'Left mouse button'}
 for j in todo:
   mix, speed, lang, fx = CAST.get(j['voice']) or list(CAST.values())[sum(map(ord, j['id'])) % len(CAST)]; style = sum(k.get_voice_style(v) * w for v, w in mix.items()); parts = []
   for t in j['text'].split('\n'):
     a, sep, b = t.partition(': '); t = KEYS.get(a, a) + (', ' + b if sep else ''); t = k.tokenizer.phonemize(t, lang)
-    for x, y in ACCENT.get(j['voice'], []): t = t.replace(x, y)
     s, rate = k.create(t, voice=style, speed=speed, lang=lang, is_phonemes=True); parts += [s, np.zeros(int(rate * .22), np.float32)]
   with tempfile.NamedTemporaryFile(suffix='.wav') as w:
     sf.write(w.name, np.concatenate(parts), rate); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w.name, '-af', fx + ',loudnorm=I=-17:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '40k', 'art/' + j['file']], check=True)
