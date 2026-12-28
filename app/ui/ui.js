@@ -32,7 +32,7 @@ function draw() {
   Sound.theme((!going || going === 'clean') && mode !== 'shelf' && g.theme && !lost.has(g.id) ? 'art/' + g.theme : '');
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
   if (g.job && !g.installed) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
-  $('#wipe').hidden = !(mode === 'disc' && under && !going && canClean(g) && !washed.has(g.id)) /* once a disc is clean, the button is gone for good */;
+  $('#wipe').hidden = !(mode === 'disc' && under && !going && canClean(g) && !washed.has(g.id)) /* once a disc is clean, the button is gone until the page is loaded again */;
   $('#say').textContent = status(); $('#say').classList.toggle('idle', WEB && !S.games.some(g => g.error || g.job || g.running) && S.checked && S.online); $('#auto').checked = S.set.auto; $('#self-label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
   const loaded = deck.disc && deck.on && !deck.open; $('#tip').textContent = going ? '' : note || (mode === 'open' && lost.has(g.id) ? `This disc is on the floor. ${WEB ? 'Refresh the page' : 'Press F5'} to get it back` : loaded && mode !== 'disc' ? 'Press Play on the player' : mode === 'disc' ? 'Drag the edge to turn it. Pull the middle to the player' : mode === 'open' ? g.state === 'soon' ? S.checked && S.online ? 'No disc yet. This one is coming soon' : 'No disc here' : deck.disc === g.id ? '' : 'Pull the disc by its middle, down to the player' : ''); if (mode === 'shelf' && !going && !turned && !$('#tip').textContent && S.games.length > 1) try { if (!localStorage.getItem('order')) tip('Hold a case to move it'); } catch { }
   const inside = S.all.find(x => x.id === deck.disc); deck.text = going && going !== 'clean' ? 'Loading' : note ? note : deck.open ? inside?.name || 'Open' : inside?.name || 'No disc'; document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === tab); });
@@ -96,8 +96,8 @@ async function play(g) {
   if (deck.open) { drawer(false); draw(); await wait(900); } return enter(g, true);
 }
 /** a disc gets cleaned the old way: spit on it, wipe it off. The Clean button does it while you look at the shiny side, and so does an update */
-const washed = new Set(); try { for (const id of JSON.parse(localStorage.getItem('washed')) || []) washed.add(id); } catch { } /* the picture burned into the shiny side stays hidden until the first cleaning */
-const wash = g => { washed.add(g.id); try { localStorage.setItem('washed', JSON.stringify([...washed])); } catch { } };
+/** discs cleaned since the page was loaded: their picture shows on the shiny side and their Clean button is gone. A refresh starts over, like the discs on the floor */
+const washed = new Set(), wash = g => washed.add(g.id); try { localStorage.removeItem('washed'); } catch { }
 const canClean = g => !!shelf && g.state !== 'soon' && !lost.has(g.id) && deck.disc !== g.id;
 async function clean(g) {
   if (going || !S || !canClean(g)) return; if (shelf.still()) { Sound.play('wipe', .45); wash(g); return draw(); } const from = mode, hand = mode === 'disc'; going = 'clean'; Sound.duck(true); clearTimeout(shutting); drawer(false); turned = false;
