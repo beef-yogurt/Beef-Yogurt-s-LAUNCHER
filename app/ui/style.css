@@ -31,7 +31,9 @@ main { position: relative; flex: 1; min-height: 0; margin: 10px 8px 0; border: 3
 #keys { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; gap: 8px; justify-content: center; } #keys button { height: 46px; } #keys:not(:focus-within) { clip-path: inset(100%); pointer-events: none; }
 #brand { position: absolute; left: 18px; top: 14px; width: clamp(120px, 20%, 230px); z-index: 1; pointer-events: none; } #brand img { display: block; width: 100%; }
 /* the owner's sites, beside the logo */
-#links { position: absolute; left: calc(18px + clamp(120px, 20%, 230px) + 10px); top: 18px; width: 148px; display: flex; flex-wrap: wrap; gap: 4px; z-index: 1; } #links a { width: 34px; height: 34px; display: grid; place-items: center; background: var(--face); border: 2px solid; border-color: var(--out); } #links a:active { border-color: var(--in); } #links a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; } #links svg { width: 20px; height: 20px; font-family: Pixel; } #links:empty { display: none; }
+#links { position: absolute; left: calc(18px + clamp(120px, 20%, 230px) + 10px); top: 18px; display: flex; gap: 4px; z-index: 1; } #links a { width: 34px; height: 34px; display: grid; place-items: center; background: var(--face); border: 2px solid; border-color: var(--out); } #links a:active { border-color: var(--in); } #links a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; } #links svg { width: 20px; height: 20px; font-family: Pixel; } #links:empty { display: none; }
+/* the hint sits between the links and the tabs */
+@media (min-width: 1061px) and (max-width: 1520px) { #tip { left: calc(18px + clamp(120px, 20%, 230px) + 286px); right: 258px; transform: none; width: fit-content; max-width: none; margin-inline: auto; } }
 @media (max-width: 1060px) { #tip { top: auto; bottom: 8px; } }
 .side { position: absolute; top: calc(50% - 38px); width: 46px; height: 76px; padding: 0; display: grid; place-items: center; }
 .side:active:not(:disabled) { padding: 2px 0 0 2px; } .side:disabled { visibility: hidden; } #prev { left: 12px; } #next { right: 12px; }
@@ -92,7 +94,7 @@ dialog .row button { height: 46px; min-width: 120px; }
 @media (prefers-reduced-motion: reduce) { .leaf, #pages { transition: none; } }
 /* phones and small windows */
 @media (max-width: 720px) {
-  body { font-size: 16px; border-width: 2px; padding: 2px; } .bar h1 { font-size: 18px; } main { margin: 6px 4px 0; } #tip { font-size: 15px; top: auto; bottom: 14px; } #tabs { right: 8px; top: 8px; } #tabs button { min-width: 0; padding-inline: 9px; font-size: 16px; } #brand { width: 150px; left: 10px; top: 10px; } #links { left: 10px; top: 92px; width: auto; } #links a { width: 32px; height: 32px; }
+  body { font-size: 16px; border-width: 2px; padding: 2px; } .bar h1 { font-size: 18px; } main { margin: 6px 4px 0; } #tip { font-size: 15px; top: auto; bottom: 14px; } #tabs { right: 8px; top: 8px; } #tabs button { min-width: 0; padding-inline: 9px; font-size: 16px; } #brand { width: 150px; left: 10px; top: 10px; } #links { left: 10px; top: 92px; } #links a { width: 32px; height: 32px; }
   #row { flex-wrap: wrap; padding: 8px 6px; gap: 7px; } #row button { height: 48px; flex: 1 1 auto; margin-left: 0; } #row .go { flex: 1 1 100%; height: 56px; } footer { font-size: 15px; flex-wrap: wrap; } footer span { flex: 1 1 100%; } footer button, footer label { flex: 1 1 auto; justify-content: center; }
   #book { --ph: min(100dvh - 170px, (100vw - 26px) / .71); inset: 45px 3px 3px; } #book .row { flex-wrap: wrap; gap: 7px; } #leaf { order: 3; margin: auto 0; }
 }
@@ -103,7 +105,7 @@ dialog .row button { height: 46px; min-width: 120px; }
 @media (orientation: landscape) and (max-height: 500px) {
   :root { --sl: max(10px, env(safe-area-inset-left)); --sr: max(10px, env(safe-area-inset-right)); --sb: max(8px, env(safe-area-inset-bottom)); }
   body { font-size: 15px; border: 0; padding: 0; } header.bar { display: none; } main { position: fixed; inset: 0; margin: 0; border: 0; }
-  #brand { width: 112px; left: var(--sl); top: 8px; } #links { left: var(--sl); top: 70px; width: 128px; gap: 3px; } #links a { width: 29px; height: 29px; } #links svg { width: 17px; height: 17px; }
+  #brand { width: 112px; left: var(--sl); top: 8px; } #links { left: var(--sl); top: 70px; gap: 3px; } #links a { width: 29px; height: 29px; } #links svg { width: 17px; height: 17px; }
   #tabs { right: var(--sr); top: 8px; } #tabs button { height: 36px; min-width: 0; padding: 0 9px; font-size: 15px; } #tabs [aria-pressed=true] { padding: 2px 8px 0 10px; }
   #tip { font-size: 14px; top: 8px; bottom: auto; max-width: calc(100vw - 470px); min-width: 170px; padding: 2px 9px 4px; }
   .side { width: 42px; height: 58px; top: calc(50% - 40px); } #prev { left: calc(var(--sl) + 132px); } #next { right: var(--sr); }
