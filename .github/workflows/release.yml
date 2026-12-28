@@ -8,7 +8,7 @@ permissions: { contents: write }
 concurrency: { group: launcher }
 jobs:
   build:
-    strategy: { fail-fast: false, matrix: { include: [{ os: windows-latest, flag: --win }, { os: macos-latest, flag: --mac }, { os: ubuntu-latest, flag: --linux }] } }
+    strategy: { fail-fast: false, matrix: { include: [{ os: windows-latest, flag: --win }, { os: macos-15-intel, flag: --mac }, { os: ubuntu-latest, flag: --linux }] } } # an Intel Mac: GitHub often has no newer ones free, and both make the same app
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
