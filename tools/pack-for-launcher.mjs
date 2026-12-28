@@ -1,4 +1,4 @@
-// Makes a finished web game available to the launcher. Run it right after the build: node pack-for-launcher.mjs --id=break-cover --folder=dist --version=2.0 [--notes=notes.json] [--serve=server.js]
+// Makes a finished web game available to the launcher. Run it right after the build: node pack-for-launcher.mjs --id=break-cover --folder=dist --version=2.0 [--notes=news.json] [--serve=server.js]
 // It adds launcher/game.json and one package to the build folder, so the game's own server hands them out. Needs nothing but Node.js.
 import { createHash } from 'crypto'; import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'fs'; import path from 'path'; import { crc32, deflateRawSync } from 'zlib';
 const a = Object.fromEntries(process.argv.slice(2).map(s => { const m = /^--([a-z]+)=([\s\S]*)$/.exec(s); if (!m) throw new Error('Not understood: ' + s); return [m[1], m[2]]; })), { id, folder, version = '', notes, serve = '' } = a, begin = serve || 'index.html';
@@ -15,6 +15,8 @@ for (const f of files) {
   c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); h.copy(c, 6, 4, 30); c.writeUInt32LE(at, 42); dir.push(c, name); add(h); add(name); add(body);
 }
 const start = at; for (const d of dir) add(d); const e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(files.length, 8); e.writeUInt16LE(files.length, 10); e.writeUInt32LE(at - start, 12); e.writeUInt32LE(start, 16); add(e);
-const zip = Buffer.concat(parts), sha256 = createHash('sha256').update(zip).digest('hex'), build = sha256.slice(0, 12), name = `${id}-${build}.zip`; let list = []; if (notes && existsSync(notes)) list = JSON.parse(readFileSync(notes, 'utf8'));
-mkdirSync(out); writeFileSync(path.join(out, name), zip); writeFileSync(path.join(out, 'game.json'), JSON.stringify({ id, version, ...(serve ? { serve } : {}), build, date: new Date().toISOString(), size: zip.length, sha256, zip: name, notes: list }, null, 1));
+const zip = Buffer.concat(parts), sha256 = createHash('sha256').update(zip).digest('hex'), build = sha256.slice(0, 12), name = `${id}-${build}.zip`; mkdirSync(out);
+// what's new, newest first: [{ version, title, notes: [...], clips: [[path of a picture or moving picture, what it shows]] }]. The pictures are copied next to the package
+const news = (notes && existsSync(notes) ? JSON.parse(readFileSync(notes, 'utf8')) : []).slice(0, 4).map(n => ({ ...n, clips: (n.clips || []).filter(c => existsSync(c[0])).map(([f, says]) => { const b = readFileSync(f), as = createHash('sha256').update(b).digest('hex').slice(0, 10) + path.extname(f).toLowerCase(); writeFileSync(path.join(out, as), b); return [as, says]; }) }));
+ writeFileSync(path.join(out, name), zip); writeFileSync(path.join(out, 'game.json'), JSON.stringify({ id, version, ...(serve ? { serve } : {}), build, date: new Date().toISOString(), size: zip.length, sha256, zip: name, news }, null, 1));
 console.log(`Ready for the launcher: ${id} ${version}, ${files.length} files, ${(zip.length / 1e6).toFixed(1)} MB`);

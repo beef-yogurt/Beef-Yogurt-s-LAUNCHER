@@ -219,7 +219,8 @@
       ]
      ]
     }
-   ]
+   ],
+   "play": "https://break-cover-production.up.railway.app/"
   },
   {
    "id": "trigger-line",
@@ -422,7 +423,7 @@
    "type": "condensed",
    "color": "#b9460f",
    "windowed": true,
-   "from": "https://github.com/beef-yogurt/Launcher/releases/download/civic",
+   "from": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/download/civic",
    "disc": "civic-disc.jpg",
    "back": {
     "title": "One real car, down to the washers.",
@@ -513,7 +514,7 @@
    "type": "",
    "color": "#4a1d96",
    "windowed": true,
-   "from": "https://github.com/beef-yogurt/Launcher/releases/download/streamsim",
+   "from": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/download/streamsim",
    "disc": "streamsim-disc.jpg",
    "back": {
     "title": "Your own audience.",
@@ -556,8 +557,11 @@
       ],
       [
        "OBS stream",
-       "Send your stream straight in. This one also needs ffmpeg on your PC."
+       "Send your stream straight in. Needs ffmpeg on your PC."
       ]
+     ],
+     "text": [
+      "The OBS stream only works in the Windows app."
      ]
     },
     {

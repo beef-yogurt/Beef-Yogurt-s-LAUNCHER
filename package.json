@@ -5,7 +5,7 @@
   "private": true,
   "description": "Download, play and update every Beef Yogurt game from one place",
   "author": "Beef Yogurt",
-  "homepage": "https://github.com/beef-yogurt/Launcher",
+  "homepage": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER",
   "main": "app/main.cjs",
   "scripts": {
     "start": "npm run scene && electron .",
@@ -28,7 +28,7 @@
     "icon": "build/icon.png",
     "publish": {
       "provider": "generic",
-      "url": "https://github.com/beef-yogurt/Launcher/releases/latest/download"
+      "url": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/latest/download"
     },
     "win": {
       "target": [

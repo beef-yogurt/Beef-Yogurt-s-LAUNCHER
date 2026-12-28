@@ -1,7 +1,7 @@
 // The game library: which games exist, which build of each is on this PC, and getting the newest one. No windows in here, so it can be tested on its own.
 const fs = require('fs'), fsp = fs.promises, path = require('path'), crypto = require('crypto'), { EventEmitter } = require('events'), { pipeline } = require('stream/promises'), { Transform, Readable } = require('stream');
 const yauzl = require('yauzl');
-const ID = /^[a-z0-9][a-z0-9-]{0,40}$/, BUILD = /^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/, SHA = /^[a-f0-9]{64}$/, ART = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(jpg|png|webp)$/;
+const ID = /^[a-z0-9][a-z0-9-]{0,40}$/, BUILD = /^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/, SHA = /^[a-f0-9]{64}$/, ART = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(jpg|png|webp|gif)$/;
 const text = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 
 /** what is printed on the case, the disc and in the manual */
@@ -14,11 +14,11 @@ function extras(g) {
 function readCatalog(j) {
   const seen = new Set();
   return (Array.isArray(j?.games) ? j.games : []).filter(g => g && ID.test(g.id) && !seen.has(g.id) && seen.add(g.id))
-    .map(g => ({ id: g.id, name: text(g.name, 60) || g.id, about: text(g.about, 400), art: ART.test(g.art || '') ? g.art : '', ...extras(g), type: ['condensed', 'stencil'].includes(g.type) ? g.type : '', windowed: g.windowed === true, from: /^https:\/\/[^\s?#]+$/.test(g.from || '') ? g.from.replace(/\/+$/, '') : '' }));
+    .map(g => ({ id: g.id, name: text(g.name, 60) || g.id, about: text(g.about, 400), art: ART.test(g.art || '') ? g.art : '', ...extras(g), type: ['condensed', 'stencil'].includes(g.type) ? g.type : '', windowed: g.windowed === true, play: /^https:\/\/[^\s]+$/.test(g.play || '') ? g.play : '', from: /^https:\/\/[^\s?#]+$/.test(g.from || '') ? g.from.replace(/\/+$/, '') : '' }));
 }
 function readManifest(j, id) {
   if (!j || j.id !== id || !BUILD.test(j.build || '') || !SHA.test(j.sha256 || '') || !/^[A-Za-z0-9._-]+\.zip$/.test(j.zip || '') || !(j.size > 0)) return null;
-  return { id, serve: /^[a-z][a-z-]{0,30}\.js$/.test(j.serve || '') ? j.serve : '', build: j.build, version: text(j.version, 24), date: text(j.date, 40), size: j.size, sha256: j.sha256, zip: j.zip, notes: (Array.isArray(j.notes) ? j.notes : []).map(n => text(n, 300)).filter(Boolean).slice(0, 12) };
+  return { id, serve: /^[a-z][a-z-]{0,30}\.js$/.test(j.serve || '') ? j.serve : '', build: j.build, version: text(j.version, 24), date: text(j.date, 40), size: j.size, sha256: j.sha256, zip: j.zip, news: (Array.isArray(j.news) ? j.news : []).filter(n => n && typeof n === 'object').slice(0, 4).map(n => ({ version: text(n.version, 24), title: text(n.title, 60), notes: (Array.isArray(n.notes) ? n.notes : []).map(t => text(t, 300)).filter(Boolean).slice(0, 14), clips: (Array.isArray(n.clips) ? n.clips : []).filter(c => Array.isArray(c) && ART.test(c[0] || '')).slice(0, 8).map(c => [c[0], text(c[1], 120)]) })) };
 }
 
 /** unpacks a zip into an empty folder. Refuses links and anything that points outside the folder */
@@ -92,7 +92,7 @@ class Library extends EventEmitter {
       await unzip(part, fresh); if (!fs.existsSync(path.join(fresh, m.serve || 'index.html'))) throw new Error('damaged: nothing to start');
       signal.throwIfAborted();
       await fsp.rm(to, { recursive: true, force: true }); await fsp.rename(fresh, to);
-      this.have[id] = { serve: m.serve, windowed: !!this.games.find(g => g.id === id)?.windowed, build: m.build, version: m.version, date: m.date, notes: m.notes, size: m.size, played: this.have[id]?.played || 0 }; this.write('installed.json', this.have);
+      this.have[id] = { serve: m.serve, windowed: !!this.games.find(g => g.id === id)?.windowed, build: m.build, version: m.version, date: m.date, news: m.news, size: m.size, played: this.have[id]?.played || 0 }; this.write('installed.json', this.have);
     } finally { await fsp.rm(part, { force: true }).catch(() => { }); await fsp.rm(fresh, { recursive: true, force: true }).catch(() => { }); }
     await this.tidy(id);
   }
@@ -105,7 +105,7 @@ class Library extends EventEmitter {
   async remove(id) { if (this.jobs[id] || this.running(id)) return false; delete this.have[id]; this.write('installed.json', this.have); await fsp.rm(path.join(this.root, id), { recursive: true, force: true }).catch(() => { }); this.change(); return true; }
   played(id) { if (this.have[id]) { this.have[id].played = Date.now(); this.write('installed.json', this.have); } }
   view() {
-    return this.games.map(g => { const h = this.have[g.id], l = this.latest[g.id], j = this.jobs[g.id], s = l || h; return { ...g, state: this.state(g.id), installed: !!h, running: this.running(g.id), version: h?.version || l?.version || '', next: l?.version || '', date: s?.date || '', size: l?.size || 0, notes: s?.notes || [], error: this.errors[g.id] || '', job: j ? { phase: j.phase, got: j.got, total: j.total } : null }; });
+    return this.games.map(g => { const h = this.have[g.id], l = this.latest[g.id], j = this.jobs[g.id], s = l || h; return { ...g, state: this.state(g.id), installed: !!h, running: this.running(g.id), version: h?.version || l?.version || '', next: l?.version || '', build: l?.build || '', date: s?.date || '', size: l?.size || 0, news: s?.news || [], error: this.errors[g.id] || '', job: j ? { phase: j.phase, got: j.got, total: j.total } : null }; });
   }
 }
 module.exports = { Library, readCatalog, readManifest, unzip, ID, ART };

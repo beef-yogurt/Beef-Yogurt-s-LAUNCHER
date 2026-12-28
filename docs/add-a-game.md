@@ -1,13 +1,14 @@
-# Adding a game
+# Adding a project
 
-The launcher downloads each game from that game's own server. No game files live in this repository.
+The launcher downloads each project from that project's own server. Projects that aren't open source never have files in this repository.
 
-1. Copy `tools/pack-for-launcher.mjs` into the game's repository.
-2. Run it right after the web build, on the host that serves the game: `node tools/pack-for-launcher.mjs --id=my-game --folder=dist --version=1.0 --notes=notes.json`. It adds a `launcher` folder to the build. `notes.json` is optional: a list of sentences for "What's new".
-3. If the game has an online server, build it with the server's full address. The launcher's copy runs on the player's PC, so it can't work the address out from the page.
-4. Add the game to `games.json` here, with its `id`, `name`, `about`, a picture from `art/`, and `from`, the address of its site. Leave `from` out and it shows as "Coming soon".
+1. Copy `tools/pack-for-launcher.mjs` into the project's repository.
+2. Run it right after the web build, on the host that serves it: `node tools/pack-for-launcher.mjs --id=my-game --folder=dist --version=1.0 --notes=news.json`. It adds a `launcher` folder to the build.
+3. `news.json` is what people see when there's an update, newest first: `[{"version":"1.0","title":"First","notes":["One sentence each."],"clips":[["path/to/clip.webp","What it shows"]]}]`. Clips can be GIF, WebP, PNG or JPG.
+4. If it has an online server, build it with the server's full address. The copy on a player's PC can't work the address out from the page. For the browser version, serve `/launcher/` with `access-control-allow-origin: *`.
+5. Add it to `games.json` here, with its `id`, `name`, `about`, a picture from `art/`, `from` (where the package is) and `play` (its web address, for the browser version). Leave out both and it shows as "Coming soon".
 
-Launchers pick up a changed `games.json` within minutes, without a new launcher version. After that, every update of the game's site reaches players by itself.
+Launchers pick up a changed `games.json` within minutes, without a new launcher version. After that, every update of the project reaches people by itself.
 
 ## The case, the disc and the manual
 
@@ -15,4 +16,8 @@ All in `games.json`: `art` is the cover, `logo` an optional picture of the name 
 
 `windowed: true` starts it in a window instead of full screen. The case and disc are drawn by `scene/scene.js`; run `npm run scene` after changing it.
 
-StreamSim and the Civic have no server, so `.github/workflows/projects.yml` packs them from their public repositories every six hours.
+## What runs by itself
+
+- `release.yml` builds, tries out and releases the Windows app after every change to it.
+- `web.yml` publishes the browser version, after every change and every six hours.
+- `projects.yml` packs StreamSim and the Civic from their public repositories every six hours, since they have no server. Their news comes from their changelogs.

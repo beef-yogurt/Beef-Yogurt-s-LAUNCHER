@@ -3,7 +3,7 @@ name: Projects
 on:
   schedule: [{ cron: '17 */6 * * *' }]
   workflow_dispatch:
-  push: { branches: [main], paths: ['.github/workflows/projects.yml', 'tools/pack-for-launcher.mjs'] }
+  push: { branches: [main], paths: ['.github/workflows/projects.yml', 'tools/**'] }
 permissions: { contents: write }
 concurrency: { group: projects }
 jobs:
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Get the project
-        env: { REPO: '${{ matrix.repo }}' }
+        env: { REPO: '${{ matrix.repo }}', GIT_TERMINAL_PROMPT: '0' }
         run: git clone --depth 1 "https://github.com/beef-yogurt/$REPO" project || { echo "::notice::$REPO is private, so it stays 'Coming soon' in the launcher"; exit 0; }
       - name: Pack it
         env: { ID: '${{ matrix.id }}', GH_TOKEN: '${{ github.token }}' }
@@ -23,4 +23,4 @@ jobs:
           old=$(curl -sfL "https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/game.json" | grep '"build"' || true); new=$(grep '"build"' out/launcher/game.json)
           if [ "$old" = "$new" ]; then echo "Nothing new."; exit 0; fi
           gh release view "$ID" >/dev/null 2>&1 || gh release create "$ID" --latest=false --title "$ID" --notes "Files for the launcher. Get the launcher itself from the latest release."
-          gh release upload "$ID" out/launcher/*.zip --clobber; gh release upload "$ID" out/launcher/game.json --clobber
+          find out/launcher -type f ! -name game.json -print0 | xargs -0 gh release upload "$ID" --clobber; gh release upload "$ID" out/launcher/game.json --clobber

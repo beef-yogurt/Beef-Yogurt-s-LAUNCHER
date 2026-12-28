@@ -1,5 +1,5 @@
 // Where the launcher looks for games. Change REPO if the GitHub repository ever moves.
-const REPO = 'beef-yogurt/Launcher';
+const REPO = 'beef-yogurt/Beef-Yogurt-s-LAUNCHER';
 module.exports = {
   REPO,
   list: `https://raw.githubusercontent.com/${REPO}/main/games.json`,

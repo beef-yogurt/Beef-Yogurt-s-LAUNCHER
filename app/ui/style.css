@@ -1,11 +1,11 @@
-@font-face { font-family: Pixel; src: url(fonts/pixelify.woff2); font-weight: 400 700; }
+@font-face { font-family: Pixel; src: url(fonts/jersey-10.woff2); font-weight: 400 700; size-adjust: 128%; }
 @font-face { font-family: Condensed; src: url(fonts/barlow-condensed.woff2); font-weight: 700; }
 @font-face { font-family: Condensed; src: url(fonts/barlow-condensed-500.woff2); font-weight: 500; }
 @font-face { font-family: Stencil; src: url(fonts/stencil.woff2); font-weight: 100 900; }
 :root { --face: #c3c3c3; --lit: #fff; --dim: #4a4a4a; --grape: #3b0a78; --pink: #e0479e; --out: var(--lit) var(--dim) var(--dim) var(--lit); --in: var(--dim) var(--lit) var(--lit) var(--dim); }
 * { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; overflow: hidden; }
-body { background: var(--face); color: #000; font: 500 18px/1.35 Pixel, monospace; user-select: none; font-variant-ligatures: none; border: 3px solid; border-color: var(--out); padding: 4px; display: flex; flex-direction: column; }
+html, body { height: 100%; overflow: hidden; } html { background: #1b0638; }
+body { height: 100dvh; background: var(--face); color: #000; font: 500 18px/1.35 Pixel, monospace; user-select: none; font-variant-ligatures: none; border: 3px solid; border-color: var(--out); padding: 4px; display: flex; flex-direction: column; }
 button { font: inherit; color: #000; background: var(--face); border: 3px solid; border-color: var(--out); padding: 0 16px; cursor: default; }
 button:active:not(:disabled) { border-color: var(--in); padding: 2px 14px 0 18px; }
 button:disabled { color: #5c5c5c; text-shadow: 1px 1px 0 #fff; }
@@ -30,7 +30,7 @@ main { position: relative; flex: 1; min-height: 0; margin: 10px 8px 0; border: 3
 #rain { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9; }
 
 /* the manual, big enough to read, with real pages to turn */
-#book { position: fixed; inset: 49px 7px 7px; z-index: 5; display: flex; flex-direction: column; background: #12041fe8; --ph: min(100vh - 170px, (100vw - 60px) / 1.44); --pw: calc(var(--ph) * .71); }
+#book { overflow: hidden; position: fixed; inset: 49px 7px 7px; z-index: 5; display: flex; flex-direction: column; background: #12041fe8; --ph: min(100dvh - 170px, (100vw - 60px) / 1.44); --pw: calc(var(--ph) * .71); }
 #book .row { background: var(--face); padding: 10px; min-height: 0; } #book .row button { height: 46px; } #leaf { margin-left: 10px; }
 #pages { flex: 1; position: relative; perspective: 2400px; min-height: 0; }
 .leaf { position: absolute; top: calc(50% - var(--ph) / 2); left: 50%; width: var(--pw); height: var(--ph); transform-origin: 0 50%; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.45,.05,.3,1); }
@@ -72,8 +72,16 @@ dialog[open] { display: flex; flex-direction: column; }
 dialog::backdrop { background: #0006; }
 dialog .body { overflow-y: auto; margin: 12px 10px; padding: 14px 16px; background: #fff; border: 2px solid; border-color: var(--in); }
 dialog .body p + p { margin-top: 10px; }
+dialog.wide { width: min(820px, 92vw); } dialog h3 { font-size: 21px; margin-bottom: 8px; } dialog hr { border: 0; border-top: 2px solid #c3c3c3; margin: 18px 0 14px; }
+.clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin: 10px 0; } .clips figure { margin: 0; } .clips img { display: block; width: 100%; border: 2px solid; border-color: var(--in); } .clips figcaption { font-size: 16px; margin-top: 4px; }
 dialog ul { padding: 0 0 0 22px; margin-top: 10px; display: grid; gap: 8px; list-style: square; }
-dialog .row { justify-content: flex-end; padding: 0 10px 10px; min-height: 0; }
+dialog .row { flex-wrap: wrap; justify-content: flex-end; padding: 0 10px 10px; min-height: 0; }
 dialog .row button { height: 46px; min-width: 120px; }
 ::-webkit-scrollbar { width: 18px; } ::-webkit-scrollbar-track { background: #e2e2e2; } ::-webkit-scrollbar-thumb { background: var(--face); border: 3px solid; border-color: var(--out); }
 @media (prefers-reduced-motion: reduce) { .leaf, #pages { transition: none; } }
+/* phones and small windows */
+@media (max-width: 720px) {
+  body { font-size: 16px; border-width: 2px; padding: 2px; } .bar h1 { font-size: 18px; } main { margin: 6px 4px 0; } #tip { font-size: 15px; padding: 0 12px; }
+  #row { flex-wrap: wrap; padding: 8px 6px; gap: 7px; } #row button { height: 48px; flex: 1 1 auto; margin-left: 0; } #row .go { flex: 1 1 100%; height: 56px; } footer { font-size: 15px; }
+  #book { --ph: min(100dvh - 210px, (100vw - 26px) / .71); inset: 45px 3px 3px; } #book .row { flex-wrap: wrap; gap: 7px; } #leaf { order: 3; margin: auto 0; }
+}

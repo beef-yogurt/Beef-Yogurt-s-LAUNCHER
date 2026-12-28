@@ -1,0 +1,28 @@
+# Puts the browser version of the shelf on GitHub Pages, with the newest Civic and StreamSim inside. Runs after every change here and every six hours.
+name: Browser version
+on:
+  push: { branches: [main], paths: ['app/ui/**', 'app/config.cjs', 'scene/**', 'web/**', 'art/**', 'games.json', 'tools/**', 'docs/launcher.jpg', '.github/workflows/web.yml'] }
+  schedule: [{ cron: '47 */6 * * *' }]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: web, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Get the open projects
+        env: { GIT_TERMINAL_PROMPT: '0' }
+        run: |
+          for p in streamsim=StreamSim civic=Civic-EG-Living-Manual; do id=${p%%=*}; repo=${p#*=}
+            if git clone -q --depth 1 "https://github.com/beef-yogurt/$repo" "/tmp/src-$id"; then bash tools/pack-project.sh "$id" "/tmp/src-$id" "/tmp/out-$id"; else echo "::notice::$repo is private, so it stays 'Coming soon'"; fi
+          done
+      - run: node tools/build-web.mjs site streamsim=/tmp/out-streamsim civic=/tmp/out-civic
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: d
+        uses: actions/deploy-pages@v4

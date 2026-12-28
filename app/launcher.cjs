@@ -8,12 +8,15 @@ module.exports = () => {
   // only for testing from the source folder: take everything from another address
   const T = !app.isPackaged && process.env.LAUNCHER_FROM; if (T) conf = { ...conf, list: T + '/games.json', art: f => T + '/art/' + f, feed: g => T + '/' + g.id };
   const data = app.getPath('userData'), here = path.join(__dirname, '..'), UI = path.join(__dirname, 'ui'), artDir = path.join(data, 'art'), setFile = path.join(data, 'settings.json');
-  let set = { auto: true }; try { set = { ...set, ...JSON.parse(fs.readFileSync(setFile, 'utf8')) }; } catch { /* first start */ }
+  let set = { auto: false, skip: [] }; try { set = { ...set, ...JSON.parse(fs.readFileSync(setFile, 'utf8')) }; } catch { /* first start */ }
   let win, lib, self = '', up = null; const kids = {}, opening = new Set();
   const view = () => ({ games: lib.view().map(g => ({ ...g, opening: opening.has(g.id) })), online: lib.online, checked: lib.checked, set, self, version: app.getVersion() });
   let queued = false; const push = () => { if (queued) return; queued = true; setTimeout(() => { queued = false; if (win && !win.isDestroyed()) win.webContents.send('state', view()); }, 40); };
 
-  async function look() { await lib.check(); if (set.auto) for (const g of lib.games) if (lib.stale(g.id) && !lib.jobs[g.id]) lib.install(g.id); up?.checkForUpdates().catch(() => { }); }
+  const keep = () => { try { fs.writeFileSync(setFile, JSON.stringify(set)); } catch { /* not important */ } }, skip = (id, yes) => { set.skip = set.skip.filter(x => x !== id); if (yes) set.skip.push(id); keep(); };
+  /** new games arrive by themselves, one after another, unless the player stopped or removed them. Updates only do when the box is ticked */
+  let queue = Promise.resolve(); const get = id => { queue = queue.then(() => lib.jobs[id] || (lib.have[id] ? !set.auto || !lib.stale(id) : set.skip.includes(id)) ? null : lib.install(id)).catch(() => { }); };
+  async function look() { await lib.check(); for (const g of lib.games) if (lib.latest[g.id] && !lib.errors[g.id]) get(g.id); up?.checkForUpdates().catch(() => { }); }
   /** the newest build before playing, but never keep anyone waiting on a bad connection. The disc hangs over the drive meanwhile */
   async function fresh(id) { if (!lib.have[id]) return false; if (!lib.running(id)) { await Promise.race([lib.check(), new Promise(r => setTimeout(r, 3000))]); if (set.auto && lib.stale(id)) await lib.install(id); else if (lib.jobs[id]) await lib.jobs[id].done; } return !!lib.have[id]; }
   async function play(id) {
@@ -31,10 +34,10 @@ module.exports = () => {
   const known = id => typeof id === 'string' && lib.games.some(g => g.id === id);
   ipcMain.handle('state', view);
   ipcMain.handle('do', async (e, what, id) => {
-    if (what === 'check') return look(); if (what === 'auto') { set.auto = !!id; try { fs.writeFileSync(setFile, JSON.stringify(set)); } catch { /* not important */ } push(); if (set.auto) look(); return; }
+    if (what === 'check') return look(); if (what === 'auto') { set.auto = !!id; keep(); push(); if (set.auto) look(); return; }
     if (what === 'restart' && self === 'ready') { up.quitAndInstall(true, true); return; }
     if (!known(id)) return;
-    if (what === 'install') return void lib.install(id); if (what === 'cancel') return lib.cancel(id); if (what === 'fresh') return fresh(id); if (what === 'play') return play(id); if (what === 'remove') return lib.remove(id);
+    if (what === 'install') { if (!lib.have[id]) skip(id, false); return void lib.install(id); } if (what === 'cancel') { if (!lib.have[id]) skip(id, true); return lib.cancel(id); } if (what === 'fresh') return fresh(id); if (what === 'play') return play(id); if (what === 'remove') { skip(id, true); return lib.remove(id); }
   });
 
   ipcMain.on('win', (e, what) => { if (!win) return; if (what === 'min') win.minimize(); if (what === 'max') win.isMaximized() ? win.unmaximize() : win.maximize(); if (what === 'close') win.close(); });
@@ -48,6 +51,10 @@ module.exports = () => {
         p = p.slice(4); if (!ART.test(p)) return new Response('', { status: 404 });
         for (const f of [path.join(here, 'art', p), path.join(artDir, p)]) if (fs.existsSync(f)) return new Response(fs.readFileSync(f), { headers: { 'content-type': 'image/' + (p.endsWith('jpg') ? 'jpeg' : p.split('.').pop()) } });
         try { const a = await net.fetch(conf.art(p)); if (!a.ok) throw 0; const b = Buffer.from(await a.arrayBuffer()); fs.mkdirSync(artDir, { recursive: true }); fs.writeFileSync(path.join(artDir, p), b); return new Response(b, { headers: { 'content-type': a.headers.get('content-type') || 'image/jpeg' } }); } catch { return new Response('', { status: 404 }); }
+      }
+      const news = /^news\/([a-z0-9-]+)\/([^/]+)$/.exec(p); if (news) {
+        const g = lib.games.find(x => x.id === news[1]), from = g && conf.feed(g), f = path.join(data, 'news', news[1] + '-' + news[2]); if (!from || !ART.test(news[2])) return new Response('', { status: 404 }); const type = 'image/' + (news[2].endsWith('jpg') ? 'jpeg' : news[2].split('.').pop());
+        if (fs.existsSync(f)) return new Response(fs.readFileSync(f), { headers: { 'content-type': type } }); try { const a = await net.fetch(from + '/' + news[2]); if (!a.ok) throw 0; const b = Buffer.from(await a.arrayBuffer()); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, b); return new Response(b, { headers: { 'content-type': type } }); } catch { return new Response('', { status: 404 }); }
       }
       const f = path.join(UI, path.normalize('/' + (p || 'index.html'))); return f.startsWith(UI + path.sep) ? net.fetch(pathToFileURL(f).toString()) : new Response('', { status: 404 });
     });
