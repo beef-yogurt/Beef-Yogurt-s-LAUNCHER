@@ -345,8 +345,12 @@
        "Grenade. Hold to aim, let go to throw"
       ],
       [
-       "4",
-       "Frag or smoke"
+       "H",
+       "Flashbang, thrown the same way"
+      ],
+      [
+       "T",
+       "Smoke, thrown the same way"
       ]
      ]
     },
