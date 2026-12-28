@@ -4,7 +4,7 @@ name: Android app
 on:
   push: { branches: [main], paths: ['android/**', '.github/workflows/android.yml'] }
   workflow_dispatch:
-permissions: { contents: read }
+permissions: { contents: write }
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -12,8 +12,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: android/build.sh
-      - uses: actions/upload-artifact@v4
-        with: { name: unsigned, path: android/out/unsigned.apk }
       - name: Use the signed copy, or sign this build for the test only
         run: |
           F=android/Beef-Yogurts-Vibe-Projects-Android.apk; [ -f $F ] && cp $F test.apk && exit 0
@@ -22,6 +20,9 @@ jobs:
       - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with: { api-level: 35, target: google_apis, arch: x86_64, profile: pixel_6, cores: 4, ram-size: 6144M, emulator-options: '-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim', script: bash android/try.sh test.apk }
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: shots, path: shots }
+      - name: Keep the test pictures on the branch "tests"
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/t && cp shots/* android/out/unsigned.apk /tmp/t/ 2>/dev/null || exit 0
+          cd /tmp/t && git init -q && git add . && git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Android" && git push -qf "https://x:${{ github.token }}@github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/tests-Android"

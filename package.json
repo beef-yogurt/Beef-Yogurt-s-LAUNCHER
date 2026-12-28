@@ -76,6 +76,9 @@
         "NSCameraUsageDescription": "StreamSim shows your camera on your practice stream.",
         "NSMicrophoneUsageDescription": "StreamSim listens so its chat can react to you."
       }
+    },
+    "toolsets": {
+      "appimage": "1.0.3"
     }
   },
   "devDependencies": {
