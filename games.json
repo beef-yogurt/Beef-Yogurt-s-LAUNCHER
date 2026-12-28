@@ -428,6 +428,189 @@
    "play": "https://trigger-line-production.up.railway.app/"
   },
   {
+   "id": "fair-line",
+   "name": "Fair Line",
+   "art": "fair-line.jpg",
+   "logo": "fl-logo.png",
+   "type": "condensed",
+   "color": "#174632",
+   "from": "https://beef-yogurt.github.io/Fair-Line",
+   "disc": "fl-disc.jpg",
+   "back": {
+    "title": "One good swing at a time.",
+    "text": "Casual 3D golf. Pull the ball back, let go when the needle crosses the middle, then drive the cart to wherever it landed.",
+    "pics": [
+     "fl-flight.jpg",
+     "fl-cart.jpg",
+     "fl-putt.jpg"
+    ],
+    "points": [
+     "27 holes on three courses",
+     "A cart you can drive anywhere",
+     "Two to six players, no accounts",
+     "Mouse, keys, controller or touch"
+    ]
+   },
+   "manual": [
+    {
+     "title": "Pick your spot",
+     "pic": "fl-plan.jpg",
+     "text": [
+      "You start above the hole. Drag the target to where the ball should land, and the club changes to suit.",
+      "Scroll or pinch to zoom. Press Ready when you like the look of it."
+     ]
+    },
+    {
+     "title": "Your swing",
+     "pic": "fl-pull.jpg",
+     "text": [
+      "Pull the ball back until it sits in the ring. Let go when the needle crosses the middle.",
+      "Pull past the ring for extra distance, but the needle speeds up."
+     ]
+    },
+    {
+     "title": "Controls",
+     "keys": [
+      [
+       "Mouse",
+       "Drag to aim, pull the ball to swing"
+      ],
+      [
+       "Space",
+       "Swing, three taps"
+      ],
+      [
+       "Enter",
+       "Ready, or back to the plan"
+      ],
+      [
+       "A and D",
+       "Aim left and right"
+      ],
+      [
+       "W and S",
+       "Target farther or nearer"
+      ],
+      [
+       "Q and E",
+       "Longer or shorter club"
+      ],
+      [
+       "F",
+       "Spin"
+      ],
+      [
+       "Shift",
+       "Fine aim, hold"
+      ],
+      [
+       "V",
+       "Look around, hold"
+      ],
+      [
+       "G",
+       "Take the cart, or leave it"
+      ],
+      [
+       "Tab",
+       "Scorecard"
+      ]
+     ],
+     "text": [
+      "You can change every key in Settings."
+     ]
+    },
+    {
+     "title": "Spin and wind",
+     "list": [
+      [
+       "Topspin",
+       "The ball runs on after it lands."
+      ],
+      [
+       "Backspin",
+       "It stops quickly, or rolls back."
+      ],
+      [
+       "Sidespin",
+       "It curves in the air."
+      ],
+      [
+       "Wind",
+       "The arrow shows where it blows. Aim into it."
+      ]
+     ],
+     "text": [
+      "On Meadow Loop the guide line allows for the wind. On the other courses you judge it."
+     ]
+    },
+    {
+     "title": "Mind your lie",
+     "pic": "fl-bunker.jpg",
+     "list": [
+      [
+       "Fairway",
+       "A clean hit."
+      ],
+      [
+       "Rough",
+       "Takes some distance."
+      ],
+      [
+       "Bunker",
+       "Takes half. Use the sand wedge."
+      ],
+      [
+       "Water",
+       "One extra stroke, and a drop."
+      ]
+     ]
+    },
+    {
+     "title": "Read the green",
+     "pic": "fl-putt.jpg",
+     "text": [
+      "Dots on the grid run downhill. Turn the line until it glows gold, then pull into the ring.",
+      "Too fast and the ball skips over the hole."
+     ]
+    },
+    {
+     "title": "Take the cart",
+     "pic": "fl-drive.jpg",
+     "text": [
+      "Drive anywhere between shots. The ball stays where it is, and the cart stays where you park it."
+     ]
+    },
+    {
+     "title": "The courses",
+     "pic": "fl-black.jpg",
+     "list": [
+      [
+       "Meadow Loop",
+       "Wide fairways, light wind. Start here."
+      ],
+      [
+       "Cedar Bend",
+       "Doglegs, and water where you want to land."
+      ],
+      [
+       "Black Circuit",
+       "Narrow and windy. Every shot needs a plan."
+      ]
+     ]
+    },
+    {
+     "title": "Play with friends",
+     "text": [
+      "Press Play with friends and share your five-letter code or the link. Up to six can play.",
+      "Whoever is farthest from the hole goes next. Everyone gets a ball color and a cart with a bag to match.",
+      "Friends in a browser, on a phone or in the app can all join."
+     ]
+    }
+   ],
+   "play": "https://beef-yogurt.github.io/Fair-Line/"
+  },
+  {
    "id": "civic",
    "name": "Civic EG",
    "made": "December 25, 2026",
