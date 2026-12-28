@@ -27,7 +27,7 @@ On a computer, the app downloads the newest version of every project for you. On
 
 ![An open case with a manual and a disc](docs/open-case.jpg)
 
-- **Break Cover** is a tactical cover shooter, 8 against 8.
+- **Cover Break** is a tactical cover shooter, 8 against 8.
 - **Trigger Line** is an easygoing arcade shooter that teaches you where to aim, alone with bots or online with friends.
 - **Fair Line** is casual 3D golf: 33 courses, a cart to drive, and up to six players.
 - **Civic EG** is one real 1994 Civic in 3D, down to the washers. Pull it apart and learn to fix it.
