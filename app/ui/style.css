@@ -99,3 +99,17 @@ dialog .row button { height: 46px; min-width: 120px; }
 
 .front i img { position: static; display: inline-block; width: 62%; }
 .qr { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%) rotate(-2deg); width: 58%; height: auto; padding: 4% 4% 3%; background: #fff; border: 0; box-shadow: 0 6px 18px #0009; cursor: pointer; font: 700 calc(var(--ph) * .036)/1.2 Condensed, sans-serif; } .qr:active:not(:disabled) { padding: 4% 4% 3%; } .qr img { display: block; width: 100%; image-rendering: pixelated; margin-bottom: 3%; }
+/* a phone held sideways: the scene fills the screen and everything else sits in its corners */
+@media (orientation: landscape) and (max-height: 500px) {
+  :root { --sl: max(10px, env(safe-area-inset-left)); --sr: max(10px, env(safe-area-inset-right)); --sb: max(8px, env(safe-area-inset-bottom)); }
+  body { font-size: 15px; border: 0; padding: 0; } header.bar { display: none; } main { position: fixed; inset: 0; margin: 0; border: 0; }
+  #brand { width: 112px; left: var(--sl); top: 8px; } #links { left: var(--sl); top: 70px; width: 128px; gap: 3px; } #links a { width: 29px; height: 29px; } #links svg { width: 17px; height: 17px; }
+  #tabs { right: var(--sr); top: 8px; } #tabs button { height: 36px; min-width: 0; padding: 0 9px; font-size: 15px; } #tabs [aria-pressed=true] { padding: 2px 8px 0 10px; }
+  #tip { font-size: 14px; top: 8px; bottom: auto; max-width: calc(100vw - 470px); min-width: 170px; padding: 2px 9px 4px; }
+  .side { width: 42px; height: 58px; top: calc(50% - 40px); } #prev { left: calc(var(--sl) + 132px); } #next { right: var(--sr); }
+  #row { position: fixed; z-index: 2; left: var(--sl); bottom: var(--sb); width: auto; max-width: 27vw; min-height: 0; padding: 0; gap: 5px; flex-wrap: wrap; } #row button { height: 38px; flex: none; margin: 0; padding: 0 10px; font-size: 15px; } #row .go { height: 40px; min-width: 0; font-size: 18px; flex: none; } #row .copy { flex: 0 0 210px; }
+  footer { position: fixed; z-index: 2; right: var(--sr); bottom: var(--sb); width: 128px; margin: 0; padding: 0; gap: 4px; flex-direction: column; align-items: stretch; font-size: 14px; flex-wrap: nowrap; background: none; border: 0; } footer span { display: none; } footer button, footer label { flex: none; white-space: nowrap; height: 32px; min-height: 0; font-size: 13px; padding-inline: 4px; justify-content: center; padding-block: 0; background: var(--face); }
+  #book { --ph: min(100dvh - 44px, (100vw - 40px) / 1.44); inset: 0; } #how { bottom: 2px; font-size: 13px; }
+  dialog { max-height: calc(100dvh - 12px); }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 740px) { footer { width: 104px; } footer button, footer label { font-size: 12px; padding-inline: 2px; } }

@@ -81,7 +81,7 @@ const lost = new Set();
 /** a disc lands on the tray. One that was in there and never got played is thrown out; one that was played goes back in its case */
 function seat(id) { const old = deck.disc; if (old && old !== id && old !== deck.played) { lost.add(old); shelf?.toss(old); crash(); } deck.disc = id; deck.played = ''; }
 /** it lands somewhere out of sight. Now and then it hits something */
-const HITS = ['cat', 'dishes', 'ouch']; let hitLast = '', calm = 0;
+const HITS = ['cat', 'dishes']; let hitLast = '', calm = 0;
 function crash() { Sound.play('disc-drop', .7); if (++calm < 2 || Math.random() > .38 && calm < 5) return; calm = 0; const l = HITS.filter(x => x !== hitLast); hitLast = l[Math.random() * l.length | 0]; setTimeout(() => Sound.play(hitLast, .75), 820); }
 function drop({ id, home, thrown }) { if (thrown) { lost.add(id); if (G()?.id === id && G().theme) { Sound.cut(); Sound.play('scratch', .28); } crash(); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); draw(); }, 900); } if (home) { seat(id); Sound.play('disc-out', .3); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); draw(); }, 650); } draw(); }
 /** a click on the disc in the open drawer puts it back in its case */
@@ -119,7 +119,7 @@ function announce() {
   try { localStorage.setItem('told-' + g.id, g.build); } catch { } pick(S.games.indexOf(g)); news(g);
 }
 const book = (() => {
-  const el = $('#book'), P = $('#pages'); let at = 0, n = 0, one = 0, back = null, gone = 0; let born = 0, id = '', pages = []; const slim = () => innerWidth < 720; const src = a => `art/${a}`;
+  const el = $('#book'), P = $('#pages'); let at = 0, n = 0, one = 0, back = null, gone = 0; let born = 0, id = '', pages = []; const slim = () => innerWidth < 720 && innerHeight > innerWidth; const src = a => `art/${a}`;
   const inner = (p, no) => `<h3>${esc(p.title)}</h3>${p.pic ? `<img class="pic" src="${src(p.pic)}" alt="">` : ''}${p.keys.length ? `<dl class="keys">${p.keys.map(k => `<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')}</dl>` : ''}${p.list.length ? `<dl>${p.list.map(k => `<div><dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd></div>`).join('')}</dl>` : ''}${p.maps.length ? `<div class="maps" style="--mh:${(.79 - .012 * p.maps.length) / p.maps.length}">${p.maps.map(m => `<figure><img src="${src(m[1])}" alt=""><figcaption>${esc(m[0])}</figcaption></figure>`).join('')}</div>` : ''}${p.text.map(t => `<p>${esc(t)}</p>`).join('')}<span class="no">${no}</span>`;
   function show() { [...P.children].forEach((l, i) => { const over = i < at; l.classList.toggle('over', over); l.style.zIndex = over ? i : n - i; l.inert = i !== at && i !== at - 1; }); const lone = slim() && at && at < n; P.classList.toggle('closed', at === 0 || (lone && !one)); P.classList.toggle('ended', at === n || (lone && !!one)); el.querySelector('[data-act=back]').disabled = at === 0; el.querySelector('[data-act=fwd]').disabled = at === n; $('#leaf').textContent = at === 0 ? 'Cover' : at === n ? 'Back cover' : slim() ? `Page ${at * 2 - (one ? 1 : 0)}` : `Pages ${at * 2 - 1} and ${at * 2}`; }
   /** the pages in view, read out by the project's own voice */
