@@ -17,4 +17,5 @@ The launcher itself is free to use, change and share under the [MIT license](LIC
 | Case and disc clicks in this copy | Made with ElevenLabs | Not covered by the MIT license |
 | Tray sounds in this copy | Pixabay, by tohubohu | [Pixabay license](https://pixabay.com/service/license-summary/), not covered by the MIT license |
 | Cat and record scratch in this copy | Pixabay, by virtual_vibes and freesound_community | [Pixabay license](https://pixabay.com/service/license-summary/), not covered by the MIT license |
-| `starter/sounds`, `load.mp3`, `press.mp3`, `disc-drop.mp3`, `dishes.mp3` | Made for the launcher | MIT |
+| `spit.mp3` in this copy | From the owner | Not covered by the MIT license |
+| `starter/sounds`, `load.mp3`, `press.mp3`, `disc-drop.mp3`, `dishes.mp3`, `wipe.mp3` | Made for the launcher | MIT |

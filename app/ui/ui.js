@@ -14,26 +14,27 @@ function big(g) {
   if (WEB) return btn('play', 'Play', 'go'); if (g.state === 'new') return btn('install', 'Install', 'go'); if (g.state === 'update' && !S.set.auto) return btn('news', 'Update', 'go'); return btn('play', 'Play', 'go');
 }
 function row(g) {
+  if (g.job && g.installed) return g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop'); // an update has no bar: the disc gets cleaned, and the line in the middle says what is going on
   if (g.job) return `<div class="copy"><p><span>${g.job.phase === 'unpack' ? 'Unpacking' : 'Copying new files'}</span><span data-pct></span></p><div class="well"><i></i></div></div>${g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop')}`;
-  if (going) return shelf ? '' : big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (!shelf && g.manual.length ? btn('read', 'Read manual') : '') + (shelf || g.state === 'soon' ? '' : btn('take', 'Take out disc')) + (!shelf && g.github ? btn('github', 'GitHub page') : '') + btn('close', 'Close case', 'end');
-  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Flip case') + (g.news.length && !(g.state === 'update' && !S.set.auto) ? btn('news', 'What\'s new') : '') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
+  if (going) return shelf ? '' : big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (!shelf && g.manual.length ? btn('read', 'Read manual') : '') + (shelf || g.state === 'soon' ? '' : btn('take', 'Take out disc')) + (!shelf && g.github ? btn('github', 'GitHub page') : '') + (canClean(g) ? btn('clean', 'Clean') : '') + btn('close', 'Close case', 'end');
+  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Flip case') + (g.news.length && !(g.state === 'update' && !S.set.auto) ? btn('news', 'What\'s new') : '') + (canClean(g) ? btn('clean', 'Clean') : '') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
 }
 /** the line at the bottom: a problem first, then whatever is going on */
 function status() {
   const bad = S.games.find(g => g.error && !g.job); if (bad) return `${bad.name}: ${bad.error}`;
-  const busy = S.games.find(g => g.job); if (busy) return `${busy.installed ? 'Updating' : 'Installing'} ${busy.name}, ${mb(busy.job.got)} of ${mb(busy.job.total)}`;
+  const busy = S.games.find(g => g.job); if (busy) return busy.installed ? `Updating ${busy.name}` : `Installing ${busy.name}, ${mb(busy.job.got)} of ${mb(busy.job.total)}`;
   const run = S.games.find(g => g.running); if (run) return `${run.name} is open`; if (!S.checked) return 'Looking for updates'; if (!S.online) return 'You\'re offline. Installed games still work.';
   const g = G(), num = /^\d/.test(g?.version) ? ' ' + g.version : ''; return WEB && g ? g.state === 'soon' ? `${g.name} is coming soon` : `${g.name}${num} plays right here in your browser` : !g ? 'No games yet' : g.state === 'new' ? `${g.name} is ready to install, ${mb(g.size)}` : g.state === 'soon' ? `${g.name} is coming soon` : g.state === 'update' ? `${g.name} has an update` : `${g.name}${num} is up to date`;
 }
 function draw() {
   if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.all].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo, g.github, g.kind]));
   if (list !== shown) { shown = list; shelf?.games(S.all, S.games.map(g => g.id)); } else shelf?.order(S.games.map(g => g.id));
-  Sound.theme(!going && mode !== 'shelf' && g.theme && !lost.has(g.id) ? 'art/' + g.theme : '');
+  Sound.theme((!going || going === 'clean') && mode !== 'shelf' && g.theme && !lost.has(g.id) ? 'art/' + g.theme : '');
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
-  if (g.job) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
-  $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('#self-label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
+  if (g.job && !g.installed) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
+  $('#say').textContent = status(); $('#say').classList.toggle('idle', WEB && !S.games.some(g => g.error || g.job || g.running) && S.checked && S.online); $('#auto').checked = S.set.auto; $('#self-label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
   const loaded = deck.disc && deck.on && !deck.open; $('#tip').textContent = going ? '' : note || (mode === 'open' && lost.has(g.id) ? `This disc is on the floor. ${WEB ? 'Refresh the page' : 'Press F5'} to get it back` : loaded && mode !== 'disc' ? 'Press Play on the player' : mode === 'disc' ? 'Drag the edge to turn it. Pull the middle to the player' : mode === 'open' ? g.state === 'soon' ? S.checked && S.online ? 'No disc yet. This one is coming soon' : 'No disc here' : deck.disc === g.id ? '' : 'Pull the disc by its middle, down to the player' : ''); if (mode === 'shelf' && !going && !turned && !$('#tip').textContent && S.games.length > 1) try { if (!localStorage.getItem('order')) tip('Hold a case to move it'); } catch { }
-  const inside = S.all.find(x => x.id === deck.disc); deck.text = going ? 'Loading' : note ? note : deck.open ? inside?.name || 'Open' : inside?.name || 'No disc'; document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === tab); });
+  const inside = S.all.find(x => x.id === deck.disc); deck.text = going && going !== 'clean' ? 'Loading' : note ? note : deck.open ? inside?.name || 'Open' : inside?.name || 'No disc'; document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === tab); });
   $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case, Shift and an arrow to move it`);
   if (!shelf) { $('#flat').src = 'art/' + (turned && g.back?.pics[0] || g.art); $('#flat').alt = g.name; $('#tip').textContent = turned && g.made ? 'First made ' + g.made : ''; }
   shelf?.set({ sel, turned, deck: { ...deck }, is: Object.fromEntries(S.all.map(g => [g.id, { job: !!g.job, empty: g.state === 'soon' || lost.has(g.id) }])), /* a game that isn't out has an empty case */ mode });
@@ -93,6 +94,18 @@ async function play(g) {
   if (deck.disc !== g.id) { going = true; try { if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(500); } deck.on = true; drawer(true); mode = 'disc'; Sound.play('disc-out', .6); draw(); await wait(950); seat(g.id); mode = 'open'; draw(); await wait(700); } finally { going = false; } }
   if (deck.open) { drawer(false); draw(); await wait(900); } return enter(g, true);
 }
+/** a disc gets cleaned the old way: spit on it, wipe it off. The Clean button does it, and so does an update */
+const canClean = g => !!shelf && !shelf.still() && g.state !== 'soon' && !lost.has(g.id) && deck.disc !== g.id;
+async function clean(g) {
+  if (going || !S || !canClean(g)) return; const from = mode === 'shelf' ? 'shelf' : 'open'; going = 'clean'; Sound.duck(true); clearTimeout(shutting); drawer(false); turned = false;
+  try {
+    if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(650); } Sound.play('disc-out', .6); mode = 'disc'; draw();
+    await Promise.race([new Promise(done => shelf.spit([{ at: .75, f: () => Sound.play('spit', .8) }, { at: 4.1, f: () => Sound.play('wipe', .7) }, { at: 7.5, f: done }])), wait(15000)]); mode = 'open'; Sound.play('disc-out', .3); draw(); await wait(700);
+  } finally { going = false; mode = from; Sound.duck(false); draw(); }
+}
+/** an update that starts while nobody is doing anything else is shown on the disc */
+let busyAt = 0; const updating = new Set(); for (const e of ['pointerdown', 'keydown', 'wheel']) addEventListener(e, () => { busyAt = performance.now(); }, true);
+function washes() { for (const g of S.games) { if (!g.job || !g.installed) { updating.delete(g.id); continue; } if (updating.has(g.id)) continue; updating.add(g.id); if (going || mode !== 'shelf' || box.open || book.on() || document.hidden || performance.now() - busyAt < 2500 && G() !== g) continue; pick(S.games.indexOf(g)); clean(g); } }
 /** Play is pressed: the camera flies into the player, and the project loads behind the falling code until it's ready */
 async function enter(g, sure) {
   if (going) return; if (g.running) return launcher.do('play', g.id); if (g.job) return say('Still copying'); if (!WEB && g.state === 'new') { launcher.do('install', g.id); return say('Installing'); } if (!sure && !WEB && g.state === 'update' && !S.set.auto) return news(g);
@@ -151,7 +164,7 @@ document.addEventListener('click', e => {
   if (a === 'open') return go('open'); if (a === 'close') return go('shelf'); if (a === 'take') return go('disc'); if (a === 'putback') return go('open'); if (a === 'read') return book.open(g); if (a === 'turn') { turned = !turned; return draw(); }
   if (a === 'news') return news(g); if (a === 'github') return page(g.github);
   if (a === 'remove') return ask(`Remove ${g.name}`, '<p>This deletes the game from this PC.</p><p>Your progress stays, and you can install it again any time.</p>', '<button value="no">Keep it</button><button value="yes">Remove</button>', () => launcher.do('remove', g.id));
-  if (['power', 'eject', 'start'].includes(a)) return press(a); if (a === 'play') return play(g); if (a === 'install') { mode = 'shelf'; turned = false; } launcher.do(a, g.id);
+  if (['power', 'eject', 'start'].includes(a)) return press(a); if (a === 'clean') return void clean(g); if (a === 'play') return play(g); if (a === 'install') { mode = 'shelf'; turned = false; } launcher.do(a, g.id);
 });
 document.addEventListener('keydown', e => {
   if (box.open || going) return; const k = e.key; if (book.on()) { if (k === 'ArrowRight') book.turn(1); else if (k === 'ArrowLeft') book.turn(-1); else if (k === 'Escape') book.shut(); else return; return e.preventDefault(); }
@@ -171,5 +184,5 @@ function sky() {
   if (damask.naturalWidth) { const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const p = o.getContext('2d'), k = .58 * u * r, t = p.createPattern(damask, 'repeat'); t?.setTransform(new DOMMatrix().translate(c.width / 2 - 154 * k, 60 * u * r).scale(k)); p.fillStyle = t || '#0000'; p.fillRect(0, 0, o.width, o.height); p.globalCompositeOperation = 'destination-in'; const f = p.createLinearGradient(0, 84 * u * r, 0, 150 * u * r); f.addColorStop(0, '#0000'); f.addColorStop(1, '#000'); p.fillStyle = f; p.fillRect(0, 0, o.width, o.height); g.drawImage(o, 0, 0, W, H); }
 }
 new ResizeObserver(sky).observe($('#sky')); addEventListener('resize', () => book.fit());
-let first = true; const take = s0 => { const at0 = G()?.id, s = (S = s0, show(arrange(s0.games))); S = s; if (!first && at0) sel = Math.max(0, s.games.findIndex(g => g.id === at0)); first = first && !s.games.length; /* it always opens on the first case */ draw(); setTimeout(announce, 1200); };
+let first = true; const take = s0 => { const at0 = G()?.id, s = (S = s0, show(arrange(s0.games))); S = s; if (!first && at0) sel = Math.max(0, s.games.findIndex(g => g.id === at0)); first = first && !s.games.length; /* it always opens on the first case */ draw(); if (!WEB) washes(); setTimeout(announce, 1200); };
 launcher.on(take); launcher.state().then(take);
