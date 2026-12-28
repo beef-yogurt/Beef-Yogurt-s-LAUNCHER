@@ -11,7 +11,7 @@ The launcher itself is free to use, change and share under the [MIT license](LIC
 | Codes to scan | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) | MIT |
 | Icons of the sites | [Simple Icons](https://simpleicons.org); each logo belongs to its site | CC0 |
 | Logo drawing | [opentype.js](https://opentype.js.org) | MIT |
-| Lettering | Pixelify Sans, Barlow Condensed, Big Shoulders Stencil; Beef Yogurt's logo is based on Caprasimo | SIL Open Font License |
+| Lettering | Pixelify Sans, Barlow Condensed, Big Shoulders Stencil, Saira Condensed (Two Tap's logo); Beef Yogurt's logo is based on Caprasimo | SIL Open Font License |
 | Themes | Written for the projects, played by the FluidR3 GM instruments by Frank Wen | MIT instruments |
 | Voices in the manuals | Made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
 | Case and disc clicks in this copy | Made with ElevenLabs | Not covered by the MIT license |

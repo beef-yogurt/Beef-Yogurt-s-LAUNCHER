@@ -894,6 +894,55 @@
    }
   },
   {
+   "id": "two-tap",
+   "voice": "heroine",
+   "name": "Two Tap",
+   "made": "December 28, 2026",
+   "art": "two-tap-soon.jpg",
+   "logo": "tt-logo.png",
+   "type": "condensed",
+   "color": "#c07a12",
+   "back": {
+    "title": "Drop in. Loot up. Outlast 99 others.",
+    "text": "Two games on one disc. Battle Royale comes first, and Survive follows. Both are still being made.",
+    "pics": [
+     "tt-battle-royale.jpg",
+     "tt-chute.jpg",
+     "tt-survive.jpg"
+    ],
+    "points": [
+     "Parachute in with nothing but your fists",
+     "Shred clothes and craft your own gear",
+     "Quads, jeeps, trucks and police cars"
+    ]
+   },
+   "manual": [
+    {
+     "title": "Two games in one",
+     "pic": "tt-battle-royale.jpg",
+     "text": [
+      "Two Tap is still being made, so there's no disc in the case yet.",
+      "When it's done, you'll pick Battle Royale or Survive on the home screen. They play the same way, and your skins will work in both."
+     ]
+    },
+    {
+     "title": "Battle Royale",
+     "pic": "tt-chute.jpg",
+     "text": [
+      "100 players parachute in from high up. You land with only your fists, so find a gun fast.",
+      "Gas closes in on the map. The last one standing wins."
+     ]
+    },
+    {
+     "title": "Survive",
+     "pic": "tt-survive.jpg",
+     "text": [
+      "This one comes after Battle Royale. Gather, craft and make it through the night."
+     ]
+    }
+   ]
+  },
+  {
    "id": "civic",
    "voice": "craftsman",
    "take": 2,
