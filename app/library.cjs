@@ -7,7 +7,7 @@ const text = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 /** what is printed on the case, the disc and in the manual */
 function extras(g) {
   const art = v => ART.test(v || '') ? v : '', arr = (v, n) => Array.isArray(v) ? v.slice(0, n) : [], two = (v, n, f = x => text(x, 240)) => arr(v, n).filter(Array.isArray).map(q => [text(q[0], 40), f(q[1])]);
-  return { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#3b0a78', logo: art(g.logo), disc: art(g.disc), tattoo: art(g.tattoo), made: text(g.made, 40), theme: SOUND.test(g.theme || '') ? g.theme : '', back: g.back ? { title: text(g.back.title, 60), text: text(g.back.text, 260), pics: arr(g.back.pics, 3).map(art).filter(Boolean), points: arr(g.back.points, 5).map(p => text(p, 60)) } : null,
+  return { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#3b0a78', logo: art(g.logo), disc: art(g.disc), tattoo: art(g.tattoo), github: /^[A-Za-z0-9-]{1,40}\/[A-Za-z0-9._-]{1,100}$/.test(g.github || '') ? g.github : '', made: text(g.made, 40), theme: SOUND.test(g.theme || '') ? g.theme : '', back: g.back ? { title: text(g.back.title, 60), text: text(g.back.text, 260), pics: arr(g.back.pics, 3).map(art).filter(Boolean), points: arr(g.back.points, 5).map(p => text(p, 60)) } : null,
     manual: arr(g.manual, 30).filter(p => p && typeof p === 'object').map(p => ({ title: text(p.title, 40), pic: art(p.pic), text: arr(p.text, 6).map(t => text(t, 400)), keys: two(p.keys, 14), list: two(p.list, 8), maps: two(p.maps, 6, art) })) };
 }
 /** keeps only what is well formed, so a typo in the list on GitHub can never break the launcher */

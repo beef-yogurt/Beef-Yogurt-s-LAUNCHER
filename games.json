@@ -222,7 +222,9 @@
     }
    ],
    "play": "https://break-cover-production.up.railway.app/",
-   "tattoo": "bc-tattoo.jpg"
+   "tattoo": "bc-tattoo.jpg",
+   "github": "beef-yogurt/Break-Cover",
+   "theme": "bc-theme.mp3"
   },
   {
    "id": "trigger-line",
@@ -428,7 +430,8 @@
    "from": "https://trigger-line-production.up.railway.app",
    "play": "https://trigger-line-production.up.railway.app/",
    "tattoo": "tl-tattoo.jpg",
-   "theme": "tl-theme.mp3"
+   "theme": "tl-theme.mp3",
+   "github": "beef-yogurt/Trigger-Line"
   },
   {
    "id": "fair-line",
@@ -612,7 +615,9 @@
     }
    ],
    "play": "https://beef-yogurt.github.io/Fair-Line/",
-   "tattoo": "fl-tattoo.jpg"
+   "tattoo": "fl-tattoo.jpg",
+   "github": "beef-yogurt/Fair-Line",
+   "theme": "fl-theme.mp3"
   },
   {
    "id": "battle-chess",
@@ -822,7 +827,8 @@
      ]
     }
    ],
-   "tattoo": "bch-tattoo.jpg"
+   "tattoo": "bch-tattoo.jpg",
+   "theme": "bch-theme.mp3"
   },
   {
    "id": "civic",
@@ -915,7 +921,9 @@
      ]
     }
    ],
-   "tattoo": "civic-tattoo.jpg"
+   "tattoo": "civic-tattoo.jpg",
+   "github": "beef-yogurt/Civic-EG-Living-Manual",
+   "theme": "civic-theme.mp3"
   },
   {
    "id": "streamsim",
@@ -1072,7 +1080,9 @@
      ]
     }
    ],
-   "tattoo": "streamsim-tattoo.jpg"
+   "tattoo": "streamsim-tattoo.jpg",
+   "github": "beef-yogurt/StreamSim",
+   "theme": "streamsim-theme.mp3"
   }
  ]
 }

@@ -14,9 +14,9 @@ function big(g) {
 }
 function row(g) {
   if (g.job) return `<div class="copy"><p><span>${g.job.phase === 'unpack' ? 'Unpacking' : 'Copying new files'}</span><span data-pct></span></p><div class="well"><i></i></div></div>${g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop')}`;
-  if (going) return big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (g.manual.length ? btn('read', 'Read manual') : '') + (g.state === 'soon' ? '' : btn('take', 'Take out disc')) + btn('close', 'Close case', 'end');
+  if (going) return big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (g.manual.length ? btn('read', 'Read manual') : '') + (g.state === 'soon' ? '' : btn('take', 'Take out disc')) + (!shelf && g.github ? btn('github', 'GitHub page') : '') + btn('close', 'Close case', 'end');
   if (going) return big(g);
-  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Flip case') + (g.news.length && !(g.state === 'update' && !S.set.auto) ? btn('news', 'What\'s new') : '') + (WEB && launcher.os ? btn('app', `Get the ${launcher.os} app`, 'end') : '') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
+  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Flip case') + (g.news.length && !(g.state === 'update' && !S.set.auto) ? btn('news', 'What\'s new') : '') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
 }
 /** the line at the bottom: a problem first, then whatever is going on */
 function status() {
@@ -26,16 +26,17 @@ function status() {
   const g = G(); return WEB && g ? g.state === 'soon' ? `${g.name} is coming soon` : `${g.name}${g.version ? ' ' + g.version : ''} plays right here in your browser` : !g ? 'No games yet' : g.state === 'new' ? `${g.name} is ready to install, ${mb(g.size)}` : g.state === 'soon' ? `${g.name} is coming soon` : g.state === 'update' ? `${g.name} has an update` : `${g.name}${g.version ? ' ' + g.version : ''} is up to date`;
 }
 function draw() {
-  if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.games].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo]));
+  if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.games].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo, g.github]));
   if (list !== shown) { shown = list; shelf?.games(S.games); } else shelf?.order(S.games.map(g => g.id));
   Sound.theme(!going && mode !== 'shelf' && g.theme ? 'art/' + g.theme : '');
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
   if (g.job) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
   $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('#self-label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
-  $('#tip').textContent = going ? '' : mode === 'disc' ? 'Drag the disc to turn it' : mode === 'open' ? g.state === 'soon' ? S.checked && S.online ? 'No disc yet. This one is coming soon' : 'No disc here' : g.manual.length ? 'Click the manual to read it, or the disc to pick it up' : 'Click the disc to pick it up' : ''; if (mode === 'shelf' && !going && !turned && S.games.length > 1) try { if (!localStorage.getItem('order')) tip('Hold a case to move it'); } catch { } $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case, Shift and an arrow to move it`);
+  $('#tip').textContent = going ? '' : mode === 'disc' ? 'Drag the disc to turn it' : mode === 'open' ? g.state === 'soon' ? S.checked && S.online ? 'No disc yet. This one is coming soon' : 'No disc here' : g.manual.length ? 'Click the manual, the disc or the card' : 'Click the disc to pick it up' : ''; if (mode === 'shelf' && !going && !turned && S.games.length > 1) try { if (!localStorage.getItem('order')) tip('Hold a case to move it'); } catch { } $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case, Shift and an arrow to move it`);
   if (!shelf) { $('#flat').src = 'art/' + (turned && g.back?.pics[0] || g.art); $('#flat').alt = g.name; $('#tip').textContent = turned && g.made ? 'First made ' + g.made : ''; }
   shelf?.set({ sel, turned, is: Object.fromEntries(S.games.map(g => [g.id, { job: !!g.job, empty: g.state === 'soon' }])), /* a game that isn't out has an empty case */ ...(going ? {} : { mode }) });
 }
+const page = repo => open('https://github.com/' + repo, '_blank', 'noopener');
 const tip = t => { $('#tip').textContent = t; };
 /** the shelf in the order this person likes. A new game takes the place the list gives it, next to its neighbour */
 function arrange(games) {
@@ -48,6 +49,7 @@ function pick(i) { if (going || !S || i < 0 || i >= S.games.length) return; if (
 const go = m => { if (going) return; if (m === 'open' && mode === 'shelf') Sound.play('case-open', .28); if (m === 'disc') Sound.play('disc-out', .6); mode = m; if (m !== 'shelf') turned = false; draw(); };
 /** a click on something in the scene */
 function touch(h) {
+  if (h?.act === 'github' && !going) return page(S.games[h.i].github);
   if (going) return; if (mode === 'disc') { if (h?.act !== 'disc') go('open'); return; } if (!h) return mode === 'open' ? go('shelf') : undefined;
   if (mode === 'shelf') { if (h.i !== sel) return pick(h.i); if (h.act === 'back') { turned = false; return draw(); } return go('open'); }
   if (h.act === 'manual' && G().manual.length) book.open(G()); else if (h.act === 'disc') go('disc'); else if (h.act === 'back') go('shelf');
@@ -92,10 +94,10 @@ const book = (() => {
 
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.win) return launcher.win(b.dataset.win); if (b.closest('dialog')) return box.close(b.value || 'no'); if (b.id === 'self') return launcher.do('restart'); if (b.id === 'prev') return pick(sel - 1); if (b.id === 'next') return pick(sel + 1);
+  if (b.dataset.win) return launcher.win(b.dataset.win); if (b.closest('dialog')) return box.close(b.value || 'no'); if (b.id === 'self') return launcher.do('restart'); if (b.id === 'app') return launcher.app(); if (b.id === 'hub') return page('beef-yogurt/Beef-Yogurt-s-LAUNCHER'); if (b.id === 'prev') return pick(sel - 1); if (b.id === 'next') return pick(sel + 1);
   const g = G(), a = b.dataset.act; if (!g || !a) return; if (a === 'fwd') return book.turn(1); if (a === 'back') return book.turn(-1); if (a === 'shut') return book.shut();
   if (a === 'open') return go('open'); if (a === 'close') return go('shelf'); if (a === 'take') return go('disc'); if (a === 'putback') return go('open'); if (a === 'read') return book.open(g); if (a === 'turn') { turned = !turned; return draw(); }
-  if (a === 'news') return news(g); if (a === 'app') return launcher.app();
+  if (a === 'news') return news(g); if (a === 'github') return page(g.github);
   if (a === 'remove') return ask(`Remove ${g.name}`, '<p>This deletes the game from this PC.</p><p>Your progress stays, and you can install it again any time.</p>', '<button value="no">Keep it</button><button value="yes">Remove</button>', () => launcher.do('remove', g.id));
   if (a === 'play') return play(g); if (a === 'install') { mode = 'shelf'; turned = false; } launcher.do(a, g.id);
 });
@@ -104,6 +106,7 @@ document.addEventListener('keydown', e => {
   if (mode === 'shelf' && e.shiftKey && (k === 'ArrowRight' || k === 'ArrowLeft')) { nudge(k === 'ArrowRight' ? 1 : -1); return e.preventDefault(); }
   if (k === 'Escape') { if (mode === 'disc') go('open'); else if (mode === 'open') go('shelf'); return; } if (mode === 'shelf' && (k === 'ArrowRight' || k === 'ArrowLeft')) { pick(sel + (k === 'ArrowRight' ? 1 : -1)); return e.preventDefault(); } if (k === 'Enter' && document.activeElement === $('#stage')) go(mode === 'shelf' ? 'open' : mode === 'open' ? 'disc' : 'open');
 });
+if (WEB && launcher.os) { $('#app').hidden = false; $('#app').textContent = `Get the ${launcher.os} app`; }
 $('#snd').checked = Sound.on; $('#snd').addEventListener('change', e => { Sound.set(e.target.checked); draw(); });
 $('#auto').addEventListener('change', e => launcher.do('auto', e.target.checked));
 /** a dithered dusk behind the shelf, drawn in chunky pixels */
