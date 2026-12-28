@@ -236,12 +236,12 @@
     "text": "Your crosshair only moves left and right, so you can learn where to aim before anything else. Easygoing, with bots and a goat.",
     "pics": [
      "tl-ember-works.jpg",
-     "tl-goat.jpg",
+     "tl-goat-2.jpg",
      "tl-hollow-station.jpg"
     ],
     "points": [
      "Four maps, any time of day",
-     "Four ways to play",
+     "Alone with bots, or online with friends",
      "Three classes with ranks of their own",
      "Keyboard and mouse, controller or touch"
     ]
@@ -366,6 +366,13 @@
      ]
     },
     {
+     "title": "Play with friends",
+     "text": [
+      "Press Friends and open a room. Share the five-letter code or the link, and bots fill the empty places.",
+      "Nobody needs an account, and friends in a browser can join you too."
+     ]
+    },
+    {
      "title": "Four ways to play",
      "list": [
       [
@@ -378,7 +385,7 @@
       ],
       [
        "Yard Goat",
-       "Carry the goat for 90 seconds. It has other plans."
+       "Carry the goat for 90 seconds in all."
       ],
       [
        "Free-for-All",
@@ -388,10 +395,10 @@
     },
     {
      "title": "About the goat",
-     "pic": "tl-goat.jpg",
+     "pic": "tl-goat-2.jpg",
      "text": [
-      "While you carry it you can only use your pistol and your melee weapon.",
-      "Shoot whoever has it."
+      "While you carry it you can only use your pistol and your melee weapon, and you can't sprint.",
+      "It's yours until someone brings you down, so shoot whoever has it."
      ]
     },
     {
@@ -416,7 +423,9 @@
      ]
     }
    ],
-   "logo": "tl-logo.png"
+   "logo": "tl-logo.png",
+   "from": "https://trigger-line-production.up.railway.app",
+   "play": "https://trigger-line-production.up.railway.app/"
   },
   {
    "id": "civic",

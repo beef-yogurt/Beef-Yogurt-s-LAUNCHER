@@ -24,7 +24,7 @@ On a computer, the app downloads the newest version of every project for you. On
 ![Four cases on a shelf: Break Cover, Trigger Line, Civic EG and StreamSim](docs/launcher.jpg)
 
 - **Break Cover** is a tactical cover shooter, 8 against 8.
-- **Trigger Line** is an easygoing arcade shooter that teaches you where to aim. Coming soon.
+- **Trigger Line** is an easygoing arcade shooter that teaches you where to aim, alone with bots or online with friends.
 - **Civic EG** is one real 1994 Civic in 3D, down to the washers. Pull it apart and learn to fix it.
 - **StreamSim** is a simulated audience, for practicing streaming.
 
