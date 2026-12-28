@@ -11,7 +11,7 @@ This is the original, so never run `make-mine` here. One shelf with all of beef-
 - When the owner makes a **new project**, add it with a cover, disc, back, first-made date, disc etching, theme and manual of its own: `docs/add-a-game.md`. A pushed `games.json` reaches every launcher within ten minutes.
 
 ## Rules
-- Battle Chess: the finished, sealed game is in `packages/battle-chess` (made in `Battle-Chess-Source` with `npm run seal`, then copy `dist-web`), its update notes in `packages/news/battle-chess`. `web.yml` puts it on the website, and the apps download it from there. It gets its `github` link (`beef-yogurt/Battle-Chess`) in `games.json` once that repository is public. Before that the link leads nowhere.
+- Battle Chess: the finished, sealed game is in `packages/battle-chess` (made in `Battle-Chess-Source` with `npm run seal`, then copy `dist-web`), its update notes in `packages/news/battle-chess`. `web.yml` puts it on the website, and the apps download it from there. Its public page is `beef-yogurt/Battle-Chess` (words, pictures and downloads only).
 - Order on the shelf, from the owner: Cover Break, Trigger Line, Two Tap (not out yet), Fair Line, Battle Chess, Civic EG, StreamSim.
 - Two Tap: still being made, in a chat of its own, so it has no `from` or `play` and its case is empty. Its cover and logo are drawn by `art/launcher_cover.py` in the game's own project. When it comes out: swap `two-tap-soon.jpg` for the cover without "Coming soon" (the same script makes it), and add its disc, etching, theme and real controls.
 - This repository is public. Never put code, builds or files of Cover Break or Trigger Line here, only pictures and theme music. Never the Android signing key.
