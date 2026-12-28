@@ -162,7 +162,7 @@ export function start(canvas, on) {
       c.man.position.copy(p1); c.man.quaternion.copy(q1); c.man.visible &&= c.root.visible && !(reading && c.read > .999);
     });
     if (sp) ; else if (shown && (mode === 'disc')) ry = to(ry, -.3, 2.6); else if (mode === 'disc' && !drag) { if (still.matches) vx = vy = 0; ry += vy * dt; rx += vx * dt; const f = Math.exp(-1.6 * dt); vx *= f; vy = vy * f; rx = to(rx, clamp(rx, -1.2, 1.2), 5); if (Math.abs(vx) + Math.abs(vy) > .02) busy = true; }
-    { const f = Math.cos(rx) * Math.cos(ry), b = mode === 'disc' && !pull && (shiny ? f < -.15 : f < -.35); if (b !== shiny) { shiny = b; on('face', b); } } // which side of the disc you're looking at
+    { const f = Math.cos(rx) * Math.cos(ry), b = mode === 'disc' && !pull && (shiny ? f < -.15 : f < -.35); if (b !== shiny) { shiny = b; on('face', b); } if (b && !sp) { p1.set(0, .12 + tilt * .22 - R - .05, 1.5).project(cam); const s = canvas.parentElement.style; s.setProperty('--dx', (p1.x + 1) * 50 + '%'); s.setProperty('--dy', canvas.offsetTop + (1 - p1.y) / 2 * canvas.clientHeight + 'px'); } } // which side of the disc you're looking at
     if (mode === 'shelf' && cases.some(c => c.job)) busy = true;
     if (fl && drag?.kind !== 'flip') { fl = to(fl, 0, 7); if (Math.abs(fl) < .002) fl = 0; } // a case let go settles on its nearest side
     // the camera

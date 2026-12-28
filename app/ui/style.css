@@ -35,6 +35,8 @@ main { position: relative; flex: 1; min-height: 0; margin: 10px 8px 0; border: 3
 @media (max-width: 1060px) { #tip { top: auto; bottom: 8px; } }
 .side { position: absolute; top: calc(50% - 38px); width: 46px; height: 76px; padding: 0; display: grid; place-items: center; }
 .side:active:not(:disabled) { padding: 2px 0 0 2px; } .side:disabled { visibility: hidden; } #prev { left: 12px; } #next { right: 12px; }
+/* right under the disc in your hand. The scene says where that is */
+#wipe { position: absolute; left: var(--dx, 50%); top: var(--dy, 60%); transform: translate(-50%, 0); height: 44px; min-width: 128px; padding: 0 22px 2px; font-size: 22px; font-weight: 700; background: #ffd23c; z-index: 1; box-shadow: 0 4px 0 #0005; } #wipe[hidden] { display: none; } @media (orientation: landscape) and (max-height: 500px) { #wipe { height: 38px; min-width: 100px; font-size: 18px; } }
 /* one thin bar: what you can do on the left, what is going on in the middle, the rest on the right */
 #base { flex: none; display: flex; gap: 6px; margin-top: 6px; align-items: stretch; } #base footer { flex: 1; min-width: 0; } #row { padding: 0; min-height: 0; gap: 4px; } #row:empty { display: none; } #row button { height: 34px; padding: 0 13px; border-width: 2px; font-size: 18px; } #row .go { min-width: 120px; height: 34px; font-size: 20px; border-width: 2px; outline: 0; margin: 0; } #row .end { margin-left: 0; } #row .copy { flex: none; display: flex; align-items: center; gap: 8px; } #row .copy p { margin: 0; gap: 8px; } #row .well { width: 190px; height: 28px; }
 @media (max-width: 900px) { #base { flex-direction: column; gap: 4px; } #base footer { flex: none; } }
