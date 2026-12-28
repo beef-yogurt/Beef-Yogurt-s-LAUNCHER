@@ -9,6 +9,7 @@ The launcher itself is free to use, change and share under the [MIT license](LIC
 | 3D | [three.js](https://threejs.org) | MIT |
 | App | [Electron](https://www.electronjs.org), electron-builder, electron-updater, yauzl, yazl | MIT |
 | Codes to scan | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) | MIT |
+| Icons of the sites | [Simple Icons](https://simpleicons.org); each logo belongs to its site | CC0 |
 | Logo drawing | [opentype.js](https://opentype.js.org) | MIT |
 | Lettering | Pixelify Sans, Barlow Condensed, Big Shoulders Stencil; Beef Yogurt's logo is based on Caprasimo | SIL Open Font License |
 | Themes | Written for the projects, played by the FluidR3 GM instruments by Frank Wen | MIT instruments |

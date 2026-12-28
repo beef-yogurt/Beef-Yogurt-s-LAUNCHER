@@ -4,7 +4,7 @@ Claude Code, Codex, Cursor, Copilot and Gemini read `AGENTS.md` here by themselv
 
 **Make the launcher yours** (in your copy of this repository)
 
-> Read AGENTS.md. Make this launcher mine: call it [Sam's Games], my logo should lead to [https://www.youtube.com/@sam]. Then tell me the one setting I have to change on GitHub.
+> Read AGENTS.md. Make this launcher mine: call it [Sam's Games], my sites are [https://www.youtube.com/@sam, https://www.twitch.tv/sam]. Then tell me the one setting I have to change on GitHub.
 
 **Put a game on the shelf** (in your copy of this repository)
 

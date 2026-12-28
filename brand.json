@@ -2,7 +2,33 @@
   "owner": "Beef Yogurt",
   "title": "Beef Yogurt's Vibe Projects",
   "about": "Beef Yogurt's games and tools on a shelf. Open a case, read the manual, pull the disc into the player and press Play, right in your browser or as an app.",
-  "link": "https://www.youtube.com/@beefyogurt",
+  "links": [
+    {
+      "url": "https://www.youtube.com/@beefyogurt"
+    },
+    {
+      "url": "https://steamcommunity.com/profiles/76561198212264252"
+    },
+    {
+      "url": "https://open.spotify.com/user/darkmonkey98/playlist/2bnpauEU6yIEK71wJ8O1mL"
+    },
+    {
+      "name": "Nostr",
+      "url": "https://primal.net/p/nprofile1qqsvxwxwctczqan9qwgnnae3qtmnx87gnyelnzfm8arrt3jfzjwzd8c4tn3vj"
+    },
+    {
+      "name": "Twitter",
+      "url": "https://twitter.com/beef_yogurt"
+    },
+    {
+      "name": "Merchandise on Redbubble",
+      "url": "https://www.redbubble.com/people/beef-yogurt/shop?asc=u"
+    },
+    {
+      "name": "Art on DeviantArt",
+      "url": "https://www.deviantart.com/beef-yogurt/gallery/all"
+    }
+  ],
   "repo": "beef-yogurt/Beef-Yogurt-s-LAUNCHER",
   "id": "com.beefyogurt.launcher",
   "package": "beef-yogurt-launcher",

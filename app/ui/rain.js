@@ -15,7 +15,7 @@ const Rain = (() => {
   /** the word on the player's window. It grows with the window, and once it fills the screen it comes apart into code and falls away */
   function spell(now, w, h, cx, cy) {
     const big = Math.min(w * .19, h * .5), px = gate ? Math.min(big, gate.tall * .6) : big; if (gate || !full) full = now; const t = (now - full) / 1000 - .12; g.textAlign = 'center'; g.textBaseline = 'middle';
-    if (t < .4) { const a = 1 - Math.max(0, t) / .4; g.save(); g.translate(cx, cy + px * .04); if (gate) g.rotate(gate.turn); g.font = `400 ${px}px Pixel`; g.globalAlpha = .72 * a; g.fillStyle = '#000602'; const tw = g.measureText(word).width; g.fillRect(-tw * .56, -px * .56, tw * 1.12, px * 1.12); g.globalAlpha = a; g.shadowColor = '#4dffc3'; g.shadowBlur = px * .25; g.fillStyle = '#8dffdc'; g.fillText(word, 0, 0); g.restore(); }
+    if (t < .4) { const a = 1 - Math.max(0, t) / .4; g.save(); g.translate(cx, cy + px * .04); if (gate) g.rotate(gate.turn); g.font = `400 ${px}px Pixel`; g.globalCompositeOperation = 'lighter'; g.globalAlpha = a * .82; /* light on the code, nothing behind it */ g.shadowColor = '#2bd968'; g.shadowBlur = px * .25; g.fillStyle = '#46d97c'; g.fillText(word, 0, 0); g.restore(); }
     if (gate || t < 0) return;
     if (!bits) {
       const s = Math.max(5, big / 15), o = document.createElement('canvas'); o.width = Math.ceil(w / s); o.height = Math.ceil(h / s); const p = o.getContext('2d'); p.font = `400 ${big / s}px Pixel`; p.textAlign = 'center'; p.textBaseline = 'middle'; p.fillStyle = '#fff'; p.fillText(word, o.width / 2, o.height / 2 + big / s * .04); const d = p.getImageData(0, 0, o.width, o.height).data; bits = [];
