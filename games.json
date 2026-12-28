@@ -662,6 +662,7 @@
    "id": "battle-chess",
    "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/battle-chess",
    "voice": "storyteller",
+   "take": 2,
    "name": "Battle Chess",
    "art": "bch3-cover.jpg",
    "logo": "bch-logo.png",
@@ -894,7 +895,8 @@
   },
   {
    "id": "civic",
-   "voice": "mechanic",
+   "voice": "craftsman",
+   "take": 2,
    "pack": {"repo": "beef-yogurt/Civic-EG-Living-Manual", "files": ["*.js", "*.css", "index.html", "LICENSE", "NOTICE.md"]},
    "kind": "tool",
    "dates": {"December 27": "2026-12-27"},

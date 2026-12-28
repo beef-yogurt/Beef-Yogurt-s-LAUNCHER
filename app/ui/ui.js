@@ -1,10 +1,10 @@
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), wait = ms => new Promise(r => setTimeout(r, ms));
-let S = null, shown = '', sel = 0, mode = 'shelf', turned = false, was = '', going = false; const box = $('#box'); let shelf = null, deck = { on: false, open: false, disc: '' }, note = ''; const WEB = !!launcher.web, clip = (g, f) => launcher.clip ? launcher.clip(g, f) : `news/${g.id}/${f}`;
+let S = null, shown = '', sel = 0, mode = 'shelf', turned = false, was = '', going = false; let under = false; /* the disc is in your hand with its shiny side towards you */ const box = $('#box'); let shelf = null, deck = { on: false, open: false, disc: '' }, note = ''; const WEB = !!launcher.web, clip = (g, f) => launcher.clip ? launcher.clip(g, f) : `news/${g.id}/${f}`;
 const mb = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(n / 1e6)) + ' MB';
 const day = d => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString(undefined, { month: 'long', day: 'numeric' }); };
 const pct = g => g.job.phase === 'unpack' ? 100 : Math.min(100, Math.floor(100 * g.job.got / g.job.total));
 const btn = (act, text, cls = '') => `<button data-act="${act}" class="${cls}">${text}</button>`, off = text => `<button class="go" disabled>${text}</button>`, G = () => S?.games[sel];
-try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : what === 'turn' ? (turned = v, draw()) : what === 'order' ? reorder(v) : what === 'lift' ? tip('Move it where you want it, then let go') : what === 'swap' ? 0 : what === 'pull' ? pull(v) : what === 'drop' ? drop(v) : what === 'port' ? Rain.port(v) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
+try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : what === 'turn' ? (turned = v, draw()) : what === 'order' ? reorder(v) : what === 'lift' ? tip('Move it where you want it, then let go') : what === 'swap' ? 0 : what === 'face' ? (under = v, draw()) : what === 'pull' ? pull(v) : what === 'drop' ? drop(v) : what === 'port' ? Rain.port(v) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
 
 /** what the big button does right now */
 function big(g) {
@@ -16,8 +16,8 @@ function big(g) {
 function row(g) {
   if (g.job && g.installed) return g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop'); // an update has no bar: the disc gets cleaned, and the line in the middle says what is going on
   if (g.job) return `<div class="copy"><p><span>${g.job.phase === 'unpack' ? 'Unpacking' : 'Copying new files'}</span><span data-pct></span></p><div class="well"><i></i></div></div>${g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop')}`;
-  if (going) return shelf ? '' : big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (!shelf && g.manual.length ? btn('read', 'Read manual') : '') + (shelf || g.state === 'soon' ? '' : btn('take', 'Take out disc')) + (!shelf && g.github ? btn('github', 'GitHub page') : '') + (canClean(g) ? btn('clean', 'Clean') : '') + btn('close', 'Close case', 'end');
-  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Flip case') + (g.news.length && !(g.state === 'update' && !S.set.auto) ? btn('news', 'What\'s new') : '') + (canClean(g) ? btn('clean', 'Clean') : '') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
+  if (going) return shelf ? '' : big(g); if (mode === 'disc') return big(g) + (under && canClean(g) ? btn('clean', 'Clean') : '') + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (!shelf && g.manual.length ? btn('read', 'Read manual') : '') + (shelf || g.state === 'soon' ? '' : btn('take', 'Take out disc')) + (!shelf && g.github ? btn('github', 'GitHub page') : '') + (g.news.length ? btn('news', 'What\'s new') : '') + btn('close', 'Close case', 'end');
+  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Flip case') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
 }
 /** the line at the bottom: a problem first, then whatever is going on */
 function status() {
@@ -37,7 +37,7 @@ function draw() {
   const inside = S.all.find(x => x.id === deck.disc); deck.text = going && going !== 'clean' ? 'Loading' : note ? note : deck.open ? inside?.name || 'Open' : inside?.name || 'No disc'; document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === tab); });
   $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case, Shift and an arrow to move it`);
   if (!shelf) { $('#flat').src = 'art/' + (turned && g.back?.pics[0] || g.art); $('#flat').alt = g.name; $('#tip').textContent = turned && g.made ? 'First made ' + g.made : ''; }
-  shelf?.set({ sel, turned, deck: { ...deck }, is: Object.fromEntries(S.all.map(g => [g.id, { job: !!g.job, empty: g.state === 'soon' || lost.has(g.id) }])), /* a game that isn't out has an empty case */ mode });
+  shelf?.set({ sel, turned, deck: { ...deck }, is: Object.fromEntries(S.all.map(g => [g.id, { job: !!g.job, empty: g.state === 'soon' || lost.has(g.id), clean: washed.has(g.id) }])), /* a game that isn't out has an empty case */ mode });
 }
 const page = repo => open('https://github.com/' + repo, '_blank', 'noopener');
 const tip = t => { $('#tip').textContent = t; };
@@ -94,13 +94,15 @@ async function play(g) {
   if (deck.disc !== g.id) { going = true; try { if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(500); } deck.on = true; drawer(true); mode = 'disc'; Sound.play('disc-out', .6); draw(); await wait(950); seat(g.id); mode = 'open'; draw(); await wait(700); } finally { going = false; } }
   if (deck.open) { drawer(false); draw(); await wait(900); } return enter(g, true);
 }
-/** a disc gets cleaned the old way: spit on it, wipe it off. The Clean button does it, and so does an update */
-const canClean = g => !!shelf && !shelf.still() && g.state !== 'soon' && !lost.has(g.id) && deck.disc !== g.id;
+/** a disc gets cleaned the old way: spit on it, wipe it off. The Clean button does it while you look at the shiny side, and so does an update */
+const washed = new Set(); try { for (const id of JSON.parse(localStorage.getItem('washed')) || []) washed.add(id); } catch { } /* the picture burned into the shiny side stays hidden until the first cleaning */
+const wash = g => { washed.add(g.id); try { localStorage.setItem('washed', JSON.stringify([...washed])); } catch { } };
+const canClean = g => !!shelf && g.state !== 'soon' && !lost.has(g.id) && deck.disc !== g.id;
 async function clean(g) {
-  if (going || !S || !canClean(g)) return; const from = mode === 'shelf' ? 'shelf' : 'open'; going = 'clean'; Sound.duck(true); clearTimeout(shutting); drawer(false); turned = false;
+  if (going || !S || !canClean(g)) return; if (shelf.still()) { Sound.play('wipe', .45); wash(g); return draw(); } const from = mode, hand = mode === 'disc'; going = 'clean'; Sound.duck(true); clearTimeout(shutting); drawer(false); turned = false;
   try {
-    if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(650); } Sound.play('disc-out', .6); mode = 'disc'; draw();
-    await Promise.race([new Promise(done => shelf.spit([{ at: .75, f: () => Sound.play('spit', .8) }, { at: 4.1, f: () => Sound.play('wipe', .45) }, { at: 7.5, f: done }])), wait(15000)]); mode = 'open'; Sound.play('disc-out', .3); draw(); await wait(700);
+    if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(650); } if (!hand) Sound.play('disc-out', .6); mode = 'disc'; draw();
+    await Promise.race([new Promise(done => shelf.spit([{ at: .75, f: () => Sound.play('spit', .8) }, { at: 4.1, f: () => Sound.play('wipe', .45) }, { at: 7.5, f: done }], hand)), wait(15000)]); wash(g); if (!hand) { mode = 'open'; Sound.play('disc-out', .3); draw(); await wait(700); }
   } finally { going = false; mode = from; Sound.duck(false); draw(); }
 }
 /** an update that starts while nobody is doing anything else is shown on the disc */
@@ -132,11 +134,11 @@ function announce() {
   try { localStorage.setItem('told-' + g.id, g.build); } catch { } pick(S.games.indexOf(g)); news(g);
 }
 const book = (() => {
-  const el = $('#book'), P = $('#pages'); let at = 0, n = 0, one = 0, back = null, gone = 0; let born = 0, id = '', pages = []; const slim = () => innerWidth < 720 && innerHeight > innerWidth; const src = a => `art/${a}`;
+  const el = $('#book'), P = $('#pages'); let at = 0, n = 0, one = 0, back = null, gone = 0; let born = 0, id = '', take = 0, pages = []; const slim = () => innerWidth < 720 && innerHeight > innerWidth; const src = a => `art/${a}`;
   const inner = (p, no) => `<h3>${esc(p.title)}</h3>${p.pic ? `<img class="pic" src="${src(p.pic)}" alt="">` : ''}${p.keys.length ? `<dl class="keys">${p.keys.map(k => `<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')}</dl>` : ''}${p.list.length ? `<dl>${p.list.map(k => `<div><dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd></div>`).join('')}</dl>` : ''}${p.maps.length ? `<div class="maps" style="--mh:${(.79 - .012 * p.maps.length) / p.maps.length}">${p.maps.map(m => `<figure><img src="${src(m[1])}" alt=""><figcaption>${esc(m[0])}</figcaption></figure>`).join('')}</div>` : ''}${p.text.map(t => `<p>${esc(t)}</p>`).join('')}<span class="no">${no}</span>`;
   function show() { [...P.children].forEach((l, i) => { const over = i < at; l.classList.toggle('over', over); l.style.zIndex = over ? i : n - i; l.inert = i !== at && i !== at - 1; }); const lone = slim() && at && at < n; P.classList.toggle('closed', at === 0 || (lone && !one)); P.classList.toggle('ended', at === n || (lone && !!one)); el.querySelector('[data-act=back]').disabled = at === 0; el.querySelector('[data-act=fwd]').disabled = at === n; $('#leaf').textContent = at === 0 ? 'Cover' : at === n ? 'Back cover' : slim() ? `Page ${at * 2 - (one ? 1 : 0)}` : `Pages ${at * 2 - 1} and ${at * 2}`; }
   /** the pages in view, read out by the project's own voice */
-  const aloud = () => { const l = !at || at === n ? [] : slim() ? [at * 2 - (one ? 1 : 0)] : [at * 2 - 1, at * 2]; Voice.read(id, l.map(k => pages[k - 1]).filter(p => p && p.title !== 'Notes')); };
+  const aloud = () => { const l = !at || at === n ? [] : slim() ? [at * 2 - (one ? 1 : 0)] : [at * 2 - 1, at * 2]; Voice.read(id, l.map(k => pages[k - 1]).filter(p => p && p.title !== 'Notes'), take); };
   const turn = d => { const a = at, b = one; flip(d); if (a !== at || b !== one) aloud(); };
   const flip = d => { if (slim()) { if (d > 0 && one) { one = 0; return show(); } if (d < 0 && !one && at && at < n) { one = 1; return show(); } one = d > 0 && at + 1 < n ? 1 : 0; } const to = Math.max(0, Math.min(n, at + d)); if (to === at) return; const l = P.children[d > 0 ? at : at - 1]; at = to; show(); l.style.zIndex = n + 5; setTimeout(show, 620); };
   // a click on a page turns it, a click anywhere beside the manual closes it. A phone shows one page at a time, so there the side you tap decides
@@ -147,7 +149,7 @@ const book = (() => {
   let sx = null; el.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true }); el.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 45) { e.preventDefault(); el.classList.add('knows'); turn(d < 0 ? 1 : -1); } });
   const api = {
     open(g) {
-      born = performance.now(); id = g.id; pages = g.manual; el.classList.remove('knows');
+      born = performance.now(); id = g.id; take = g.take; pages = g.manual; el.classList.remove('knows');
       const list = [...g.manual]; if (list.length % 2) list.push({ title: 'Notes', pic: '', text: [], keys: [], list: [], maps: [] }); const f = [`<div class="page r front">${g.art ? `<img src="${src(g.art)}" alt="">` : ''}<b class="${g.type}">${g.logo ? `<img src="${src(g.logo)}" alt="${esc(g.name)}">` : esc(g.name)}</b><i>Manual</i></div>`, ...list.map((p, i) => `<div class="page ${i % 2 ? 'r' : 'l'}">${inner(p, i + 1)}</div>`), `<div class="page l front">${g.disc ? `<img src="${src(g.disc)}" alt="">` : ''}${g.github ? `<button class="qr" data-act="github" aria-label="${esc(g.name)} on GitHub"><img src="${Shelf.code(g.github)}" alt="">Link to GitHub repository</button>` : ''}<i><img src="logo-wide.svg" alt="${esc(document.body.dataset.owner)}"></i></div>`];
       el.style.setProperty('--c', g.color); n = f.length / 2; clearTimeout(gone); P.innerHTML = Array.from({ length: n }, (_, i) => `<div class="leaf">${f[i * 2]}${f[i * 2 + 1]}</div>`).join(''); at = one = 0; back = document.activeElement; el.classList.remove('gone'); el.classList.toggle('wait', !!shelf && !shelf.still()); /* before it shows, or the dark backdrop flashes */ el.hidden = false; show(); el.focus({ preventScroll: true }); const lift = shelf && !shelf.still(); if (!lift) { el.classList.remove('wait'); setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 350); return; }
       // the manual in the case comes out and up to where the pages are, then they take over
@@ -171,6 +173,7 @@ document.addEventListener('keydown', e => {
   if (mode === 'shelf' && e.shiftKey && (k === 'ArrowRight' || k === 'ArrowLeft')) { nudge(k === 'ArrowRight' ? 1 : -1); return e.preventDefault(); }
   if (k.toLowerCase() === 'p' && !e.ctrlKey && !e.metaKey && G() && G().state !== 'soon') return void play(G());
   if (mode === 'open' && k.toLowerCase() === 'm' && G().manual.length) return book.open(G()); // for the keyboard: Enter goes step by step, M reads the manual, P does it all
+  if (mode === 'disc' && (k === 'ArrowRight' || k === 'ArrowLeft')) { shelf?.flip(k === 'ArrowRight' ? 1 : -1); return e.preventDefault(); }
   if (k === 'Escape') { if (mode === 'disc') go('open'); else if (mode === 'open') go('shelf'); return; } if (mode === 'shelf' && (k === 'ArrowRight' || k === 'ArrowLeft')) { pick(sel + (k === 'ArrowRight' ? 1 : -1)); return e.preventDefault(); } if (k === 'Enter' && document.activeElement === $('#stage')) mode === 'shelf' ? go('open') : mode === 'open' && G().state !== 'soon' && !lost.has(G().id) && deck.disc !== G().id ? go('disc') : mode === 'disc' ? (pull(G().id), setTimeout(() => drop({ id: G().id, home: true }), 900)) : go('shelf');
 });
 if (WEB && launcher.os) { $('#app').hidden = false; $('#app').textContent = 'Direct download'; $('#app').title = `${document.body.dataset.title} for ${launcher.os}`; }
