@@ -446,21 +446,21 @@
     "title": "One good swing at a time.",
     "text": "Casual 3D golf. Pull the ball back, let go when the needle crosses the middle, then drive the cart to wherever it landed.",
     "pics": [
-     "fl-flight.jpg",
-     "fl-cart.jpg",
-     "fl-putt.jpg"
+     "fl2-boost.jpg",
+     "fl2-flight.jpg",
+     "fl2-courses.jpg"
     ],
     "points": [
-     "27 holes on three courses",
-     "A cart you can drive anywhere",
-     "Two to six players, no accounts",
-     "Mouse, keys, controller or touch"
+     "33 courses in eight areas",
+     "Clubs and colors you earn by playing",
+     "A cart with nitrous, and roads between courses",
+     "Two to six players, no accounts"
     ]
    },
    "manual": [
     {
      "title": "Pick your spot",
-     "pic": "fl-plan.jpg",
+     "pic": "fl2-plan.jpg",
      "text": [
       "You start above the hole. Drag the target to where the ball should land, and the club changes to suit.",
       "Scroll or pinch to zoom. Press Ready when you like the look of it."
@@ -468,7 +468,7 @@
     },
     {
      "title": "Your swing",
-     "pic": "fl-pull.jpg",
+     "pic": "fl2-pull.jpg",
      "text": [
       "Pull the ball back until it sits in the ring. Let go when the needle crosses the middle.",
       "Pull past the ring for extra distance, but the needle speeds up."
@@ -547,12 +547,12 @@
       ]
      ],
      "text": [
-      "On Meadow Loop the guide line allows for the wind. On the other courses you judge it."
+      "On easygoing courses the guide line allows for the wind. On the others you judge it."
      ]
     },
     {
      "title": "Mind your lie",
-     "pic": "fl-bunker.jpg",
+     "pic": "fl2-bunker.jpg",
      "list": [
       [
        "Fairway",
@@ -560,7 +560,7 @@
       ],
       [
        "Rough",
-       "Takes some distance."
+       "Takes some distance. The rough iron doesn't mind."
       ],
       [
        "Bunker",
@@ -574,7 +574,7 @@
     },
     {
      "title": "Read the green",
-     "pic": "fl-putt.jpg",
+     "pic": "fl2-putt.jpg",
      "text": [
       "Dots on the grid run downhill. Turn the line until it glows gold, then pull into the ring.",
       "Too fast and the ball skips over the hole."
@@ -582,27 +582,56 @@
     },
     {
      "title": "Take the cart",
-     "pic": "fl-drive.jpg",
+     "pic": "fl2-boost.jpg",
      "text": [
-      "Drive anywhere between shots. The ball stays where it is, and the cart stays where you park it."
+      "Drive anywhere between shots. The ball stays where it is, and the cart stays where you park it.",
+      "Hold Boost for nitrous. Follow the roads to the other courses in the area, and play any of them. Tap the round map to go straight there."
      ]
     },
     {
      "title": "The courses",
-     "pic": "fl-black.jpg",
+     "pic": "fl2-courses.jpg",
      "list": [
       [
-       "Meadow Loop",
-       "Wide fairways, light wind. Start here."
+       "Harvest Woods",
+       "Parks, pines and autumn leaves. Start here."
       ],
       [
-       "Cedar Bend",
-       "Doglegs, and water where you want to land."
+       "The Highlands",
+       "Castles, chalk hills and a cove."
       ],
       [
-       "Black Circuit",
-       "Narrow and windy. Every shot needs a plan."
+       "Garden Coast",
+       "Villas and vineyards."
+      ],
+      [
+       "Blossom Coast",
+       "Pagodas and pink trees."
+      ],
+      [
+       "Snow Country",
+       "Peaks and northern lights."
+      ],
+      [
+       "Palm Coast",
+       "Lagoons and palms."
+      ],
+      [
+       "The Dry Lands",
+       "Savanna, desert and a pyramid."
+      ],
+      [
+       "The Hollows",
+       "Night golf by torchlight."
       ]
+     ]
+    },
+    {
+     "title": "Clubs and colors",
+     "pic": "fl2-clubs.jpg",
+     "text": [
+      "There are seven kinds of clubs with four choices each. Every hole gives experience, and new levels open new clubs.",
+      "Colors come from feats, like a birdie or a round in the snow. Nothing is for sale."
      ]
     },
     {
