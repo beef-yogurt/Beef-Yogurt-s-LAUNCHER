@@ -1,6 +1,6 @@
 # Beef Yogurt's Vibe Projects
 
-All my projects in one place, as discs on a shelf. Open a case, read the manual, put the disc in the drive and you're in.
+All my projects in one place, as discs on a shelf. Flip a case over, open it, read the manual, put the disc in the drive and you're in.
 
 ![Scrolling the shelf, opening a case, turning the disc and putting it in the drive](docs/play.webp)
 

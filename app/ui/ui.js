@@ -4,7 +4,7 @@ const mb = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round
 const day = d => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString(undefined, { month: 'long', day: 'numeric' }); };
 const pct = g => g.job.phase === 'unpack' ? 100 : Math.min(100, Math.floor(100 * g.job.got / g.job.total));
 const btn = (act, text, cls = '') => `<button data-act="${act}" class="${cls}">${text}</button>`, off = text => `<button class="go" disabled>${text}</button>`, G = () => S?.games[sel];
-try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
+try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : what === 'turn' ? (turned = v, draw()) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
 
 /** what the big button does right now */
 function big(g) {
@@ -14,9 +14,9 @@ function big(g) {
 }
 function row(g) {
   if (g.job) return `<div class="copy"><p><span>${g.job.phase === 'unpack' ? 'Unpacking' : 'Copying new files'}</span><span data-pct></span></p><div class="well"><i></i></div></div>${g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop')}`;
-  if (going) return big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (g.manual.length ? btn('read', 'Read manual') : '') + btn('take', 'Take out disc') + btn('close', 'Close case', 'end');
+  if (going) return big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (g.manual.length ? btn('read', 'Read manual') : '') + (g.state === 'soon' ? '' : btn('take', 'Take out disc')) + btn('close', 'Close case', 'end');
   if (going) return big(g);
-  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Show back') + (g.news.length && !(g.state === 'update' && !S.set.auto) ? btn('news', 'What\'s new') : '') + (WEB && launcher.os ? btn('app', `Get the ${launcher.os} app`, 'end') : '') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
+  return big(g) + btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Flip case') + (g.news.length && !(g.state === 'update' && !S.set.auto) ? btn('news', 'What\'s new') : '') + (WEB && launcher.os ? btn('app', `Get the ${launcher.os} app`, 'end') : '') + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
 }
 /** the line at the bottom: a problem first, then whatever is going on */
 function status() {
@@ -26,14 +26,14 @@ function status() {
   const g = G(); return WEB && g ? g.state === 'soon' ? `${g.name} is coming soon` : `${g.name}${g.version ? ' ' + g.version : ''} plays right here in your browser` : !g ? 'No games yet' : g.state === 'new' ? `${g.name} is ready to install, ${mb(g.size)}` : g.state === 'soon' ? `${g.name} is coming soon` : g.state === 'update' ? `${g.name} has an update` : `${g.name}${g.version ? ' ' + g.version : ''} is up to date`;
 }
 function draw() {
-  if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify(S.games.map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back]));
+  if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify(S.games.map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made]));
   if (list !== shown) { shown = list; shelf?.games(S.games); }
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
   if (g.job) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
   $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('footer label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
-  $('#tip').textContent = going ? '' : mode === 'disc' ? 'Drag the disc to turn it' : mode === 'open' ? g.manual.length ? 'Click the manual to read it, or the disc to pick it up' : 'Click the disc to pick it up' : ''; $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case`);
-  if (!shelf) { $('#flat').src = 'art/' + g.art; $('#flat').alt = g.name; $('#tip').textContent = ''; }
-  shelf?.set({ sel, turned, job: S.games.findIndex(g => g.job), ...(going ? {} : { mode }) });
+  $('#tip').textContent = going ? '' : mode === 'disc' ? 'Drag the disc to turn it' : mode === 'open' ? g.state === 'soon' ? S.checked && S.online ? 'No disc yet. This one is coming soon' : 'No disc here' : g.manual.length ? 'Click the manual to read it, or the disc to pick it up' : 'Click the disc to pick it up' : ''; $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case`);
+  if (!shelf) { $('#flat').src = 'art/' + (turned && g.back?.pics[0] || g.art); $('#flat').alt = g.name; $('#tip').textContent = turned && g.made ? 'First made ' + g.made : ''; }
+  shelf?.set({ sel, turned, job: S.games.findIndex(g => g.job), empty: S.games.map(g => g.state === 'soon'), /* a game that isn't out has an empty case */ ...(going ? {} : { mode }) });
 }
 function pick(i) { if (going || !S || i < 0 || i >= S.games.length) return; if (i !== sel) turned = false; sel = i; try { localStorage.setItem('at', G().id); } catch { } draw(); }
 const go = m => { if (going) return; mode = m; if (m !== 'shelf') turned = false; draw(); };

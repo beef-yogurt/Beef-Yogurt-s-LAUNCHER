@@ -3,6 +3,7 @@
   {
    "id": "break-cover",
    "name": "Break Cover",
+   "made": "December 26, 2026",
    "art": "break-cover.jpg",
    "logo": "bc-logo.png",
    "type": "condensed",
@@ -225,6 +226,7 @@
   {
    "id": "trigger-line",
    "name": "Trigger Line",
+   "made": "December 25, 2026",
    "art": "trigger-line.jpg",
    "type": "stencil",
    "color": "#c9521f",
@@ -419,6 +421,7 @@
   {
    "id": "civic",
    "name": "Civic EG",
+   "made": "December 25, 2026",
    "art": "civic.jpg",
    "type": "condensed",
    "color": "#b9460f",
@@ -510,6 +513,7 @@
   {
    "id": "streamsim",
    "name": "StreamSim",
+   "made": "December 13, 2026",
    "art": "streamsim.jpg",
    "type": "",
    "color": "#4a1d96",
