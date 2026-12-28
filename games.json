@@ -1,0 +1,17 @@
+{
+  "games": [
+    {
+      "id": "trigger-line",
+      "name": "Trigger Line",
+      "about": "An easygoing arcade shooter where you put the line on them and the gun does the rest. Good for learning where to aim, with bots or friends.",
+      "art": "trigger-line.jpg"
+    },
+    {
+      "id": "break-cover",
+      "name": "Break Cover",
+      "about": "A tactical cover shooter, 8 against 8. Snap to cover, lean out and push the line with your squad, against bots or with friends.",
+      "art": "break-cover.jpg",
+      "from": "https://break-cover-production.up.railway.app"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "beef-yogurt-launcher",
+  "productName": "Beef Yogurt Launcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Download, play and update every Beef Yogurt game from one place",
+  "author": "Beef Yogurt",
+  "homepage": "https://github.com/beef-yogurt/Launcher",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/library.test.cjs",
+    "dist": "electron-builder --win --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "yauzl": "^3.4.0"
+  },
+  "build": {
+    "appId": "com.beefyogurt.launcher",
+    "files": [
+      "app/**",
+      "games.json",
+      "art/**",
+      "package.json"
+    ],
+    "icon": "build/icon.png",
+    "publish": {
+      "provider": "generic",
+      "url": "https://github.com/beef-yogurt/Launcher/releases/latest/download"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "linux": {
+      "target": "dir"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Beef-Yogurt-Launcher-Setup.${ext}",
+      "shortcutName": "Beef Yogurt Launcher"
+    },
+    "electronLanguages": [
+      "en-US"
+    ]
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
+    "@fontsource/shrikhand": "^6.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "yazl": "^3.3.1"
+  }
+}

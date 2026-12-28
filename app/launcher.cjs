@@ -1,0 +1,65 @@
+const { app, BrowserWindow, ipcMain, net, protocol, shell, Menu } = require('electron');
+const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), { pathToFileURL } = require('url');
+const { Library, ART } = require('./library.cjs'); let conf = require('./config.cjs');
+module.exports = () => {
+  if (!app.requestSingleInstanceLock()) return app.quit();
+  if (process.platform === 'win32') app.setAppUserModelId('com.beefyogurt.launcher');
+  protocol.registerSchemesAsPrivileged([{ scheme: 'launcher', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+  // only for testing from the source folder: take everything from another address
+  const T = !app.isPackaged && process.env.LAUNCHER_FROM; if (T) conf = { ...conf, list: T + '/games.json', art: f => T + '/art/' + f, feed: g => T + '/' + g.id };
+  const data = app.getPath('userData'), here = path.join(__dirname, '..'), UI = path.join(__dirname, 'ui'), artDir = path.join(data, 'art'), setFile = path.join(data, 'settings.json');
+  let set = { auto: true }; try { set = { ...set, ...JSON.parse(fs.readFileSync(setFile, 'utf8')) }; } catch { /* first start */ }
+  let win, lib, self = '', up = null; const kids = {}, opening = new Set();
+  const view = () => ({ games: lib.view().map(g => ({ ...g, opening: opening.has(g.id) })), online: lib.online, checked: lib.checked, set, self, version: app.getVersion() });
+  let queued = false; const push = () => { if (queued) return; queued = true; setTimeout(() => { queued = false; if (win && !win.isDestroyed()) win.webContents.send('state', view()); }, 40); };
+
+  async function look() { await lib.check(); if (set.auto) for (const g of lib.games) if (lib.stale(g.id) && !lib.jobs[g.id]) lib.install(g.id); up?.checkForUpdates().catch(() => { }); }
+  async function play(id) {
+    if (opening.has(id) || !lib.have[id]) return; opening.add(id); push();
+    try {
+      if (!lib.running(id)) {
+        // make sure it is the newest build, but never keep anyone waiting on a bad connection
+        await Promise.race([lib.check(), new Promise(r => setTimeout(r, 4000))]);
+        if (set.auto && lib.stale(id)) await lib.install(id); else if (lib.jobs[id]) await lib.jobs[id].done;
+      }
+      if (!lib.have[id]) return; lib.played(id);
+      const args = app.isPackaged ? [] : [here, ...process.argv.slice(1).filter(a => /^--(no-sandbox|use-angle=|enable-unsafe-swiftshader|ignore-gpu-blocklist)/.test(a))], env = { ...process.env }; delete env.ELECTRON_RUN_AS_NODE;
+      const k = spawn(process.execPath, [...args, '--play=' + id], { detached: true, stdio: 'ignore', env }); k.unref(); kids[id] = k;
+      k.on('error', () => { lib.errors[id] = 'The game couldn\'t be started. Remove it and install it again.'; push(); });
+      k.on('exit', () => { delete kids[id]; lib.tidy(id); push(); if (win && !win.isDestroyed() && !Object.keys(kids).length && win.isMinimized()) win.restore(); });
+      for (let i = 0; i < 60 && !lib.running(id) && kids[id]; i++) await new Promise(r => setTimeout(r, 250));
+      if (lib.running(id) && win && !win.isDestroyed() && !T) win.minimize();
+    } finally { opening.delete(id); push(); }
+  }
+  const known = id => typeof id === 'string' && lib.games.some(g => g.id === id);
+  ipcMain.handle('state', view);
+  ipcMain.handle('do', async (e, what, id) => {
+    if (what === 'check') return look(); if (what === 'auto') { set.auto = !!id; try { fs.writeFileSync(setFile, JSON.stringify(set)); } catch { /* not important */ } push(); if (set.auto) look(); return; }
+    if (what === 'restart' && self === 'ready') { up.quitAndInstall(true, true); return; }
+    if (!known(id)) return;
+    if (what === 'install') return void lib.install(id); if (what === 'cancel') return lib.cancel(id); if (what === 'play') return play(id); if (what === 'remove') return lib.remove(id);
+  });
+
+  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  app.on('window-all-closed', () => app.quit());
+  app.whenReady().then(() => {
+    lib = new Library({ root: path.join(data, 'games'), bundled: JSON.parse(fs.readFileSync(path.join(here, 'games.json'), 'utf8')), list: conf.list, feed: conf.feed, fetch: (u, o) => net.fetch(u, o) }); lib.on('change', push);
+    protocol.handle('launcher', async r => {
+      const u = new URL(r.url), p = decodeURIComponent(u.pathname).slice(1);
+      if (u.host === 'art') {
+        if (!ART.test(p)) return new Response('', { status: 404 });
+        for (const f of [path.join(here, 'art', p), path.join(artDir, p)]) if (fs.existsSync(f)) return new Response(fs.readFileSync(f), { headers: { 'content-type': 'image/' + (p.endsWith('jpg') ? 'jpeg' : p.split('.').pop()) } });
+        try { const a = await net.fetch(conf.art(p)); if (!a.ok) throw 0; const b = Buffer.from(await a.arrayBuffer()); fs.mkdirSync(artDir, { recursive: true }); fs.writeFileSync(path.join(artDir, p), b); return new Response(b, { headers: { 'content-type': a.headers.get('content-type') || 'image/jpeg' } }); } catch { return new Response('', { status: 404 }); }
+      }
+      const f = path.join(UI, path.normalize('/' + (p || 'index.html'))); return f.startsWith(UI + path.sep) ? net.fetch(pathToFileURL(f).toString()) : new Response('', { status: 404 });
+    });
+    Menu.setApplicationMenu(null);
+    win = new BrowserWindow({ width: 1180, height: 720, minWidth: 860, minHeight: 560, backgroundColor: '#1b0b2e', show: false, title: 'Beef Yogurt Launcher', icon: path.join(UI, 'icon.png'), titleBarStyle: 'hidden', titleBarOverlay: { color: '#00000000', symbolColor: '#fff4e6', height: 36 }, webPreferences: { preload: path.join(__dirname, 'preload.cjs') } });
+    win.once('ready-to-show', () => win.show()); win.on('closed', () => { win = null; });
+    win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
+    win.webContents.on('will-navigate', e => e.preventDefault());
+    win.loadURL('launcher://ui/index.html');
+    if (app.isPackaged) { up = require('electron-updater').autoUpdater; up.autoDownload = true; up.on('update-downloaded', () => { self = 'ready'; push(); }); up.on('error', () => { }); }
+    look(); setInterval(look, 10 * 60e3); let last = Date.now(); win.on('focus', () => { push(); if (Date.now() - last > 60e3) { last = Date.now(); look(); } });
+  });
+};

@@ -1,0 +1,103 @@
+// The game library: which games exist, which build of each is on this PC, and getting the newest one. No windows in here, so it can be tested on its own.
+const fs = require('fs'), fsp = fs.promises, path = require('path'), crypto = require('crypto'), { EventEmitter } = require('events'), { pipeline } = require('stream/promises'), { Transform, Readable } = require('stream');
+const yauzl = require('yauzl');
+const ID = /^[a-z0-9][a-z0-9-]{0,40}$/, BUILD = /^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/, SHA = /^[a-f0-9]{64}$/, ART = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(jpg|png|webp)$/;
+const text = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
+
+/** keeps only what is well formed, so a typo in the list on GitHub can never break the launcher */
+function readCatalog(j) {
+  const seen = new Set();
+  return (Array.isArray(j?.games) ? j.games : []).filter(g => g && ID.test(g.id) && !seen.has(g.id) && seen.add(g.id))
+    .map(g => ({ id: g.id, name: text(g.name, 60) || g.id, about: text(g.about, 400), art: ART.test(g.art || '') ? g.art : '', from: /^https:\/\/[^\s?#]+$/.test(g.from || '') ? g.from.replace(/\/+$/, '') : '' }));
+}
+function readManifest(j, id) {
+  if (!j || j.id !== id || !BUILD.test(j.build || '') || !SHA.test(j.sha256 || '') || !/^[A-Za-z0-9._-]+\.zip$/.test(j.zip || '') || !(j.size > 0)) return null;
+  return { id, build: j.build, version: text(j.version, 24), date: text(j.date, 40), size: j.size, sha256: j.sha256, zip: j.zip, notes: (Array.isArray(j.notes) ? j.notes : []).map(n => text(n, 300)).filter(Boolean).slice(0, 12) };
+}
+
+/** unpacks a zip into an empty folder. Refuses links and anything that points outside the folder */
+function unzip(file, dir) {
+  return new Promise((done, fail) => yauzl.open(file, { lazyEntries: true }, (err, zip) => {
+    if (err) return fail(err);
+    const stop = e => { zip.close(); fail(e); };
+    zip.on('error', stop); zip.on('end', done);
+    zip.on('entry', async e => {
+      try {
+        const to = path.resolve(dir, e.fileName); if (to !== dir && !to.startsWith(dir + path.sep)) throw new Error('Unsafe path in package: ' + e.fileName);
+        if (((e.externalFileAttributes >>> 16) & 0o170000) === 0o120000) throw new Error('Link in package: ' + e.fileName);
+        if (e.fileName.endsWith('/')) { await fsp.mkdir(to, { recursive: true }); return zip.readEntry(); }
+        await fsp.mkdir(path.dirname(to), { recursive: true });
+        zip.openReadStream(e, (er, s) => er ? stop(er) : pipeline(s, fs.createWriteStream(to)).then(() => zip.readEntry(), stop));
+      } catch (x) { stop(x); }
+    });
+    zip.readEntry();
+  }));
+}
+
+class Library extends EventEmitter {
+  /** root: folder for games. bundled: the game list inside the app. list: address of the live list. feed(game): address of a game's launcher folder, or nothing when it isn't online yet */
+  constructor({ root, bundled, list, feed, fetch }) {
+    super(); Object.assign(this, { root, list, feed, fetch }); fs.mkdirSync(root, { recursive: true });
+    this.have = this.read('installed.json') || {}; this.cache = this.read('seen.json') || {};
+    this.games = readCatalog(this.cache.catalog); if (!this.games.length) this.games = readCatalog(bundled);
+    this.latest = {}; for (const g of this.games) { const m = readManifest(this.cache.feeds?.[g.id], g.id); if (m) this.latest[g.id] = m; }
+    for (const id of Object.keys(this.have)) if (!ID.test(id) || !fs.existsSync(path.join(this.dir(id), 'index.html'))) delete this.have[id];
+    this.jobs = {}; this.errors = {}; this.online = true; this.checked = false;
+  }
+  read(f) { try { return JSON.parse(fs.readFileSync(path.join(this.root, f), 'utf8')); } catch { return null; } }
+  write(f, v) { const p = path.join(this.root, f); fs.writeFileSync(p + '.tmp', JSON.stringify(v)); fs.renameSync(p + '.tmp', p); }
+  dir(id) { return path.join(this.root, id, this.have[id]?.build || '-'); }
+  change() { this.emit('change'); }
+
+  async json(url, wait = 12000) { const r = await this.fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(wait) }); if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+  /** asks the web for the game list and the newest build of every game */
+  check() { return this.checking ||= this.doCheck().finally(() => { this.checking = null; this.checked = true; this.change(); }); }
+  async doCheck() {
+    let ok = false;
+    try { const j = await this.json(this.list), g = readCatalog(j); if (g.length) { this.games = g; this.cache.catalog = j; } ok = true; } catch { /* the last known list stays */ }
+    this.cache.feeds ||= {};
+    await Promise.all(this.games.map(async g => { const from = this.feed(g); if (!from) return; try { /* a free server may need a minute to wake up */ const m = readManifest(await this.json(from + '/game.json', 75000), g.id); ok = true; if (m) { this.latest[g.id] = m; this.cache.feeds[g.id] = m; } } catch { /* offline, or the server is restarting with a new build */ } }));
+    this.online = ok; if (ok) this.write('seen.json', this.cache);
+    return ok;
+  }
+  stale(id) { return !!this.have[id] && !!this.latest[id] && this.latest[id].build !== this.have[id].build; }
+  state(id) { return this.jobs[id] ? 'busy' : this.have[id] ? this.stale(id) ? 'update' : 'ready' : this.latest[id] ? 'new' : 'soon'; }
+
+  install(id) { return this.jobs[id]?.done || this.start(id); }
+  start(id) {
+    const m = this.latest[id]; if (!m) return Promise.reject(new Error('This game is not out yet.'));
+    const stop = new AbortController(), job = this.jobs[id] = { phase: 'download', got: 0, total: m.size, stop }; delete this.errors[id];
+    job.done = this.fetchBuild(id, m, job, stop.signal).then(() => true, e => { if (!stop.signal.aborted) this.errors[id] = this.explain(e); return false; }).finally(() => { delete this.jobs[id]; this.change(); });
+    this.change(); return job.done;
+  }
+  cancel(id) { this.jobs[id]?.stop.abort(); }
+  explain(e) { const s = String(e?.code || '') + e?.message; return /ENOSPC/.test(s) ? 'There isn\'t enough free space on this PC. Free some up, then try again.' : /damaged/.test(s) ? 'The download arrived damaged. Try again.' : /EACCES|EPERM|EBUSY/.test(s) ? 'Windows wouldn\'t let the launcher save the game. Close the game if it\'s open, then try again.' : 'The download stopped. Check your connection, then try again.'; }
+  async fetchBuild(id, m, job, signal) {
+    const base = path.join(this.root, id), part = path.join(base, 'download.part'), fresh = path.join(base, 'unpack.tmp'), to = path.join(base, m.build);
+    await fsp.mkdir(base, { recursive: true }); await fsp.rm(fresh, { recursive: true, force: true });
+    try {
+      const r = await this.fetch(this.feed(this.games.find(g => g.id === id)) + '/' + m.zip, { signal, cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
+      const hash = crypto.createHash('sha256'); let told = 0, quiet = 0;
+      // a connection that goes silent for half a minute counts as lost
+      const beat = () => { clearTimeout(quiet); quiet = setTimeout(() => body.destroy(new Error('stalled')), 30000); }, body = Readable.fromWeb(r.body); beat();
+      try { await pipeline(body, new Transform({ transform: (c, _e, cb) => { beat(); hash.update(c); job.got += c.length; if (Date.now() - told > 120) { told = Date.now(); this.change(); } cb(null, c); } }), fs.createWriteStream(part), { signal }); } finally { clearTimeout(quiet); }
+      if (hash.digest('hex') !== m.sha256) throw new Error('damaged');
+      job.phase = 'unpack'; this.change();
+      await unzip(part, fresh); if (!fs.existsSync(path.join(fresh, 'index.html'))) throw new Error('damaged: no index.html');
+      signal.throwIfAborted();
+      await fsp.rm(to, { recursive: true, force: true }); await fsp.rename(fresh, to);
+      this.have[id] = { build: m.build, version: m.version, date: m.date, notes: m.notes, size: m.size, played: this.have[id]?.played || 0 }; this.write('installed.json', this.have);
+    } finally { await fsp.rm(part, { force: true }).catch(() => { }); await fsp.rm(fresh, { recursive: true, force: true }).catch(() => { }); }
+    await this.tidy(id);
+  }
+  /** removes older builds, unless the game is running from one right now */
+  async tidy(id) { if (this.running(id)) return; const base = path.join(this.root, id); for (const d of await fsp.readdir(base, { withFileTypes: true }).catch(() => [])) if (d.isDirectory() && d.name !== this.have[id]?.build && !(this.jobs[id] && d.name === 'unpack.tmp')) await fsp.rm(path.join(base, d.name), { recursive: true, force: true }).catch(() => { }); }
+  /** the game writes its process number here while it is open */
+  running(id) { const r = this.read(path.join(id, 'running.json')); if (!r?.pid) return false; try { process.kill(r.pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } }
+  async remove(id) { if (this.jobs[id] || this.running(id)) return false; delete this.have[id]; this.write('installed.json', this.have); await fsp.rm(path.join(this.root, id), { recursive: true, force: true }).catch(() => { }); this.change(); return true; }
+  played(id) { if (this.have[id]) { this.have[id].played = Date.now(); this.write('installed.json', this.have); } }
+  view() {
+    return this.games.map(g => { const h = this.have[g.id], l = this.latest[g.id], j = this.jobs[g.id], s = l || h; return { ...g, state: this.state(g.id), installed: !!h, running: this.running(g.id), version: h?.version || l?.version || '', next: l?.version || '', date: s?.date || '', size: l?.size || 0, notes: s?.notes || [], error: this.errors[g.id] || '', job: j ? { phase: j.phase, got: j.got, total: j.total } : null }; });
+  }
+}
+module.exports = { Library, readCatalog, readManifest, unzip, ID, ART };

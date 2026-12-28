@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' launcher:">
+<title>Beef Yogurt Launcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="drag"></div>
+<aside>
+  <h1>beef<br>yogurt</h1>
+  <nav id="games" aria-label="Games"></nav>
+  <div id="foot">
+    <button id="self" hidden>Restart to update launcher</button>
+    <label class="switch"><input type="checkbox" id="auto"><i></i><span>Keep games updated</span></label>
+    <p id="net" role="status"></p>
+  </div>
+</aside>
+<main id="main"></main>
+<dialog id="ask"><h2></h2><p></p><div><button value="no" autofocus>Keep it</button><button value="yes" class="go">Remove</button></div></dialog>
+<script src="ui.js"></script>
+</body>
+</html>
