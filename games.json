@@ -720,10 +720,10 @@
    "disc": "bch3-disc.jpg",
    "back": {
     "title": "Every capture is a fight.",
-    "text": "Full chess with living statues. Take a piece and the two of them settle it in the Pit, until one is rubble.",
+    "text": "Full chess with living statues. Take a piece and the two of them settle it right there on the board, until one is rubble.",
     "pics": [
-     "bch3-queen.jpg",
-     "bch3-board.jpg",
+     "bch31-queen.jpg",
+     "bch31-board.jpg",
      "bch3-army.jpg"
     ],
     "points": [
@@ -736,9 +736,9 @@
    "manual": [
     {
      "title": "How it plays",
-     "pic": "bch3-board.jpg",
+     "pic": "bch31-board.jpg",
      "text": [
-      "It's chess, with every rule you know. The difference is what happens when you take something.",
+      "It's chess, with every rule you know. The difference is what happens when you take something: the two pieces fight on that square while the others stand and watch.",
       "New to chess? Start anyway. The first opponents miss a lot, and each win brings a slightly sharper one."
      ]
     },
@@ -793,6 +793,9 @@
        "S",
        "Settings"
       ]
+     ],
+     "text": [
+      "On a phone, tap instead of clicking and pinch to zoom. Hold it upright or sideways."
      ]
     },
     {
@@ -814,7 +817,7 @@
     },
     {
      "title": "How they kill",
-     "pic": "bch3-knight.jpg",
+     "pic": "bch31-knight.jpg",
      "list": [
       [
        "Pawn",
@@ -880,9 +883,9 @@
     },
     {
      "title": "Play a friend",
-     "pic": "bch3-lobby.jpg",
+     "pic": "bch31-lobby.jpg",
      "text": [
-      "One of you presses Friend and makes a code. The other types in the five letters, or opens the link.",
+      "One of you presses Play a friend online and makes a code. The other types in the five letters, or opens the link.",
       "You set up the battle together. Either of you can change anything, and it starts when you both accept.",
       "Works between browser, phone and app."
      ]
@@ -937,6 +940,7 @@
    "tattoo": "bch3-tattoo.jpg",
    "theme": "bch-theme.mp3",
    "dates": {
+    "3.1.0": "2026-12-28",
     "3.0.0": "2026-12-28",
     "2.1.0": "2026-12-28",
     "2.0.0": "2026-12-27"
