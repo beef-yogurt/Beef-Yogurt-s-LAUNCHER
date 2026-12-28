@@ -100,7 +100,7 @@ async function clean(g) {
   if (going || !S || !canClean(g)) return; const from = mode === 'shelf' ? 'shelf' : 'open'; going = 'clean'; Sound.duck(true); clearTimeout(shutting); drawer(false); turned = false;
   try {
     if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(650); } Sound.play('disc-out', .6); mode = 'disc'; draw();
-    await Promise.race([new Promise(done => shelf.spit([{ at: .75, f: () => Sound.play('spit', .8) }, { at: 4.1, f: () => Sound.play('wipe', .7) }, { at: 7.5, f: done }])), wait(15000)]); mode = 'open'; Sound.play('disc-out', .3); draw(); await wait(700);
+    await Promise.race([new Promise(done => shelf.spit([{ at: .75, f: () => Sound.play('spit', .8) }, { at: 4.1, f: () => Sound.play('wipe', .45) }, { at: 7.5, f: done }])), wait(15000)]); mode = 'open'; Sound.play('disc-out', .3); draw(); await wait(700);
   } finally { going = false; mode = from; Sound.duck(false); draw(); }
 }
 /** an update that starts while nobody is doing anything else is shown on the disc */
