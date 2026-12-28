@@ -1,0 +1,10 @@
+{
+  "owner": "Beef Yogurt",
+  "title": "Beef Yogurt's Vibe Projects",
+  "about": "Beef Yogurt's games and tools on a shelf. Open a case, read the manual, pull the disc into the player and press Play, right in your browser or as an app.",
+  "link": "https://www.youtube.com/@beefyogurt",
+  "repo": "beef-yogurt/Beef-Yogurt-s-LAUNCHER",
+  "id": "com.beefyogurt.launcher",
+  "package": "beef-yogurt-launcher",
+  "android": true
+}

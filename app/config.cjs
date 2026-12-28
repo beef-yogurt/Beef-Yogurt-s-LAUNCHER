@@ -1,7 +1,7 @@
-// Where the launcher looks for games. Change REPO if the GitHub repository ever moves.
-const REPO = 'beef-yogurt/Beef-Yogurt-s-LAUNCHER';
+// Where the launcher looks for games. The name and the repository are in brand.json.
+const brand = require('../brand.json'), REPO = brand.repo;
 module.exports = {
-  REPO,
+  REPO, brand,
   page: `https://github.com/${REPO}/releases/latest`,
   list: `https://raw.githubusercontent.com/${REPO}/main/games.json`,
   art: f => `https://raw.githubusercontent.com/${REPO}/main/art/${f}`,

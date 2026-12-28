@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dodge</title>
+<style>html,body{margin:0;height:100%;background:#151022;overflow:hidden;touch-action:none}canvas{display:block}</style><canvas id="c"></canvas><script>
+// A tiny example game for the launcher: move with the mouse, a finger or the arrow keys, and don't get hit.
+const c=document.getElementById('c'),g=c.getContext('2d'),keys={};let W,H,x,y,t,best=0,foes,over=true,last=0;try{best=+localStorage.best||0}catch{}
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener('resize',size);
+const start=()=>{x=W/2;y=H/2;t=0;foes=[];over=false};
+addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY});addEventListener('pointerdown',e=>{if(over)start();x=e.clientX;y=e.clientY});
+addEventListener('keydown',e=>{keys[e.key]=1;if(over&&(e.key==='Enter'||e.key===' '))start()});addEventListener('keyup',e=>{keys[e.key]=0});
+function frame(n){const d=Math.min(.05,(n-last)/1000);last=n;g.fillStyle='#151022';g.fillRect(0,0,W,H);
+ if(!over){t+=d;const v=420*d;x+=((keys.ArrowRight||0)-(keys.ArrowLeft||0))*v;y+=((keys.ArrowDown||0)-(keys.ArrowUp||0))*v;x=Math.max(12,Math.min(W-12,x));y=Math.max(12,Math.min(H-12,y));
+  if(Math.random()<d*(1.5+t*.12)){const s=Math.random()*4|0,r=14+Math.random()*22,p=Math.random(),q={r,x:s===0?-r:s===1?W+r:p*W,y:s===2?-r:s===3?H+r:p*H},a=Math.atan2(y-q.y,x-q.x),k=130+t*5+Math.random()*90;foes.push({...q,u:Math.cos(a)*k,w:Math.sin(a)*k})}
+  foes=foes.filter(f=>f.x>-90&&f.x<W+90&&f.y>-90&&f.y<H+90);for(const f of foes){f.x+=f.u*d;f.y+=f.w*d;if(Math.hypot(f.x-x,f.y-y)<f.r+9){over=true;best=Math.max(best,t);try{localStorage.best=best}catch{}}}}
+ g.fillStyle='#ff5f7a';for(const f of foes||[]){g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}if(!over){g.fillStyle='#ffd23c';g.beginPath();g.arc(x,y,12,0,7);g.fill()}
+ g.fillStyle='#fff';g.textAlign='center';g.font='700 26px system-ui,sans-serif';if(over){g.font='800 44px system-ui,sans-serif';g.fillText(t?t.toFixed(1)+' seconds':'Dodge',W/2,H/2-20);g.font='500 20px system-ui,sans-serif';g.fillText('Click, tap or press Enter to start'+(best?'. Best: '+best.toFixed(1):''),W/2,H/2+24)}else g.fillText(t.toFixed(1),W/2,42);
+ requestAnimationFrame(frame)}requestAnimationFrame(frame);
+</script></html>

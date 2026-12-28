@@ -1,0 +1,18 @@
+# What's whose
+
+The launcher itself is free to use, change and share under the [MIT license](LICENSE).
+
+**These stay Beef Yogurt's and are not part of that license:** the Beef Yogurt name and logo (`app/ui/logo.svg`, `app/ui/logo-wide.svg`, `docs/brand`), everything in `art/` (pictures, themes and voice recordings of his projects), the words in `games.json`, and the pictures in `docs/`. The **Make it mine** button takes them out of your copy.
+
+| Part | From | License |
+|---|---|---|
+| 3D | [three.js](https://threejs.org) | MIT |
+| App | [Electron](https://www.electronjs.org), electron-builder, electron-updater, yauzl, yazl | MIT |
+| Codes to scan | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) | MIT |
+| Logo drawing | [opentype.js](https://opentype.js.org) | MIT |
+| Lettering | Pixelify Sans, Barlow Condensed, Big Shoulders Stencil; Beef Yogurt's logo is based on Caprasimo | SIL Open Font License |
+| Themes | Written for the projects, played by the FluidR3 GM instruments by Frank Wen | MIT instruments |
+| Voices in the manuals | Made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
+| Case and disc clicks in this copy | Made with ElevenLabs | Not covered by the MIT license |
+| Tray sounds in this copy | Pixabay, by tohubohu | [Pixabay license](https://pixabay.com/service/license-summary/), not covered by the MIT license |
+| `starter/sounds`, `load.mp3`, `press.mp3` | Made for the launcher | MIT |

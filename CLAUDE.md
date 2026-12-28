@@ -1,6 +1,8 @@
 # Beef Yogurt's Vibe Projects: read this first
 
-One shelf with all of beef-yogurt's projects, as disc cases. Owner is a beginner: short, plain answers.
+@AGENTS.md
+
+This is the original, so never run `make-mine` here. One shelf with all of beef-yogurt's projects, as disc cases. Owner is a beginner: short, plain answers.
 
 ## The owner's standing wish
 **The launcher keeps up by itself when a game is added or updated.**
@@ -12,7 +14,8 @@ One shelf with all of beef-yogurt's projects, as disc cases. Owner is a beginner
 - Battle Chess gets its `from` and its `github` link (`beef-yogurt/Battle-Chess`) in `games.json` once that repository is public. Before that the link leads nowhere.
 - Order on the shelf, from the owner: Break Cover, Trigger Line, Fair Line, Battle Chess, Civic EG, StreamSim.
 - This repository is public. Never put code, builds or files of Break Cover or Trigger Line here, only pictures and theme music. Never the Android signing key.
-- The web address contains the repository's name. If it's renamed: `app/config.cjs`, `package.json`, `README.md`, `docs/release-notes.md`, and `Shelf.java` (then a newly signed Android app).
+- The code is open source (MIT), the owner's logo, art, themes and voices are not: `CREDITS.md`. Everything tied to the owner goes in `brand.json` or `games.json`, never in the code, so other people's copies stay clean.
+- When a manual changes, run `tools/voices.py` so the new pages get their voice.
+- The web address contains the repository's name. If it's renamed: `brand.json`, `README.md` and `Shelf.java` (then a newly signed Android app).
+- What the owner asked for on the shelf: no Play button, the disc goes into the player by its middle and Play is on the player; the rim turns the disc; the shelf opens on the first case; the code on the manual's last page is a small secret, so don't point it out.
 
-## Map
-`app/launcher.cjs` window and updates, `app/library.cjs` list, downloads, checks. `app/game.cjs` runs one game. `app/ui/` the screen, `scene/scene.js` the 3D shelf (`npm run scene`). `web/web.js` stands in for the app in a browser. `android/` a small app around the live web version. `npm test` before every push.

@@ -1,0 +1,22 @@
+# The button for your own copy: puts your name on the shelf and takes Beef Yogurt's projects off it. Does nothing in the original.
+name: Make it mine
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: "What your shelf is called, like Sam's Games", required: true }
+      owner: { description: 'The name for the logo (empty: the same)', required: false }
+      link: { description: 'Where your logo leads, like https://www.youtube.com/@you (may be empty)', required: false }
+permissions: { contents: write, actions: write }
+jobs:
+  mine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --ignore-scripts
+      - env: { NAME: '${{ inputs.name }}', OWNER: '${{ inputs.owner }}', LINK: '${{ inputs.link }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          node tools/make-mine.mjs "--name=$NAME" "--owner=${OWNER:-$NAME}" "--link=$LINK"
+          git config user.name "$GITHUB_ACTOR"; git config user.email "$GITHUB_ACTOR@users.noreply.github.com"; git add -A; git reset -q .github/workflows; git checkout -q -- .github/workflows; git commit -qm "Make it mine: $NAME"; git push
+          for w in projects.yml web.yml release.yml; do gh workflow run "$w" || true; done # a push from here doesn't start them by itself

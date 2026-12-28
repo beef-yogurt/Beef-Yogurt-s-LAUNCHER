@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Records the manuals, each project in its own voice, as art/say-<project>-<code>.mp3. Run it after changing a manual: only new or changed pages are made, old ones are removed.
+Needs: pip install kokoro-onnx soundfile, ffmpeg, node, and the two files kokoro-v1.0.onnx and voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx/releases (Kokoro, Apache 2.0).
+Usage: python3 tools/voices.py <folder with those two files>"""
+import json, os, subprocess, sys, tempfile
+import numpy as np, soundfile as sf
+from kokoro_onnx import Kokoro
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); os.chdir(root)
+ROOM = 'aecho=0.8:0.6:45|90:0.18|0.1'
+# voice blend, speed, accent, and what the recording goes through
+CAST = {
+  'break-cover': ({'am_onyx': .7, 'am_fenrir': .3}, 1.0, 'en-us', 'highpass=f=320,lowpass=f=3600,acompressor=threshold=-20dB:ratio=5:makeup=3,volume=1.1'),  # squad leader on the radio
+  'trigger-line': ({'am_puck': .8, 'am_eric': .2}, 1.05, 'en-us', 'asetrate=24000*1.04,aresample=24000'),  # cheerful range hand
+  'fair-line': ({'bm_george': .6, 'bm_lewis': .4}, .9, 'en-gb', 'lowpass=f=7500'),  # hushed golf commentator
+  'battle-chess': ({'bm_fable': .5, 'bm_lewis': .5}, .86, 'en-gb', 'asetrate=24000*0.9,aresample=24000,' + ROOM),  # storyteller in a stone hall
+  'civic': ({'am_michael': .7, 'am_adam': .3}, 1.0, 'en-us', 'anull'),  # mechanic next to you
+  'streamsim': ({'af_bella': .6, 'af_nova': .4}, 1.1, 'en-us', 'anull'),  # streamer
+}
+js = "const vm=require('vm'),fs=require('fs');const V=vm.runInNewContext(fs.readFileSync('app/ui/voice.js','utf8')+';Voice',{});const {readCatalog}=require('./app/library.cjs');console.log(JSON.stringify(readCatalog(JSON.parse(fs.readFileSync('games.json','utf8'))).flatMap(g=>g.manual.map(p=>({id:g.id,file:V.file(g.id,p),text:V.spoken(p)})))))"
+jobs = json.loads(subprocess.check_output(['node', '-e', js])); want = {j['file'] for j in jobs}
+for f in os.listdir('art'):
+  if f.startswith('say-') and f not in want: os.remove('art/' + f)
+todo = [j for j in jobs if not os.path.exists('art/' + j['file'])]; print(len(todo), 'pages to record')
+if todo: k = Kokoro(os.path.join(sys.argv[1], 'kokoro-v1.0.onnx'), os.path.join(sys.argv[1], 'voices-v1.0.bin'))
+KEYS = {'W A S D': 'W, A, S, D', 'Ctrl': 'Control', 'Esc': 'Escape', 'RMB': 'Right mouse button', 'LMB': 'Left mouse button'}
+for j in todo:
+  mix, speed, lang, fx = CAST.get(j['id'], ({'am_michael': 1}, 1.0, 'en-us', 'anull')); style = sum(k.get_voice_style(v) * w for v, w in mix.items()); parts = []
+  for t in j['text'].split('\n'):
+    a, sep, b = t.partition(': '); t = KEYS.get(a, a) + (', ' + b if sep else ''); s, rate = k.create(t, voice=style, speed=speed, lang=lang); parts += [s, np.zeros(int(rate * .22), np.float32)]
+  with tempfile.NamedTemporaryFile(suffix='.wav') as w:
+    sf.write(w.name, np.concatenate(parts), rate); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w.name, '-af', fx + ',loudnorm=I=-17:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '40k', 'art/' + j['file']], check=True)
+  print(j['file'], round(sum(map(len, parts)) / rate), 's', flush=True)

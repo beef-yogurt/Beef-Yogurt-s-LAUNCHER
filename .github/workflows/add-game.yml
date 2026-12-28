@@ -1,0 +1,24 @@
+# The button for a new project on the shelf. It only needs the project's name and its public GitHub repository.
+name: Add a game
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: 'What it is called', required: true }
+      repo: { description: 'Its public GitHub repository, like you/My-Game', required: true }
+      kind: { description: 'Game or tool', type: choice, options: [game, tool], default: game }
+      about: { description: 'One sentence about it', required: false }
+      folder: { description: 'The folder with index.html, if it is not the top one', required: false }
+      build: { description: 'The command that builds it, like npm ci && npm run build', required: false }
+permissions: { contents: write, actions: write }
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - env: { NAME: '${{ inputs.name }}', REPO: '${{ inputs.repo }}', KIND: '${{ inputs.kind }}', ABOUT: '${{ inputs.about }}', FOLDER: '${{ inputs.folder }}', BUILD: '${{ inputs.build }}', GH_TOKEN: '${{ github.token }}' }
+        run: |
+          node tools/add-game.mjs "--name=$NAME" "--repo=$REPO" "--kind=$KIND" "--about=$ABOUT" "--folder=$FOLDER" "--build=$BUILD"
+          git config user.name "$GITHUB_ACTOR"; git config user.email "$GITHUB_ACTOR@users.noreply.github.com"; git add games.json art; git commit -qm "Add $NAME"; git push
+          for w in projects.yml web.yml; do gh workflow run "$w" || true; done

@@ -1,26 +1,26 @@
-# StreamSim and the Civic are open projects without a server, so their newest version is packed here for the launcher. Runs every hour, and does nothing when nothing changed.
+# Projects that are on GitHub but have no server ("pack" in games.json): their newest version is packed here for the launcher. Runs every hour, and does nothing when nothing changed.
 name: Projects
 on:
   schedule: [{ cron: '17 * * * *' }]
   workflow_dispatch:
-  push: { branches: [main], paths: ['.github/workflows/projects.yml', 'tools/**'] }
+  push: { branches: [main], paths: ['.github/workflows/projects.yml', 'tools/**', 'games.json'] }
 permissions: { contents: write }
 concurrency: { group: projects }
 jobs:
   pack:
     runs-on: ubuntu-latest
-    strategy: { fail-fast: false, matrix: { include: [{ id: streamsim, repo: StreamSim }, { id: civic, repo: Civic-EG-Living-Manual }] } }
     steps:
       - uses: actions/checkout@v4
-      - name: Get the project
-        env: { REPO: '${{ matrix.repo }}', GIT_TERMINAL_PROMPT: '0' }
-        run: git clone --depth 1 "https://github.com/beef-yogurt/$REPO" project || { echo "::notice::$REPO is private, so it stays 'Coming soon' in the launcher"; exit 0; }
-      - name: Pack it
-        env: { ID: '${{ matrix.id }}', GH_TOKEN: '${{ github.token }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Pack what changed
+        env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          [ -d project ] || exit 0
-          bash tools/pack-project.sh "$ID" project out
-          old=$(curl -sfL "https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/game.json" | grep '"build"' || true); new=$(grep '"build"' out/launcher/game.json)
-          if [ "$old" = "$new" ]; then echo "Nothing new."; exit 0; fi
-          gh release view "$ID" >/dev/null 2>&1 || gh release create "$ID" --latest=false --title "$ID" --notes "Files for the launcher. Get the launcher itself from the latest release."
-          find out/launcher -type f ! -name game.json -print0 | xargs -0 gh release upload "$ID" --clobber; gh release upload "$ID" out/launcher/game.json --clobber
+          bad=0
+          for ID in $(node tools/pack-project.mjs --list); do (
+            set -e; node tools/pack-project.mjs "$ID" "/tmp/out/$ID"; cd "/tmp/out/$ID" 2>/dev/null || exit 0
+            old=$(curl -sfL "https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/game.json" | grep '"build"' || true); new=$(grep '"build"' launcher/game.json)
+            if [ "$old" = "$new" ]; then echo "$ID: nothing new."; exit 0; fi
+            gh release view "$ID" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$ID" -R "$GITHUB_REPOSITORY" --latest=false --title "$ID" --notes "Files for the launcher. Get the launcher itself from the latest release."
+            find launcher -type f ! -name game.json -print0 | xargs -0 gh release upload "$ID" -R "$GITHUB_REPOSITORY" --clobber; gh release upload "$ID" launcher/game.json -R "$GITHUB_REPOSITORY" --clobber
+          ) || { echo "::error::$ID could not be packed"; bad=1; }; done; exit $bad

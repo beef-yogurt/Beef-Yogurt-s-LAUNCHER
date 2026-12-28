@@ -1,0 +1,17 @@
+{
+ "games": [
+  {
+   "id": "dodge",
+   "name": "Dodge",
+   "about": "A tiny example. Swap it for your own game.",
+   "art": "dodge-cover.svg",
+   "color": "#251a45",
+   "pack": { "folder": "starter/dodge" },
+   "back": { "title": "", "text": "Don't get hit. It gets faster.", "pics": [], "points": ["Mouse, finger or arrow keys", "Remembers your best time"] },
+   "manual": [
+    { "title": "How to play", "text": ["Move the yellow dot. Stay away from the red ones."] },
+    { "title": "Controls", "keys": [["Mouse", "Move"], ["Arrows", "Move"], ["Enter", "Start"]] }
+   ]
+  }
+ ]
+}

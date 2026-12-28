@@ -3,7 +3,7 @@
   "productName": "Beef Yogurts Vibe Projects",
   "version": "1.0.0",
   "private": true,
-  "description": "Download, play and update every Beef Yogurt game from one place",
+  "description": "Beef Yogurt's games and tools on a shelf. Open a case, read the manual, pull the disc into the player and press Play, right in your browser or as an app.",
   "author": "Beef Yogurt <25575209+beef-yogurt@users.noreply.github.com>",
   "homepage": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER",
   "main": "app/main.cjs",
@@ -11,7 +11,10 @@
     "start": "npm run scene && electron .",
     "scene": "esbuild scene/scene.js --bundle --minify --format=iife --global-name=Shelf --outfile=app/ui/scene.js",
     "test": "node --test test/library.test.cjs",
-    "dist": "electron-builder --publish never"
+    "dist": "electron-builder --publish never",
+    "brand": "node tools/brand.mjs",
+    "make-mine": "node tools/make-mine.mjs",
+    "add-game": "node tools/add-game.mjs"
   },
   "dependencies": {
     "electron-updater": "^6.8.11",
@@ -23,7 +26,8 @@
       "app/**",
       "games.json",
       "art/**",
-      "package.json"
+      "package.json",
+      "brand.json"
     ],
     "icon": "build/icon.png",
     "publish": {
@@ -47,7 +51,7 @@
       ],
       "category": "Game",
       "executableName": "beef-yogurts-vibe-projects",
-      "synopsis": "All of Beef Yogurt's projects on one shelf",
+      "synopsis": "Beef Yogurt's Vibe Projects",
       "artifactName": "Beef-Yogurts-Vibe-Projects-Linux.${ext}"
     },
     "nsis": {
@@ -85,11 +89,14 @@
     "@fontsource-variable/big-shoulders-stencil": "^6.0.1",
     "@fontsource-variable/pixelify-sans": "^6.0.0",
     "@fontsource/barlow-condensed": "^6.0.1",
+    "@fontsource/pixelify-sans": "^6.0.0",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
+    "opentype.js": "^2.0.2",
     "qrcode-generator": "^2.0.4",
     "three": "^0.188.0",
+    "wawoff2": "^2.0.1",
     "yazl": "^3.3.1"
   }
 }
