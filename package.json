@@ -1,6 +1,6 @@
 {
   "name": "beef-yogurt-launcher",
-  "productName": "Beef Yogurt Launcher",
+  "productName": "Beef Yogurts Vibe Projects",
   "version": "1.0.0",
   "private": true,
   "description": "Download, play and update every Beef Yogurt game from one place",
@@ -8,7 +8,8 @@
   "homepage": "https://github.com/beef-yogurt/Launcher",
   "main": "app/main.cjs",
   "scripts": {
-    "start": "electron .",
+    "start": "npm run scene && electron .",
+    "scene": "esbuild scene/scene.js --bundle --minify --format=iife --global-name=Shelf --outfile=app/ui/scene.js",
     "test": "node --test test/library.test.cjs",
     "dist": "electron-builder --win --publish never"
   },
@@ -45,8 +46,8 @@
     "nsis": {
       "oneClick": true,
       "perMachine": false,
-      "artifactName": "Beef-Yogurt-Launcher-Setup.${ext}",
-      "shortcutName": "Beef Yogurt Launcher"
+      "artifactName": "Beef-Yogurts-Vibe-Projects-Setup.${ext}",
+      "shortcutName": "Beef Yogurts Vibe Projects"
     },
     "electronLanguages": [
       "en-US"
@@ -58,6 +59,8 @@
     "@fontsource/barlow-condensed": "^6.0.1",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0",
     "yazl": "^3.3.1"
   }
 }

@@ -1,12 +1,12 @@
-// Makes a finished web game available to the launcher. Run it right after the build: node pack-for-launcher.mjs --id=break-cover --folder=dist --version=2.0 [--notes=notes.json]
+// Makes a finished web game available to the launcher. Run it right after the build: node pack-for-launcher.mjs --id=break-cover --folder=dist --version=2.0 [--notes=notes.json] [--serve=server.js]
 // It adds launcher/game.json and one package to the build folder, so the game's own server hands them out. Needs nothing but Node.js.
 import { createHash } from 'crypto'; import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'fs'; import path from 'path'; import { crc32, deflateRawSync } from 'zlib';
-const a = Object.fromEntries(process.argv.slice(2).map(s => { const m = /^--([a-z]+)=([\s\S]*)$/.exec(s); if (!m) throw new Error('Not understood: ' + s); return [m[1], m[2]]; })), { id, folder, version = '', notes } = a;
+const a = Object.fromEntries(process.argv.slice(2).map(s => { const m = /^--([a-z]+)=([\s\S]*)$/.exec(s); if (!m) throw new Error('Not understood: ' + s); return [m[1], m[2]]; })), { id, folder, version = '', notes, serve = '' } = a, begin = serve || 'index.html';
 if (!/^[a-z0-9][a-z0-9-]{0,40}$/.test(id || '')) throw new Error('--id must be lower case letters, numbers and dashes, like break-cover');
-if (!existsSync(path.join(folder || '', 'index.html'))) throw new Error(`No index.html in "${folder}". Point --folder at the finished web build.`);
+if (!existsSync(path.join(folder || '', begin))) throw new Error(`No ${begin} in "${folder}". Point --folder at the finished web build.`);
 const out = path.join(folder, 'launcher'); rmSync(out, { recursive: true, force: true });
 const files = readdirSync(folder, { recursive: true }).map(String).filter(f => statSync(path.join(folder, f)).isFile()).map(f => f.replaceAll('\\', '/')).sort();
-const outside = [...new Set([...readFileSync(path.join(folder, 'index.html'), 'utf8').matchAll(/<(?:script|link)[^>]+(?:src|href)="(https?:[^"]+)"/g)].map(m => m[1]))]; if (outside.length) console.warn('Loads from the web, so the game won\'t start without internet: ' + outside.join(', '));
+const outside = serve ? [] : [...new Set([...readFileSync(path.join(folder, 'index.html'), 'utf8').matchAll(/<(?:script|link)[^>]+(?:src|href)="(https?:[^"]+)"/g)].map(m => m[1]))]; if (outside.length) console.warn('Loads from the web, so the game won\'t start without internet: ' + outside.join(', '));
 // a plain zip with fixed dates: the same game always gives the same package, so players never download it again for nothing
 const parts = [], dir = []; let at = 0; const add = b => { parts.push(b); at += b.length; };
 for (const f of files) {
@@ -16,5 +16,5 @@ for (const f of files) {
 }
 const start = at; for (const d of dir) add(d); const e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(files.length, 8); e.writeUInt16LE(files.length, 10); e.writeUInt32LE(at - start, 12); e.writeUInt32LE(start, 16); add(e);
 const zip = Buffer.concat(parts), sha256 = createHash('sha256').update(zip).digest('hex'), build = sha256.slice(0, 12), name = `${id}-${build}.zip`; let list = []; if (notes && existsSync(notes)) list = JSON.parse(readFileSync(notes, 'utf8'));
-mkdirSync(out); writeFileSync(path.join(out, name), zip); writeFileSync(path.join(out, 'game.json'), JSON.stringify({ id, version, build, date: new Date().toISOString(), size: zip.length, sha256, zip: name, notes: list }, null, 1));
+mkdirSync(out); writeFileSync(path.join(out, name), zip); writeFileSync(path.join(out, 'game.json'), JSON.stringify({ id, version, ...(serve ? { serve } : {}), build, date: new Date().toISOString(), size: zip.length, sha256, zip: name, notes: list }, null, 1));
 console.log(`Ready for the launcher: ${id} ${version}, ${files.length} files, ${(zip.length / 1e6).toFixed(1)} MB`);

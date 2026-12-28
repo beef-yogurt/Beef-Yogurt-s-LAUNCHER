@@ -1,19 +1,662 @@
 {
-  "games": [
+ "games": [
+  {
+   "id": "break-cover",
+   "name": "Break Cover",
+   "art": "break-cover.jpg",
+   "logo": "bc-logo.png",
+   "type": "condensed",
+   "color": "#16414f",
+   "from": "https://break-cover-production.up.railway.app",
+   "disc": "bc-disc.jpg",
+   "back": {
+    "title": "Take the point. Hold the line.",
+    "text": "A tactical cover shooter, 8 against 8. Snap to cover, lean out and push the line with your squad.",
+    "pics": [
+     "bc-dome.jpg",
+     "bc-smoke.jpg",
+     "bc-gun.jpg"
+    ],
+    "points": [
+     "Ten maps and four ways to play",
+     "Three classes with six abilities",
+     "About 18 guns, each with parts to unlock",
+     "Alone with bots, or online with friends"
+    ]
+   },
+   "manual": [
     {
-      "id": "break-cover",
-      "name": "Break Cover",
-      "about": "A tactical cover shooter, 8 against 8. Snap to cover, lean out and push the line with your squad, against bots or with friends.",
-      "art": "break-cover.jpg",
-      "from": "https://break-cover-production.up.railway.app",
-      "type": "condensed"
+     "title": "Your mission",
+     "pic": "bc-dome.jpg",
+     "text": [
+      "Two squads of eight fight over the same ground. Nobody lasts long in the open, so move from cover to cover and push together.",
+      "Bots fill every empty place, so you always have a full squad."
+     ]
     },
     {
-      "id": "trigger-line",
-      "name": "Trigger Line",
-      "about": "An easygoing arcade shooter where you put the line on them and the gun does the rest. Good for learning where to aim, with bots or friends.",
-      "art": "trigger-line.jpg",
-      "type": "stencil"
+     "title": "Moving",
+     "keys": [
+      [
+       "W A S D",
+       "Move"
+      ],
+      [
+       "Shift",
+       "Sprint"
+      ],
+      [
+       "E",
+       "Take or leave cover, or run to the cover you're looking at"
+      ],
+      [
+       "Space",
+       "Jump, vault, climb"
+      ],
+      [
+       "Ctrl",
+       "Crouch. While sprinting: slide"
+      ],
+      [
+       "Z",
+       "Lie down. While sprinting: dive"
+      ],
+      [
+       "Q",
+       "Switch shoulder"
+      ],
+      [
+       "M",
+       "Large map"
+      ],
+      [
+       "Tab",
+       "Scoreboard"
+      ]
+     ]
+    },
+    {
+     "title": "Fighting",
+     "keys": [
+      [
+       "Left mouse",
+       "Fire"
+      ],
+      [
+       "Right mouse",
+       "Aim, or peek from cover"
+      ],
+      [
+       "V",
+       "Aim down the sight or over the shoulder"
+      ],
+      [
+       "Q and E",
+       "Lean while looking down a sight"
+      ],
+      [
+       "R",
+       "Reload"
+      ],
+      [
+       "X, 1, 2",
+       "Switch weapon"
+      ],
+      [
+       "F",
+       "Ability"
+      ],
+      [
+       "G",
+       "Frag grenade. Hold to see its path"
+      ],
+      [
+       "H",
+       "Second grenade"
+      ],
+      [
+       "T",
+       "Strike"
+      ]
+     ],
+     "text": [
+      "You can change every key under Controls."
+     ]
+    },
+    {
+     "title": "Pick a class",
+     "pic": "bc-gun.jpg",
+     "list": [
+      [
+       "Assault",
+       "Slowest and toughest. Carries the Ram Shield or the Heat Cone."
+      ],
+      [
+       "Recon",
+       "Fast and fragile. Finds the enemy with Sweep, or goes nearly invisible with Fade."
+      ],
+      [
+       "Support",
+       "Steady firepower that keeps the squad alive. Carries the Dome or the Jammer."
+      ]
+     ]
+    },
+    {
+     "title": "Four ways to play",
+     "list": [
+      [
+       "Team Deathmatch",
+       "First squad to the kill limit wins."
+      ],
+      [
+       "Conquest",
+       "Five points in a line. Take C first. Hold all five to win at once."
+      ],
+      [
+       "Onslaught",
+       "Attack one round, defend the next. Taking A and B unlocks C."
+      ],
+      [
+       "Holdout",
+       "One point, two rounds. The longest hold wins."
+      ]
+     ]
+    },
+    {
+     "title": "Smoke is not a wall",
+     "pic": "bc-smoke.jpg",
+     "text": [
+      "Smoke fills a street for about ten seconds. Every bullet leaves a hole in it, and you can see through the hole. So can they.",
+      "The Dome soaks up fire from outside while your team shoots out."
+     ]
+    },
+    {
+     "title": "The maps",
+     "maps": [
+      [
+       "Low Tide",
+       "bc-slate.jpg"
+      ],
+      [
+       "Old Souk",
+       "bc-saffron.jpg"
+      ],
+      [
+       "Last Train",
+       "bc-ferrow.jpg"
+      ],
+      [
+       "High Steel",
+       "bc-cradle.jpg"
+      ],
+      [
+       "Whiteout",
+       "bc-kettle.jpg"
+      ]
+     ]
+    },
+    {
+     "title": "More maps",
+     "maps": [
+      [
+       "Black Water",
+       "bc-cutter.jpg"
+      ],
+      [
+       "Back Alley",
+       "bc-tinker.jpg"
+      ],
+      [
+       "Broken Row",
+       "bc-linden.jpg"
+      ],
+      [
+       "Deep Cavern",
+       "bc-barrow.jpg"
+      ],
+      [
+       "Night Museum",
+       "bc-alder.jpg"
+      ]
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "id": "trigger-line",
+   "name": "Trigger Line",
+   "art": "trigger-line.jpg",
+   "type": "stencil",
+   "color": "#c9521f",
+   "disc": "tl-disc.jpg",
+   "back": {
+    "title": "Training wheels for your aim.",
+    "text": "Your crosshair only moves left and right, so you can learn where to aim before anything else. Easygoing, with bots and a goat.",
+    "pics": [
+     "tl-ember-works.jpg",
+     "tl-goat.jpg",
+     "tl-hollow-station.jpg"
+    ],
+    "points": [
+     "Four maps, any time of day",
+     "Four ways to play",
+     "Three classes with ranks of their own",
+     "Keyboard and mouse, controller or touch"
+    ]
+   },
+   "manual": [
+    {
+     "title": "One habit",
+     "pic": "tl-rail-yard.jpg",
+     "text": [
+      "Every shooter comes down to one thing: keep your crosshair where the next enemy will appear.",
+      "Here, up and down is handled for you. Put the crosshair on them from side to side, and you learn the rest as you go."
+     ]
+    },
+    {
+     "title": "Hip or sights",
+     "list": [
+      [
+       "From the hip",
+       "You aim at the body. Quick and forgiving."
+      ],
+      [
+       "Through your sights",
+       "You aim at head height and only headshots count, for 75% more damage."
+      ],
+      [
+       "When you go down",
+       "The view turns to a red outline of where the shot came from."
+      ]
+     ]
+    },
+    {
+     "title": "Moving",
+     "keys": [
+      [
+       "W A S D",
+       "Move"
+      ],
+      [
+       "Shift",
+       "Sprint"
+      ],
+      [
+       "Ctrl or C",
+       "Crouch"
+      ],
+      [
+       "Space",
+       "Vault"
+      ],
+      [
+       "P",
+       "Pause"
+      ]
+     ],
+     "text": [
+      "Stay close to a teammate and you both reload and recover faster. The glowing lines lead to your squad."
+     ]
+    },
+    {
+     "title": "Fighting",
+     "keys": [
+      [
+       "Left mouse",
+       "Shoot"
+      ],
+      [
+       "Right mouse",
+       "Sights, hold"
+      ],
+      [
+       "F",
+       "Sights, on and off"
+      ],
+      [
+       "R",
+       "Reload"
+      ],
+      [
+       "1 and 2",
+       "Main and second weapon"
+      ],
+      [
+       "Q",
+       "Swap weapon"
+      ],
+      [
+       "3",
+       "Take out your melee weapon"
+      ],
+      [
+       "V or E",
+       "Quick melee strike"
+      ],
+      [
+       "G",
+       "Grenade. Hold to aim, let go to throw"
+      ],
+      [
+       "4",
+       "Frag or smoke"
+      ]
+     ]
+    },
+    {
+     "title": "Pick a class",
+     "list": [
+      [
+       "Assault",
+       "Reloads 12% faster."
+      ],
+      [
+       "Recon",
+       "Sprints 6% faster."
+      ],
+      [
+       "Support",
+       "Recovers from hits sooner."
+      ]
+     ],
+     "text": [
+      "Each class has its own weapons and its own ranks."
+     ]
+    },
+    {
+     "title": "Four ways to play",
+     "list": [
+      [
+       "Team Deathmatch",
+       "Six a side. First squad to 40 takedowns."
+      ],
+      [
+       "King of the Hill",
+       "Hold the marked ground for 90 seconds. It moves."
+      ],
+      [
+       "Yard Goat",
+       "Carry the goat for 90 seconds. It has other plans."
+      ],
+      [
+       "Free-for-All",
+       "Everyone for themselves. First to 15."
+      ]
+     ]
+    },
+    {
+     "title": "About the goat",
+     "pic": "tl-goat.jpg",
+     "text": [
+      "While you carry it you can only use your pistol and your melee weapon.",
+      "Shoot whoever has it."
+     ]
+    },
+    {
+     "title": "The maps",
+     "maps": [
+      [
+       "Rail Yard",
+       "tl-rail-yard.jpg"
+      ],
+      [
+       "Ember Works",
+       "tl-ember-works.jpg"
+      ],
+      [
+       "Hollow Station",
+       "tl-hollow-station.jpg"
+      ],
+      [
+       "Cold Store",
+       "tl-cold-store.jpg"
+      ]
+     ]
+    }
+   ],
+   "logo": "tl-logo.png"
+  },
+  {
+   "id": "civic",
+   "name": "Civic EG",
+   "art": "civic.jpg",
+   "type": "condensed",
+   "color": "#b9460f",
+   "windowed": true,
+   "from": "https://github.com/beef-yogurt/Launcher/releases/download/civic",
+   "disc": "civic-disc.jpg",
+   "back": {
+    "title": "One real car, down to the washers.",
+    "text": "A 1994 Honda Civic hatchback with a B18C swap, in 3D. Spin it, pull it apart and learn to fix it.",
+    "pics": [
+     "civic-every-part.jpg",
+     "civic-engine.jpg",
+     "civic-inside.jpg"
+    ],
+    "points": [
+     "About 1,600 separate pieces",
+     "Step-by-step lessons for beginners",
+     "Work the wheel, horn, lights and gears",
+     "Set it up as your own car"
+    ]
+   },
+   "manual": [
+    {
+     "title": "Meet the car",
+     "pic": "civic-rear.jpg",
+     "text": [
+      "This is one real car: a Thermal Orange 1994 Civic hatchback with a B18C engine swapped in.",
+      "Drag to look around it. Tap any part to see its name, what it does, and what it looks like when it fails."
+     ]
+    },
+    {
+     "title": "Look inside",
+     "pic": "civic-see-through.jpg",
+     "text": [
+      "Make the body see-through to find where things sit, or pull every part away from the car to see how it goes together.",
+      "Not sure what something is called? Search for it at the top."
+     ]
+    },
+    {
+     "title": "Learn step by step",
+     "pic": "civic-stick.jpg",
+     "text": [
+      "Lessons move the car, the camera, the tools and a pair of gloved hands for you.",
+      "Pumping gas, driving a stick shift, oil, tires, jump-starts, spark plugs and more."
+     ]
+    },
+    {
+     "title": "Changing a flat",
+     "pic": "civic-flat-tire.jpg",
+     "text": [
+      "A good first lesson. Loosen each nut a quarter turn while the tire is still on the ground, then lift the car.",
+      "Before you do it for real, check the owner's manual for where the jack goes."
+     ]
+    },
+    {
+     "title": "Take it apart",
+     "pic": "civic-wheel-apart.jpg",
+     "text": [
+      "Take-apart walkthroughs show the tools, the bolts and the order.",
+      "Hear a noise, or see a warning light? The troubleshooter helps you narrow it down."
+     ]
+    },
+    {
+     "title": "Work the controls",
+     "pic": "civic-inside.jpg",
+     "text": [
+      "Turn the steering wheel, honk the horn, use the lights and wipers, shift gears and slide the heater levers. They all make sound.",
+      "There's a wind tunnel too."
+     ]
+    },
+    {
+     "title": "Keep a log",
+     "pic": "civic-underneath.jpg",
+     "text": [
+      "Write down oil changes, repairs and mileage by date. Your log is saved on this PC."
+     ]
+    },
+    {
+     "title": "Before you grab a wrench",
+     "pic": "civic-wind-tunnel.jpg",
+     "text": [
+      "Shapes come from photos and measurements, not factory drawings, so some details are estimates.",
+      "Check torque specs and safety steps in the Honda service manual before you work on a real car.",
+      "This is a personal project and isn't affiliated with Honda."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "streamsim",
+   "name": "StreamSim",
+   "art": "streamsim.jpg",
+   "type": "",
+   "color": "#4a1d96",
+   "windowed": true,
+   "from": "https://github.com/beef-yogurt/Launcher/releases/download/streamsim",
+   "disc": "streamsim-disc.jpg",
+   "back": {
+    "title": "Your own audience.",
+    "text": "Practice streaming in front of a simulated crowd that watches your screen, remembers and talks back.",
+    "pics": [
+     "streamsim-screen.jpg",
+     "streamsim-chat.jpg",
+     "streamsim-overlay.jpg"
+    ],
+    "points": [
+     "From 0 to about 200,000 viewers",
+     "Over 220 regulars who remember you",
+     "Answers what you say or type",
+     "Runs on your PC. Nothing gets posted"
+    ]
+   },
+   "manual": [
+    {
+     "title": "You're live",
+     "pic": "streamsim-screen.jpg",
+     "text": [
+      "Chat starts filling in as soon as you open it. Give them something to watch and they'll talk about it.",
+      "It's all simulated. Nobody real is watching, and nothing is posted anywhere."
+     ]
+    },
+    {
+     "title": "Pick a source",
+     "list": [
+      [
+       "Demo scene",
+       "A small fake game. The quickest way to see chat react."
+      ],
+      [
+       "Screen or window",
+       "Share what's on your screen."
+      ],
+      [
+       "Virtual Camera",
+       "Start it in OBS, then pick it here."
+      ],
+      [
+       "OBS stream",
+       "Send your stream straight in. This one also needs ffmpeg on your PC."
+      ]
+     ]
+    },
+    {
+     "title": "Talk to them",
+     "pic": "streamsim-chat.jpg",
+     "text": [
+      "Type in chat, or turn on the mic and ask out loud. They answer from what they remember of the last five minutes.",
+      "Ask \"X or Y?\" and they vote."
+     ]
+    },
+    {
+     "title": "Set the mood",
+     "list": [
+      [
+       "Viewers",
+       "From an empty room to about 200,000."
+      ],
+      [
+       "Chaos",
+       "From wholesome to feral."
+      ],
+      [
+       "Game pack",
+       "FPS, racing, horror, RPG, sports, music or just chatting."
+      ],
+      [
+       "Language",
+       "English, Spanish, Portuguese or German."
+      ],
+      [
+       "Theme",
+       "Twitch, YouTube, Kick or Midnight."
+      ]
+     ]
+    },
+    {
+     "title": "Make things happen",
+     "list": [
+      [
+       "Raid me",
+       "A crowd shows up at once."
+      ],
+      [
+       "Hype train",
+       "Subs and bits start rolling."
+      ],
+      [
+       "Big play, Fail, Scary",
+       "Tell chat what just happened."
+      ],
+      [
+       "Start poll",
+       "Let them decide."
+      ]
+     ]
+    },
+    {
+     "title": "Practice drills",
+     "list": [
+      [
+       "Starting soon",
+       "A countdown with an impatient waiting room."
+      ],
+      [
+       "Troll drill",
+       "Someone acts up. Find the ban hammer."
+      ],
+      [
+       "Dead-air coach",
+       "A private nudge when you go quiet."
+      ],
+      [
+       "Question queue",
+       "They ask again if you ignore them."
+      ],
+      [
+       "End stream",
+       "A recap card you can save."
+      ]
+     ]
+    },
+    {
+     "title": "Put chat on stream",
+     "pic": "streamsim-overlay.jpg",
+     "text": [
+      "In OBS, add a Browser Source with this address while StreamSim is open:",
+      "localhost:8787/overlay.html",
+      "Keep the \"AI simulated chat\" label showing. Passing off a fake crowd as real can get your channel in trouble."
+     ]
+    },
+    {
+     "title": "Real chat too",
+     "text": [
+      "Connect Twitch, Kick or YouTube and real messages show up next to the simulated ones. The crowd greets real people by name.",
+      "It only reads. StreamSim never posts back.",
+      "Not affiliated with Twitch, YouTube or Kick."
+     ]
+    }
+   ]
+  }
+ ]
 }

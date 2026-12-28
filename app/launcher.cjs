@@ -14,20 +14,17 @@ module.exports = () => {
   let queued = false; const push = () => { if (queued) return; queued = true; setTimeout(() => { queued = false; if (win && !win.isDestroyed()) win.webContents.send('state', view()); }, 40); };
 
   async function look() { await lib.check(); if (set.auto) for (const g of lib.games) if (lib.stale(g.id) && !lib.jobs[g.id]) lib.install(g.id); up?.checkForUpdates().catch(() => { }); }
+  /** the newest build before playing, but never keep anyone waiting on a bad connection. The disc hangs over the drive meanwhile */
+  async function fresh(id) { if (!lib.have[id]) return false; if (!lib.running(id)) { await Promise.race([lib.check(), new Promise(r => setTimeout(r, 3000))]); if (set.auto && lib.stale(id)) await lib.install(id); else if (lib.jobs[id]) await lib.jobs[id].done; } return !!lib.have[id]; }
   async function play(id) {
     if (opening.has(id) || !lib.have[id]) return; opening.add(id); push();
     try {
-      if (!lib.running(id)) {
-        // make sure it is the newest build, but never keep anyone waiting on a bad connection
-        await Promise.race([lib.check(), new Promise(r => setTimeout(r, 4000))]);
-        if (set.auto && lib.stale(id)) await lib.install(id); else if (lib.jobs[id]) await lib.jobs[id].done;
-      }
       if (!lib.have[id]) return; lib.played(id);
       const args = app.isPackaged ? [] : [here, ...process.argv.slice(1).filter(a => /^--(no-sandbox|use-angle=|enable-unsafe-swiftshader|ignore-gpu-blocklist)/.test(a))], env = { ...process.env }; delete env.ELECTRON_RUN_AS_NODE;
       const k = spawn(process.execPath, [...args, '--play=' + id], { detached: true, stdio: 'ignore', env }); k.unref(); kids[id] = k;
       k.on('error', () => { lib.errors[id] = 'The game couldn\'t be started. Remove it and install it again.'; push(); });
       k.on('exit', () => { delete kids[id]; lib.tidy(id); push(); if (win && !win.isDestroyed() && !Object.keys(kids).length && win.isMinimized()) win.restore(); });
-      for (let i = 0; i < 60 && !lib.running(id) && kids[id]; i++) await new Promise(r => setTimeout(r, 250));
+      for (let i = 0; i < 80 && !lib.shown(id) && kids[id]; i++) await new Promise(r => setTimeout(r, 200)); await new Promise(r => setTimeout(r, 350));
       if (lib.running(id) && win && !win.isDestroyed() && !T) win.minimize();
     } finally { opening.delete(id); push(); }
   }
@@ -37,7 +34,7 @@ module.exports = () => {
     if (what === 'check') return look(); if (what === 'auto') { set.auto = !!id; try { fs.writeFileSync(setFile, JSON.stringify(set)); } catch { /* not important */ } push(); if (set.auto) look(); return; }
     if (what === 'restart' && self === 'ready') { up.quitAndInstall(true, true); return; }
     if (!known(id)) return;
-    if (what === 'install') return void lib.install(id); if (what === 'cancel') return lib.cancel(id); if (what === 'play') return play(id); if (what === 'remove') return lib.remove(id);
+    if (what === 'install') return void lib.install(id); if (what === 'cancel') return lib.cancel(id); if (what === 'fresh') return fresh(id); if (what === 'play') return play(id); if (what === 'remove') return lib.remove(id);
   });
 
   ipcMain.on('win', (e, what) => { if (!win) return; if (what === 'min') win.minimize(); if (what === 'max') win.isMaximized() ? win.unmaximize() : win.maximize(); if (what === 'close') win.close(); });
@@ -46,16 +43,16 @@ module.exports = () => {
   app.whenReady().then(() => {
     lib = new Library({ root: path.join(data, 'games'), bundled: JSON.parse(fs.readFileSync(path.join(here, 'games.json'), 'utf8')), list: conf.list, feed: conf.feed, fetch: (u, o) => net.fetch(u, o) }); lib.on('change', push);
     protocol.handle('launcher', async r => {
-      const u = new URL(r.url), p = decodeURIComponent(u.pathname).slice(1);
-      if (u.host === 'art') {
-        if (!ART.test(p)) return new Response('', { status: 404 });
+      const u = new URL(r.url); let p = decodeURIComponent(u.pathname).slice(1);
+      if (p.startsWith('art/')) {
+        p = p.slice(4); if (!ART.test(p)) return new Response('', { status: 404 });
         for (const f of [path.join(here, 'art', p), path.join(artDir, p)]) if (fs.existsSync(f)) return new Response(fs.readFileSync(f), { headers: { 'content-type': 'image/' + (p.endsWith('jpg') ? 'jpeg' : p.split('.').pop()) } });
         try { const a = await net.fetch(conf.art(p)); if (!a.ok) throw 0; const b = Buffer.from(await a.arrayBuffer()); fs.mkdirSync(artDir, { recursive: true }); fs.writeFileSync(path.join(artDir, p), b); return new Response(b, { headers: { 'content-type': a.headers.get('content-type') || 'image/jpeg' } }); } catch { return new Response('', { status: 404 }); }
       }
       const f = path.join(UI, path.normalize('/' + (p || 'index.html'))); return f.startsWith(UI + path.sep) ? net.fetch(pathToFileURL(f).toString()) : new Response('', { status: 404 });
     });
     Menu.setApplicationMenu(null);
-    win = new BrowserWindow({ width: 1180, height: 720, minWidth: 860, minHeight: 560, backgroundColor: '#c3c3c3', show: false, title: 'Beef Yogurt Games', icon: path.join(UI, 'icon.png'), frame: false, webPreferences: { preload: path.join(__dirname, 'preload.cjs') } });
+    win = new BrowserWindow({ width: 1180, height: 720, minWidth: 860, minHeight: 560, backgroundColor: '#c3c3c3', show: false, title: 'Beef Yogurt\'s Vibe Projects', icon: path.join(UI, 'icon.png'), frame: false, webPreferences: { preload: path.join(__dirname, 'preload.cjs') } });
     win.once('ready-to-show', () => win.show()); win.on('closed', () => { win = null; });
     win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:/.test(url)) shell.openExternal(url); return { action: 'deny' }; });
     win.webContents.on('will-navigate', e => e.preventDefault());

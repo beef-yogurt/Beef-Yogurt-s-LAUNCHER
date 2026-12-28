@@ -4,15 +4,21 @@ const yauzl = require('yauzl');
 const ID = /^[a-z0-9][a-z0-9-]{0,40}$/, BUILD = /^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/, SHA = /^[a-f0-9]{64}$/, ART = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(jpg|png|webp)$/;
 const text = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 
+/** what is printed on the case, the disc and in the manual */
+function extras(g) {
+  const art = v => ART.test(v || '') ? v : '', arr = (v, n) => Array.isArray(v) ? v.slice(0, n) : [], two = (v, n, f = x => text(x, 240)) => arr(v, n).filter(Array.isArray).map(q => [text(q[0], 40), f(q[1])]);
+  return { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#3b0a78', logo: art(g.logo), disc: art(g.disc), back: g.back ? { title: text(g.back.title, 60), text: text(g.back.text, 260), pics: arr(g.back.pics, 3).map(art).filter(Boolean), points: arr(g.back.points, 5).map(p => text(p, 60)) } : null,
+    manual: arr(g.manual, 30).filter(p => p && typeof p === 'object').map(p => ({ title: text(p.title, 40), pic: art(p.pic), text: arr(p.text, 6).map(t => text(t, 400)), keys: two(p.keys, 14), list: two(p.list, 8), maps: two(p.maps, 6, art) })) };
+}
 /** keeps only what is well formed, so a typo in the list on GitHub can never break the launcher */
 function readCatalog(j) {
   const seen = new Set();
   return (Array.isArray(j?.games) ? j.games : []).filter(g => g && ID.test(g.id) && !seen.has(g.id) && seen.add(g.id))
-    .map(g => ({ id: g.id, name: text(g.name, 60) || g.id, about: text(g.about, 400), art: ART.test(g.art || '') ? g.art : '', type: ['condensed', 'stencil'].includes(g.type) ? g.type : '', from: /^https:\/\/[^\s?#]+$/.test(g.from || '') ? g.from.replace(/\/+$/, '') : '' }));
+    .map(g => ({ id: g.id, name: text(g.name, 60) || g.id, about: text(g.about, 400), art: ART.test(g.art || '') ? g.art : '', ...extras(g), type: ['condensed', 'stencil'].includes(g.type) ? g.type : '', windowed: g.windowed === true, from: /^https:\/\/[^\s?#]+$/.test(g.from || '') ? g.from.replace(/\/+$/, '') : '' }));
 }
 function readManifest(j, id) {
   if (!j || j.id !== id || !BUILD.test(j.build || '') || !SHA.test(j.sha256 || '') || !/^[A-Za-z0-9._-]+\.zip$/.test(j.zip || '') || !(j.size > 0)) return null;
-  return { id, build: j.build, version: text(j.version, 24), date: text(j.date, 40), size: j.size, sha256: j.sha256, zip: j.zip, notes: (Array.isArray(j.notes) ? j.notes : []).map(n => text(n, 300)).filter(Boolean).slice(0, 12) };
+  return { id, serve: /^[a-z][a-z-]{0,30}\.js$/.test(j.serve || '') ? j.serve : '', build: j.build, version: text(j.version, 24), date: text(j.date, 40), size: j.size, sha256: j.sha256, zip: j.zip, notes: (Array.isArray(j.notes) ? j.notes : []).map(n => text(n, 300)).filter(Boolean).slice(0, 12) };
 }
 
 /** unpacks a zip into an empty folder. Refuses links and anything that points outside the folder */
@@ -41,7 +47,7 @@ class Library extends EventEmitter {
     this.have = this.read('installed.json') || {}; this.cache = this.read('seen.json') || {};
     this.games = readCatalog(this.cache.catalog); if (!this.games.length) this.games = readCatalog(bundled);
     this.latest = {}; for (const g of this.games) { const m = readManifest(this.cache.feeds?.[g.id], g.id); if (m) this.latest[g.id] = m; }
-    for (const id of Object.keys(this.have)) if (!ID.test(id) || !fs.existsSync(path.join(this.dir(id), 'index.html'))) delete this.have[id];
+    for (const id of Object.keys(this.have)) if (!ID.test(id) || !fs.existsSync(path.join(this.dir(id), this.have[id].serve || 'index.html'))) delete this.have[id];
     this.jobs = {}; this.errors = {}; this.online = true; this.checked = false;
   }
   read(f) { try { return JSON.parse(fs.readFileSync(path.join(this.root, f), 'utf8')); } catch { return null; } }
@@ -83,10 +89,10 @@ class Library extends EventEmitter {
       try { await pipeline(body, new Transform({ transform: (c, _e, cb) => { beat(); hash.update(c); job.got += c.length; if (Date.now() - told > 120) { told = Date.now(); this.change(); } cb(null, c); } }), fs.createWriteStream(part), { signal }); } finally { clearTimeout(quiet); }
       if (hash.digest('hex') !== m.sha256) throw new Error('damaged');
       job.phase = 'unpack'; this.change();
-      await unzip(part, fresh); if (!fs.existsSync(path.join(fresh, 'index.html'))) throw new Error('damaged: no index.html');
+      await unzip(part, fresh); if (!fs.existsSync(path.join(fresh, m.serve || 'index.html'))) throw new Error('damaged: nothing to start');
       signal.throwIfAborted();
       await fsp.rm(to, { recursive: true, force: true }); await fsp.rename(fresh, to);
-      this.have[id] = { build: m.build, version: m.version, date: m.date, notes: m.notes, size: m.size, played: this.have[id]?.played || 0 }; this.write('installed.json', this.have);
+      this.have[id] = { serve: m.serve, windowed: !!this.games.find(g => g.id === id)?.windowed, build: m.build, version: m.version, date: m.date, notes: m.notes, size: m.size, played: this.have[id]?.played || 0 }; this.write('installed.json', this.have);
     } finally { await fsp.rm(part, { force: true }).catch(() => { }); await fsp.rm(fresh, { recursive: true, force: true }).catch(() => { }); }
     await this.tidy(id);
   }
@@ -94,6 +100,8 @@ class Library extends EventEmitter {
   async tidy(id) { if (this.running(id)) return; const base = path.join(this.root, id); for (const d of await fsp.readdir(base, { withFileTypes: true }).catch(() => [])) if (d.isDirectory() && d.name !== this.have[id]?.build && !(this.jobs[id] && d.name === 'unpack.tmp')) await fsp.rm(path.join(base, d.name), { recursive: true, force: true }).catch(() => { }); }
   /** the game writes its process number here while it is open */
   running(id) { const r = this.read(path.join(id, 'running.json')); if (!r?.pid) return false; try { process.kill(r.pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } }
+  /** true once its window is on screen */
+  shown(id) { return this.running(id) && !!this.read(path.join(id, 'running.json'))?.shown; }
   async remove(id) { if (this.jobs[id] || this.running(id)) return false; delete this.have[id]; this.write('installed.json', this.have); await fsp.rm(path.join(this.root, id), { recursive: true, force: true }).catch(() => { }); this.change(); return true; }
   played(id) { if (this.have[id]) { this.have[id].played = Date.now(); this.write('installed.json', this.have); } }
   view() {

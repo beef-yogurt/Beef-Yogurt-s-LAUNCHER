@@ -1,7 +1,7 @@
 # Builds the launcher's Windows installer after every change to the launcher itself, tries it out, and releases it. Installed launchers update themselves from here.
 name: Launcher
 on:
-  push: { branches: [main], paths: ['app/**', 'build/**', 'package.json', 'package-lock.json', '.github/workflows/release.yml'] }
+  push: { branches: [main], paths: ['app/**', 'build/**', 'scene/**', 'package.json', 'package-lock.json', '.github/workflows/release.yml'] }
   workflow_dispatch:
 permissions: { contents: write }
 concurrency: { group: launcher }
@@ -14,19 +14,20 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm test
+      - run: npm run scene
       - run: npm version 1.0.${{ github.run_number }} --no-git-tag-version --allow-same-version
       - run: npx electron-builder --win --publish never
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
       - name: Install it and start it, like a player would
         run: |
-          Start-Process dist/Beef-Yogurt-Launcher-Setup.exe -ArgumentList '/S' -Wait
-          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'Beef Yogurt Launcher.exe' | Select-Object -First 1
+          Start-Process dist/Beef-Yogurts-Vibe-Projects-Setup.exe -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/Programs" -Recurse -Filter 'Beef Yogurts Vibe Projects.exe' | Select-Object -First 1
           if (-not $exe) { throw 'The installer did not install the launcher.' }
           Start-Process $exe.FullName
           Start-Sleep 25
-          if (-not (Get-Process 'Beef Yogurt Launcher' -ErrorAction SilentlyContinue)) { throw 'The launcher closed right after starting.' }
+          if (-not (Get-Process 'Beef Yogurts Vibe Projects' -ErrorAction SilentlyContinue)) { throw 'The launcher closed right after starting.' }
           if (-not (Get-ChildItem $env:APPDATA -Recurse -Filter seen.json -ErrorAction SilentlyContinue)) { throw 'The launcher never reached the game list.' }
-          Stop-Process -Name 'Beef Yogurt Launcher' -Force
+          Stop-Process -Name 'Beef Yogurts Vibe Projects' -Force
       - shell: bash
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "v1.0.${{ github.run_number }}" --target "$GITHUB_SHA" --latest --title "Launcher 1.0.${{ github.run_number }}" --notes "Download **Beef-Yogurt-Launcher-Setup.exe** and open it." dist/Beef-Yogurt-Launcher-Setup.exe dist/Beef-Yogurt-Launcher-Setup.exe.blockmap dist/latest.yml
+        run: gh release create "v1.0.${{ github.run_number }}" --target "$GITHUB_SHA" --latest --title "Launcher 1.0.${{ github.run_number }}" --notes "Download **Beef-Yogurts-Vibe-Projects-Setup.exe** and open it." dist/Beef-Yogurts-Vibe-Projects-Setup.exe dist/Beef-Yogurts-Vibe-Projects-Setup.exe.blockmap dist/latest.yml
