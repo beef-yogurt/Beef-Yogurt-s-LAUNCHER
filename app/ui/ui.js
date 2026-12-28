@@ -28,7 +28,7 @@ function status() {
 function draw() {
   if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.all].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo, g.github, g.kind]));
   if (list !== shown) { shown = list; shelf?.games(S.all, S.games.map(g => g.id)); } else shelf?.order(S.games.map(g => g.id));
-  Sound.theme(!going && mode !== 'shelf' && g.theme ? 'art/' + g.theme : '');
+  Sound.theme(!going && mode !== 'shelf' && g.theme && !lost.has(g.id) ? 'art/' + g.theme : '');
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
   if (g.job) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
   $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('#self-label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
@@ -83,7 +83,7 @@ function seat(id) { const old = deck.disc; if (old && old !== id && old !== deck
 /** it lands somewhere out of sight. Now and then it hits something */
 const HITS = ['cat', 'dishes', 'ouch', 'ouch-2']; let hitLast = '', calm = 0;
 function crash() { Sound.play('disc-drop', .7); if (++calm < 2 || Math.random() > .38 && calm < 5) return; calm = 0; const l = HITS.filter(x => x !== hitLast); hitLast = l[Math.random() * l.length | 0]; setTimeout(() => Sound.play(hitLast, .75), 820); }
-function drop({ id, home, thrown }) { if (thrown) { lost.add(id); crash(); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); draw(); }, 900); } if (home) { seat(id); Sound.play('disc-out', .3); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); draw(); }, 650); } draw(); }
+function drop({ id, home, thrown }) { if (thrown) { lost.add(id); if (G()?.id === id && G().theme) { Sound.cut(); Sound.play('scratch', .28); } crash(); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); draw(); }, 900); } if (home) { seat(id); Sound.play('disc-out', .3); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); draw(); }, 650); } draw(); }
 /** a click on the disc in the open drawer puts it back in its case */
 function unload(i) { clearTimeout(shutting); deck.disc = ''; Sound.play('disc-out', .5); sel = i; mode = 'open'; draw(); }
 /** everything in one go, for the keyboard: case open, disc in, play */

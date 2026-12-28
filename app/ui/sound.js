@@ -14,6 +14,8 @@ const Sound = (() => {
     /** a voice: done when it has finished, end() to cut it off */
     async speak(u) { if (!on) return null; start(); const b = await load(u); if (!b || !on) return null; const v = run(b, 1, false, 0); let fin; const done = new Promise(r => fin = r); v.s.addEventListener('ended', fin); return { done, end: () => end(v, .12) }; },
     duck(yes) { low = yes; if (cur) cur.g.gain.setTargetAtTime(yes ? .13 : .55, c.currentTime, .25); },
+    /** the music stops dead, as if somebody pulled the needle off */
+    cut() { now = ''; if (cur) { end(cur, .03); cur = null; } },
     hush() { if (c) live.filter(x => x !== cur).forEach(x => end(x, .8)); },
   };
 })();
