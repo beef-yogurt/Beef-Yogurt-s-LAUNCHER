@@ -77,19 +77,26 @@ function announce() {
   try { localStorage.setItem('told-' + g.id, g.build); } catch { } pick(S.games.indexOf(g)); news(g);
 }
 const book = (() => {
-  const el = $('#book'), P = $('#pages'); let at = 0, n = 0, one = 0, back = null, gone = 0; const slim = () => innerWidth < 720; const src = a => `art/${a}`;
+  const el = $('#book'), P = $('#pages'); let at = 0, n = 0, one = 0, back = null, gone = 0; let born = 0; const slim = () => innerWidth < 720; const src = a => `art/${a}`;
   const inner = (p, no) => `<h3>${esc(p.title)}</h3>${p.pic ? `<img class="pic" src="${src(p.pic)}" alt="">` : ''}${p.keys.length ? `<dl class="keys">${p.keys.map(k => `<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')}</dl>` : ''}${p.list.length ? `<dl>${p.list.map(k => `<div><dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd></div>`).join('')}</dl>` : ''}${p.maps.length ? `<div class="maps" style="--mh:${(.79 - .012 * p.maps.length) / p.maps.length}">${p.maps.map(m => `<figure><img src="${src(m[1])}" alt=""><figcaption>${esc(m[0])}</figcaption></figure>`).join('')}</div>` : ''}${p.text.map(t => `<p>${esc(t)}</p>`).join('')}<span class="no">${no}</span>`;
   function show() { [...P.children].forEach((l, i) => { const over = i < at; l.classList.toggle('over', over); l.style.zIndex = over ? i : n - i; l.inert = i !== at && i !== at - 1; }); const lone = slim() && at && at < n; P.classList.toggle('closed', at === 0 || (lone && !one)); P.classList.toggle('ended', at === n || (lone && !!one)); el.querySelector('[data-act=back]').disabled = at === 0; el.querySelector('[data-act=fwd]').disabled = at === n; $('#leaf').textContent = at === 0 ? 'Cover' : at === n ? 'Back cover' : slim() ? `Page ${at * 2 - (one ? 1 : 0)}` : `Pages ${at * 2 - 1} and ${at * 2}`; }
   const turn = d => { if (slim()) { if (d > 0 && one) { one = 0; return show(); } if (d < 0 && !one && at && at < n) { one = 1; return show(); } one = d > 0 && at + 1 < n ? 1 : 0; } const to = Math.max(0, Math.min(n, at + d)); if (to === at) return; const l = P.children[d > 0 ? at : at - 1]; at = to; show(); l.style.zIndex = n + 5; setTimeout(show, 620); };
-  P.addEventListener('click', e => { const p = e.target.closest('.page'); if (p) turn(p.classList.contains('r') ? 1 : -1); });
-  return {
+  // a click on a page turns it, a click anywhere beside the manual closes it. A phone shows one page at a time, so there the side you tap decides
+  el.addEventListener('click', e => {
+    if (e.target.closest('.row') || performance.now() - born < 400) return; const p = e.target.closest('.page'); if (!p) return api.shut(); el.classList.add('knows');
+    if (!slim() || p.classList.contains('front')) return turn(p.classList.contains('r') ? 1 : -1); const r = p.getBoundingClientRect(); turn(e.clientX > r.left + r.width * .4 ? 1 : -1);
+  });
+  let sx = null; el.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true }); el.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if (Math.abs(d) > 45) { e.preventDefault(); el.classList.add('knows'); turn(d < 0 ? 1 : -1); } });
+  const api = {
     open(g) {
+      born = performance.now(); el.classList.remove('knows');
       const list = [...g.manual]; if (list.length % 2) list.push({ title: 'Notes', pic: '', text: [], keys: [], list: [], maps: [] }); const f = [`<div class="page r front">${g.art ? `<img src="${src(g.art)}" alt="">` : ''}<b class="${g.type}">${g.logo ? `<img src="${src(g.logo)}" alt="${esc(g.name)}">` : esc(g.name)}</b><i>Game manual</i></div>`, ...list.map((p, i) => `<div class="page ${i % 2 ? 'r' : 'l'}">${inner(p, i + 1)}</div>`), `<div class="page l front">${g.disc ? `<img src="${src(g.disc)}" alt="">` : ''}<i>Beef Yogurt's Vibe Projects</i></div>`];
-      el.style.setProperty('--c', g.color); n = f.length / 2; clearTimeout(gone); P.innerHTML = Array.from({ length: n }, (_, i) => `<div class="leaf">${f[i * 2]}${f[i * 2 + 1]}</div>`).join(''); at = one = 0; back = document.activeElement; el.classList.remove('gone'); el.classList.toggle('wait', !!shelf && !shelf.still()); /* before it shows, or the dark backdrop flashes */ el.hidden = false; show(); el.querySelector('[data-act=fwd]').focus(); const lift = shelf && !shelf.still(); if (!lift) { el.classList.remove('wait'); setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 350); return; }
+      el.style.setProperty('--c', g.color); n = f.length / 2; clearTimeout(gone); P.innerHTML = Array.from({ length: n }, (_, i) => `<div class="leaf">${f[i * 2]}${f[i * 2 + 1]}</div>`).join(''); at = one = 0; back = document.activeElement; el.classList.remove('gone'); el.classList.toggle('wait', !!shelf && !shelf.still()); /* before it shows, or the dark backdrop flashes */ el.hidden = false; show(); el.focus({ preventScroll: true }); const lift = shelf && !shelf.still(); if (!lift) { el.classList.remove('wait'); setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 350); return; }
       // the manual in the case comes out and up to where the pages are, then they take over
       const a = P.getBoundingClientRect(), b = $('#stage').getBoundingClientRect(), page = P.children[0].getBoundingClientRect(); shelf.set({ reading: { h: page.height, x: (innerWidth / 2) - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2) } }); gone = setTimeout(() => { el.classList.remove('wait'); gone = setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 260); }, 850);
     }, turn, shut() { clearTimeout(gone); const end = () => { el.hidden = true; el.classList.remove('wait', 'gone'); P.innerHTML = ''; back?.focus?.(); }; if (!shelf || shelf.still()) return end(); const w = el.classList.contains('wait'); at = one = 0; show(); gone = setTimeout(() => { shelf.set({ reading: null }); if (w) return end(); el.classList.add('gone'); gone = setTimeout(end, 240); }, w ? 0 : 520); }, on: () => !el.hidden, fit() { if (!el.hidden) show(); },
   };
+  return api;
 })();
 
 document.addEventListener('click', e => {
