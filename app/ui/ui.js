@@ -4,7 +4,7 @@ const mb = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round
 const day = d => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString(undefined, { month: 'long', day: 'numeric' }); };
 const pct = g => g.job.phase === 'unpack' ? 100 : Math.min(100, Math.floor(100 * g.job.got / g.job.total));
 const btn = (act, text, cls = '') => `<button data-act="${act}" class="${cls}">${text}</button>`, off = text => `<button class="go" disabled>${text}</button>`, G = () => S?.games[sel];
-try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : what === 'turn' ? (turned = v, draw()) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
+try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : what === 'turn' ? (turned = v, draw()) : what === 'order' ? reorder(v) : what === 'lift' ? tip('Move it where you want it, then let go') : what === 'swap' ? 0 : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
 
 /** what the big button does right now */
 function big(g) {
@@ -26,17 +26,26 @@ function status() {
   const g = G(); return WEB && g ? g.state === 'soon' ? `${g.name} is coming soon` : `${g.name}${g.version ? ' ' + g.version : ''} plays right here in your browser` : !g ? 'No games yet' : g.state === 'new' ? `${g.name} is ready to install, ${mb(g.size)}` : g.state === 'soon' ? `${g.name} is coming soon` : g.state === 'update' ? `${g.name} has an update` : `${g.name}${g.version ? ' ' + g.version : ''} is up to date`;
 }
 function draw() {
-  if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify(S.games.map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made]));
-  if (list !== shown) { shown = list; shelf?.games(S.games); }
+  if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.games].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo]));
+  if (list !== shown) { shown = list; shelf?.games(S.games); } else shelf?.order(S.games.map(g => g.id));
+  Sound.theme(!going && mode !== 'shelf' && g.theme ? 'art/' + g.theme : '');
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
   if (g.job) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
-  $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('footer label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
-  $('#tip').textContent = going ? '' : mode === 'disc' ? 'Drag the disc to turn it' : mode === 'open' ? g.state === 'soon' ? S.checked && S.online ? 'No disc yet. This one is coming soon' : 'No disc here' : g.manual.length ? 'Click the manual to read it, or the disc to pick it up' : 'Click the disc to pick it up' : ''; $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case`);
+  $('#say').textContent = status(); $('#auto').checked = S.set.auto; $('#self-label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update'; const flat = mode === 'shelf' && !going; $('#prev').disabled = !flat || sel === 0; $('#next').disabled = !flat || sel === S.games.length - 1;
+  $('#tip').textContent = going ? '' : mode === 'disc' ? 'Drag the disc to turn it' : mode === 'open' ? g.state === 'soon' ? S.checked && S.online ? 'No disc yet. This one is coming soon' : 'No disc here' : g.manual.length ? 'Click the manual to read it, or the disc to pick it up' : 'Click the disc to pick it up' : ''; if (mode === 'shelf' && !going && !turned && S.games.length > 1) try { if (!localStorage.getItem('order')) tip('Hold a case to move it'); } catch { } $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Left and right arrows to browse, Enter to open the case, Shift and an arrow to move it`);
   if (!shelf) { $('#flat').src = 'art/' + (turned && g.back?.pics[0] || g.art); $('#flat').alt = g.name; $('#tip').textContent = turned && g.made ? 'First made ' + g.made : ''; }
-  shelf?.set({ sel, turned, job: S.games.findIndex(g => g.job), empty: S.games.map(g => g.state === 'soon'), /* a game that isn't out has an empty case */ ...(going ? {} : { mode }) });
+  shelf?.set({ sel, turned, is: Object.fromEntries(S.games.map(g => [g.id, { job: !!g.job, empty: g.state === 'soon' }])), /* a game that isn't out has an empty case */ ...(going ? {} : { mode }) });
 }
+const tip = t => { $('#tip').textContent = t; };
+/** the shelf in the order this person likes. A new game takes the place the list gives it, next to its neighbour */
+function arrange(games) {
+  let mine = []; try { mine = JSON.parse(localStorage.getItem('order')) || []; } catch { } const ids = mine.filter(id => games.some(g => g.id === id)); if (!ids.length) return games;
+  games.forEach((g, i) => { if (!ids.includes(g.id)) ids.splice(i ? ids.indexOf(games[i - 1].id) + 1 : 0, 0, g.id); }); return ids.map(id => games.find(g => g.id === id));
+}
+function reorder({ ids, id }) { try { localStorage.setItem('order', JSON.stringify(ids)); } catch { } S = { ...S, games: ids.map(x => S.games.find(g => g.id === x)).filter(Boolean) }; turned = false; sel = ids.indexOf(id); draw(); }
+function nudge(d) { const ids = S.games.map(g => g.id), id = ids[sel], to = sel + d; if (to < 0 || to >= ids.length) return; ids.splice(sel, 1); ids.splice(to, 0, id); reorder({ ids, id }); }
 function pick(i) { if (going || !S || i < 0 || i >= S.games.length) return; if (i !== sel) turned = false; sel = i; try { localStorage.setItem('at', G().id); } catch { } draw(); }
-const go = m => { if (going) return; mode = m; if (m !== 'shelf') turned = false; draw(); };
+const go = m => { if (going) return; if (m === 'open' && mode === 'shelf') Sound.play('case-open'); mode = m; if (m !== 'shelf') turned = false; draw(); };
 /** a click on something in the scene */
 function touch(h) {
   if (going) return; if (mode === 'disc') { if (h?.act !== 'disc') go('open'); return; } if (!h) return mode === 'open' ? go('shelf') : undefined;
@@ -48,9 +57,9 @@ async function play(g) {
   if (going) return; if (WEB) launcher.warm?.(g); if (g.running) return launcher.do('play', g.id); going = true; draw();
   try {
     if (g.job || !await launcher.do('fresh', g.id)) return; const id = g.id, calm = !shelf || shelf.still(); if (calm) return void await launcher.do('play', id);
-    if (mode === 'shelf') { shelf.set({ mode: 'open' }); await wait(420); } if (mode !== 'disc') { shelf.set({ mode: 'disc' }); await wait(620); }
-    let done; const end = new Promise(r => done = r); shelf.insert([{ at: 2.15, f: () => done(launcher.do('play', id)) }, { at: 1.85, f: () => Rain.start(g.name) }]); setTimeout(() => done(launcher.do('play', id)), 6000); await end; await wait(700);
-  } finally { if (WEB) await wait(4000); going = false; mode = 'shelf'; Rain.stop(); shelf?.reset(); draw(); }
+    if (mode === 'shelf') { Sound.play('case-open'); shelf.set({ mode: 'open' }); await wait(420); } if (mode !== 'disc') { shelf.set({ mode: 'disc' }); await wait(620); }
+    let done; const end = new Promise(r => done = r); shelf.insert([{ at: .22, f: () => Sound.play('tray-open') }, { at: 1.5, f: () => Sound.play('tray-close') }, { at: 2.45, f: () => Sound.play('load', .8) }, { at: 3.35, f: () => Rain.start(g.name) }, { at: 3.7, f: () => done(launcher.do('play', id)) }]); setTimeout(() => done(launcher.do('play', id)), 7500); await end; await wait(700);
+  } finally { if (WEB) await wait(4000); Sound.hush(); going = false; mode = 'shelf'; Rain.stop(); shelf?.reset(); draw(); }
 }
 function ask(title, body, buttons, then, cls = '') { box.className = cls; box.querySelector('h2').textContent = title; box.querySelector('.body').innerHTML = body; box.querySelector('.row').innerHTML = buttons; box.returnValue = 'no'; box.onclose = () => { if (box.returnValue !== 'no') then?.(box.returnValue); }; box.showModal(); box.querySelector('.body').scrollTop = 0; box.querySelector('.row button').focus(); }
 
@@ -66,7 +75,7 @@ function announce() {
   try { localStorage.setItem('told-' + g.id, g.build); } catch { } pick(S.games.indexOf(g)); news(g);
 }
 const book = (() => {
-  const el = $('#book'), P = $('#pages'); let at = 0, n = 0, one = 0, back = null; const slim = () => innerWidth < 720; const src = a => `art/${a}`;
+  const el = $('#book'), P = $('#pages'); let at = 0, n = 0, one = 0, back = null, gone = 0; const slim = () => innerWidth < 720; const src = a => `art/${a}`;
   const inner = (p, no) => `<h3>${esc(p.title)}</h3>${p.pic ? `<img class="pic" src="${src(p.pic)}" alt="">` : ''}${p.keys.length ? `<dl class="keys">${p.keys.map(k => `<dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd>`).join('')}</dl>` : ''}${p.list.length ? `<dl>${p.list.map(k => `<div><dt>${esc(k[0])}</dt><dd>${esc(k[1])}</dd></div>`).join('')}</dl>` : ''}${p.maps.length ? `<div class="maps" style="--mh:${(.79 - .012 * p.maps.length) / p.maps.length}">${p.maps.map(m => `<figure><img src="${src(m[1])}" alt=""><figcaption>${esc(m[0])}</figcaption></figure>`).join('')}</div>` : ''}${p.text.map(t => `<p>${esc(t)}</p>`).join('')}<span class="no">${no}</span>`;
   function show() { [...P.children].forEach((l, i) => { const over = i < at; l.classList.toggle('over', over); l.style.zIndex = over ? i : n - i; l.inert = i !== at && i !== at - 1; }); const lone = slim() && at && at < n; P.classList.toggle('closed', at === 0 || (lone && !one)); P.classList.toggle('ended', at === n || (lone && !!one)); el.querySelector('[data-act=back]').disabled = at === 0; el.querySelector('[data-act=fwd]').disabled = at === n; $('#leaf').textContent = at === 0 ? 'Cover' : at === n ? 'Back cover' : slim() ? `Page ${at * 2 - (one ? 1 : 0)}` : `Pages ${at * 2 - 1} and ${at * 2}`; }
   const turn = d => { if (slim()) { if (d > 0 && one) { one = 0; return show(); } if (d < 0 && !one && at && at < n) { one = 1; return show(); } one = d > 0 && at + 1 < n ? 1 : 0; } const to = Math.max(0, Math.min(n, at + d)); if (to === at) return; const l = P.children[d > 0 ? at : at - 1]; at = to; show(); l.style.zIndex = n + 5; setTimeout(show, 620); };
@@ -74,8 +83,10 @@ const book = (() => {
   return {
     open(g) {
       const list = [...g.manual]; if (list.length % 2) list.push({ title: 'Notes', pic: '', text: [], keys: [], list: [], maps: [] }); const f = [`<div class="page r front">${g.art ? `<img src="${src(g.art)}" alt="">` : ''}<b class="${g.type}">${g.logo ? `<img src="${src(g.logo)}" alt="${esc(g.name)}">` : esc(g.name)}</b><i>Game manual</i></div>`, ...list.map((p, i) => `<div class="page ${i % 2 ? 'r' : 'l'}">${inner(p, i + 1)}</div>`), `<div class="page l front">${g.disc ? `<img src="${src(g.disc)}" alt="">` : ''}<i>Beef Yogurt's Vibe Projects</i></div>`];
-      el.style.setProperty('--c', g.color); n = f.length / 2; P.innerHTML = Array.from({ length: n }, (_, i) => `<div class="leaf">${f[i * 2]}${f[i * 2 + 1]}</div>`).join(''); at = one = 0; back = document.activeElement; el.hidden = false; show(); setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 350); el.querySelector('[data-act=fwd]').focus();
-    }, turn, shut() { el.hidden = true; P.innerHTML = ''; back?.focus?.(); }, on: () => !el.hidden, fit() { if (!el.hidden) show(); },
+      el.style.setProperty('--c', g.color); n = f.length / 2; clearTimeout(gone); P.innerHTML = Array.from({ length: n }, (_, i) => `<div class="leaf">${f[i * 2]}${f[i * 2 + 1]}</div>`).join(''); at = one = 0; back = document.activeElement; el.hidden = false; show(); el.querySelector('[data-act=fwd]').focus(); const lift = shelf && !shelf.still(); if (!lift) { el.classList.remove('wait'); setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 350); return; }
+      // the manual in the case comes out and up to where the pages are, then they take over
+      el.classList.add('wait'); const a = P.getBoundingClientRect(), b = $('#stage').getBoundingClientRect(), page = P.children[0].getBoundingClientRect(); shelf.set({ reading: { h: page.height, x: (innerWidth / 2) - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2) } }); gone = setTimeout(() => { el.classList.remove('wait'); gone = setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 260); }, 850);
+    }, turn, shut() { clearTimeout(gone); const end = () => { el.hidden = true; el.classList.remove('wait'); P.innerHTML = ''; back?.focus?.(); }; if (!shelf || shelf.still()) return end(); const w = el.classList.contains('wait'); at = one = 0; show(); gone = setTimeout(() => { shelf.set({ reading: null }); end(); }, w ? 0 : 520); }, on: () => !el.hidden, fit() { if (!el.hidden) show(); },
   };
 })();
 
@@ -90,11 +101,13 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (box.open || going) return; const k = e.key; if (book.on()) { if (k === 'ArrowRight') book.turn(1); else if (k === 'ArrowLeft') book.turn(-1); else if (k === 'Escape') book.shut(); else return; return e.preventDefault(); }
+  if (mode === 'shelf' && e.shiftKey && (k === 'ArrowRight' || k === 'ArrowLeft')) { nudge(k === 'ArrowRight' ? 1 : -1); return e.preventDefault(); }
   if (k === 'Escape') { if (mode === 'disc') go('open'); else if (mode === 'open') go('shelf'); return; } if (mode === 'shelf' && (k === 'ArrowRight' || k === 'ArrowLeft')) { pick(sel + (k === 'ArrowRight' ? 1 : -1)); return e.preventDefault(); } if (k === 'Enter' && document.activeElement === $('#stage')) go(mode === 'shelf' ? 'open' : mode === 'open' ? 'disc' : 'open');
 });
+$('#snd').checked = Sound.on; $('#snd').addEventListener('change', e => { Sound.set(e.target.checked); draw(); });
 $('#auto').addEventListener('change', e => launcher.do('auto', e.target.checked));
 /** a dithered dusk behind the shelf, drawn in chunky pixels */
 function sky() { const c = $('#sky'), w = c.width = Math.ceil(c.clientWidth / 3), h = c.height = Math.ceil(c.clientHeight / 3), g = c.getContext('2d'), im = g.createImageData(w, h), B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], C = [[22, 5, 48], [46, 11, 92], [88, 24, 122], [146, 42, 138], [206, 78, 150]]; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = Math.min(3.99, Math.max(0, (y / h) ** 1.5 * 4.6 - .1)), i = v | 0, p = C[Math.min(4, i + (v - i > (B[(y & 3) * 4 + (x & 3)] + .5) / 16 ? 1 : 0))], k = (y * w + x) * 4; im.data[k] = p[0]; im.data[k + 1] = p[1]; im.data[k + 2] = p[2]; im.data[k + 3] = 255; } g.putImageData(im, 0, 0); }
 new ResizeObserver(sky).observe($('#sky')); addEventListener('resize', () => book.fit());
-let first = true; const take = s => { S = s; if (first && s.games.length) { first = false; let a = ''; try { a = localStorage.getItem('at'); } catch { } sel = Math.max(0, s.games.findIndex(g => g.id === a)); } draw(); setTimeout(announce, 1200); };
+let first = true; const take = s0 => { const at0 = G()?.id, s = { ...s0, games: arrange(s0.games) }; S = s; if (!first && at0) sel = Math.max(0, s.games.findIndex(g => g.id === at0)); if (first && s.games.length) { first = false; let a = ''; try { a = localStorage.getItem('at'); } catch { } sel = Math.max(0, s.games.findIndex(g => g.id === a)); } draw(); setTimeout(announce, 1200); };
 launcher.on(take); launcher.state().then(take);

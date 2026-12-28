@@ -36,6 +36,14 @@ Every case has one, with the controls and pictures.
 
 ![An open manual showing the controls and the three classes](docs/manual.jpg)
 
+## Turn the disc over
+
+Every disc has a picture from its game burned into the shiny side.
+
+![The underside of a disc, with a soldier and a shield dome etched into the rainbow shine](docs/disc.jpg)
+
+Hold a case to move it to another place on the shelf. Open one and it plays its theme.
+
 ## See what's new before you update
 
 When a project has an update, the app shows what changed, with pictures or clips when there are some. Update right there, play the version you have, or tick **Update by itself** and forget about it.

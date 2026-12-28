@@ -8,11 +8,13 @@ The launcher downloads each project from that project's own server. Projects tha
 4. If it has an online server, build it with the server's full address. The copy on a player's PC can't work the address out from the page. For the browser version, serve `/launcher/` with `access-control-allow-origin: *`.
 5. Add it to `games.json` here, with its `id`, `name`, `about`, a picture from `art/`, `from` (where the package is) and `play` (its web address, for the browser version). Leave out both and it shows as "Coming soon".
 
+The order in `games.json` is the order on the shelf, until someone holds a case and moves it.
+
 Launchers pick up a changed `games.json` within minutes, without a new launcher version. After that, every update of the project reaches people by itself.
 
 ## The case, the disc and the manual
 
-All in `games.json`: `art` is the cover, `logo` an optional picture of the name (without one it's set in `type`: `condensed`, `stencil` or nothing for pixels), `color` the spine, `disc` the picture on the disc, `back` the back of the case, `made` the day it was first made (shown on the back), and `manual` the pages. A page can have `text`, a `pic`, `keys`, a `list` or `maps`. Pictures live in `art/`. Give a changed picture a new file name, so launchers fetch it again.
+All in `games.json`: `art` is the cover, `logo` an optional picture of the name (without one it's set in `type`: `condensed`, `stencil` or nothing for pixels), `color` the spine, `disc` the picture on the disc, `back` the back of the case, `made` the day it was first made (shown on the back), `tattoo` the picture burned into the shiny side of the disc (1024 x 1024, black and white, bright parts shine), `theme` the music while the case is open (an MP3 in `art/` that loops), and `manual` the pages. A page can have `text`, a `pic`, `keys`, a `list` or `maps`. Pictures live in `art/`. Give a changed picture a new file name, so launchers fetch it again.
 
 `windowed: true` starts it in a window instead of full screen. The case and disc are drawn by `scene/scene.js`; run `npm run scene` after changing it.
 

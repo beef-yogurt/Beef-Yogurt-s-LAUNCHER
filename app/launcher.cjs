@@ -1,6 +1,6 @@
 const { app, BrowserWindow, ipcMain, net, protocol, shell, Menu } = require('electron');
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process'), { pathToFileURL } = require('url');
-const { Library, ART } = require('./library.cjs'); let conf = require('./config.cjs');
+const { Library, ART, SOUND } = require('./library.cjs'); let conf = require('./config.cjs');
 module.exports = () => {
   if (!app.requestSingleInstanceLock()) return app.quit();
   if (process.platform === 'win32') app.setAppUserModelId('com.beefyogurt.launcher');
@@ -50,9 +50,9 @@ module.exports = () => {
     protocol.handle('launcher', async r => {
       const u = new URL(r.url); let p = decodeURIComponent(u.pathname).slice(1);
       if (p.startsWith('art/')) {
-        p = p.slice(4); if (!ART.test(p)) return new Response('', { status: 404 });
-        for (const f of [path.join(here, 'art', p), path.join(artDir, p)]) if (fs.existsSync(f)) return new Response(fs.readFileSync(f), { headers: { 'content-type': 'image/' + (p.endsWith('jpg') ? 'jpeg' : p.split('.').pop()) } });
-        try { const a = await net.fetch(conf.art(p)); if (!a.ok) throw 0; const b = Buffer.from(await a.arrayBuffer()); fs.mkdirSync(artDir, { recursive: true }); fs.writeFileSync(path.join(artDir, p), b); return new Response(b, { headers: { 'content-type': a.headers.get('content-type') || 'image/jpeg' } }); } catch { return new Response('', { status: 404 }); }
+        p = p.slice(4); if (!ART.test(p) && !SOUND.test(p)) return new Response('', { status: 404 }); const kind = SOUND.test(p) ? 'audio/' + ({ mp3: 'mpeg', m4a: 'mp4' }[p.split('.').pop()] || 'ogg') : 'image/' + (p.endsWith('jpg') ? 'jpeg' : p.split('.').pop());
+        for (const f of [path.join(here, 'art', p), path.join(artDir, p)]) if (fs.existsSync(f)) return new Response(fs.readFileSync(f), { headers: { 'content-type': kind } });
+        try { const a = await net.fetch(conf.art(p)); if (!a.ok) throw 0; const b = Buffer.from(await a.arrayBuffer()); fs.mkdirSync(artDir, { recursive: true }); fs.writeFileSync(path.join(artDir, p), b); return new Response(b, { headers: { 'content-type': kind } }); } catch { return new Response('', { status: 404 }); }
       }
       const news = /^news\/([a-z0-9-]+)\/([^/]+)$/.exec(p); if (news) {
         const g = lib.games.find(x => x.id === news[1]), from = g && conf.feed(g), f = path.join(data, 'news', news[1] + '-' + news[2]); if (!from || !ART.test(news[2])) return new Response('', { status: 404 }); const type = 'image/' + (news[2].endsWith('jpg') ? 'jpeg' : news[2].split('.').pop());

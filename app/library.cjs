@@ -1,13 +1,13 @@
 // The game library: which games exist, which build of each is on this PC, and getting the newest one. No windows in here, so it can be tested on its own.
 const fs = require('fs'), fsp = fs.promises, path = require('path'), crypto = require('crypto'), { EventEmitter } = require('events'), { pipeline } = require('stream/promises'), { Transform, Readable } = require('stream');
 const yauzl = require('yauzl');
-const ID = /^[a-z0-9][a-z0-9-]{0,40}$/, BUILD = /^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/, SHA = /^[a-f0-9]{64}$/, ART = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(jpg|png|webp|gif)$/;
+const ID = /^[a-z0-9][a-z0-9-]{0,40}$/, BUILD = /^[A-Za-z0-9][A-Za-z0-9._-]{0,60}$/, SHA = /^[a-f0-9]{64}$/, SOUND = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(mp3|m4a|ogg)$/, ART = /^[A-Za-z0-9][A-Za-z0-9._-]{0,80}\.(jpg|png|webp|gif)$/;
 const text = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 
 /** what is printed on the case, the disc and in the manual */
 function extras(g) {
   const art = v => ART.test(v || '') ? v : '', arr = (v, n) => Array.isArray(v) ? v.slice(0, n) : [], two = (v, n, f = x => text(x, 240)) => arr(v, n).filter(Array.isArray).map(q => [text(q[0], 40), f(q[1])]);
-  return { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#3b0a78', logo: art(g.logo), disc: art(g.disc), made: text(g.made, 40), back: g.back ? { title: text(g.back.title, 60), text: text(g.back.text, 260), pics: arr(g.back.pics, 3).map(art).filter(Boolean), points: arr(g.back.points, 5).map(p => text(p, 60)) } : null,
+  return { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#3b0a78', logo: art(g.logo), disc: art(g.disc), tattoo: art(g.tattoo), made: text(g.made, 40), theme: SOUND.test(g.theme || '') ? g.theme : '', back: g.back ? { title: text(g.back.title, 60), text: text(g.back.text, 260), pics: arr(g.back.pics, 3).map(art).filter(Boolean), points: arr(g.back.points, 5).map(p => text(p, 60)) } : null,
     manual: arr(g.manual, 30).filter(p => p && typeof p === 'object').map(p => ({ title: text(p.title, 40), pic: art(p.pic), text: arr(p.text, 6).map(t => text(t, 400)), keys: two(p.keys, 14), list: two(p.list, 8), maps: two(p.maps, 6, art) })) };
 }
 /** keeps only what is well formed, so a typo in the list on GitHub can never break the launcher */
@@ -108,4 +108,4 @@ class Library extends EventEmitter {
     return this.games.map(g => { const h = this.have[g.id], l = this.latest[g.id], j = this.jobs[g.id], s = l || h; return { ...g, state: this.state(g.id), installed: !!h, running: this.running(g.id), version: h?.version || l?.version || '', next: l?.version || '', build: l?.build || '', date: s?.date || '', size: l?.size || 0, news: s?.news || [], error: this.errors[g.id] || '', job: j ? { phase: j.phase, got: j.got, total: j.total } : null }; });
   }
 }
-module.exports = { Library, readCatalog, readManifest, unzip, ID, ART };
+module.exports = { Library, readCatalog, readManifest, unzip, ID, ART, SOUND };

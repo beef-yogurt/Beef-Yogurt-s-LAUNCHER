@@ -221,7 +221,8 @@
      ]
     }
    ],
-   "play": "https://break-cover-production.up.railway.app/"
+   "play": "https://break-cover-production.up.railway.app/",
+   "tattoo": "bc-tattoo.jpg"
   },
   {
    "id": "trigger-line",
@@ -425,7 +426,9 @@
    ],
    "logo": "tl-logo.png",
    "from": "https://trigger-line-production.up.railway.app",
-   "play": "https://trigger-line-production.up.railway.app/"
+   "play": "https://trigger-line-production.up.railway.app/",
+   "tattoo": "tl-tattoo.jpg",
+   "theme": "tl-theme.mp3"
   },
   {
    "id": "fair-line",
@@ -608,255 +611,8 @@
      ]
     }
    ],
-   "play": "https://beef-yogurt.github.io/Fair-Line/"
-  },
-  {
-   "id": "civic",
-   "name": "Civic EG",
-   "made": "December 25, 2026",
-   "art": "civic.jpg",
-   "type": "condensed",
-   "color": "#b9460f",
-   "windowed": true,
-   "from": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/download/civic",
-   "disc": "civic-disc.jpg",
-   "back": {
-    "title": "One real car, down to the washers.",
-    "text": "A 1994 Honda Civic hatchback with a B18C swap, in 3D. Spin it, pull it apart and learn to fix it.",
-    "pics": [
-     "civic-every-part.jpg",
-     "civic-engine.jpg",
-     "civic-inside.jpg"
-    ],
-    "points": [
-     "About 1,600 separate pieces",
-     "Step-by-step lessons for beginners",
-     "Work the wheel, horn, lights and gears",
-     "Set it up as your own car"
-    ]
-   },
-   "manual": [
-    {
-     "title": "Meet the car",
-     "pic": "civic-rear.jpg",
-     "text": [
-      "This is one real car: a Thermal Orange 1994 Civic hatchback with a B18C engine swapped in.",
-      "Drag to look around it. Tap any part to see its name, what it does, and what it looks like when it fails."
-     ]
-    },
-    {
-     "title": "Look inside",
-     "pic": "civic-see-through.jpg",
-     "text": [
-      "Make the body see-through to find where things sit, or pull every part away from the car to see how it goes together.",
-      "Not sure what something is called? Search for it at the top."
-     ]
-    },
-    {
-     "title": "Learn step by step",
-     "pic": "civic-stick.jpg",
-     "text": [
-      "Lessons move the car, the camera, the tools and a pair of gloved hands for you.",
-      "Pumping gas, driving a stick shift, oil, tires, jump-starts, spark plugs and more."
-     ]
-    },
-    {
-     "title": "Changing a flat",
-     "pic": "civic-flat-tire.jpg",
-     "text": [
-      "A good first lesson. Loosen each nut a quarter turn while the tire is still on the ground, then lift the car.",
-      "Before you do it for real, check the owner's manual for where the jack goes."
-     ]
-    },
-    {
-     "title": "Take it apart",
-     "pic": "civic-wheel-apart.jpg",
-     "text": [
-      "Take-apart walkthroughs show the tools, the bolts and the order.",
-      "Hear a noise, or see a warning light? The troubleshooter helps you narrow it down."
-     ]
-    },
-    {
-     "title": "Work the controls",
-     "pic": "civic-inside.jpg",
-     "text": [
-      "Turn the steering wheel, honk the horn, use the lights and wipers, shift gears and slide the heater levers. They all make sound.",
-      "There's a wind tunnel too."
-     ]
-    },
-    {
-     "title": "Keep a log",
-     "pic": "civic-underneath.jpg",
-     "text": [
-      "Write down oil changes, repairs and mileage by date. Your log is saved on this PC."
-     ]
-    },
-    {
-     "title": "Before you grab a wrench",
-     "pic": "civic-wind-tunnel.jpg",
-     "text": [
-      "Shapes come from photos and measurements, not factory drawings, so some details are estimates.",
-      "Check torque specs and safety steps in the Honda service manual before you work on a real car.",
-      "This is a personal project and isn't affiliated with Honda."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "streamsim",
-   "name": "StreamSim",
-   "made": "December 13, 2026",
-   "art": "streamsim.jpg",
-   "type": "",
-   "color": "#4a1d96",
-   "windowed": true,
-   "from": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/download/streamsim",
-   "disc": "streamsim-disc.jpg",
-   "back": {
-    "title": "Your own audience.",
-    "text": "Practice streaming in front of a simulated crowd that watches your screen, remembers and talks back.",
-    "pics": [
-     "streamsim-screen.jpg",
-     "streamsim-chat.jpg",
-     "streamsim-overlay.jpg"
-    ],
-    "points": [
-     "From 0 to about 200,000 viewers",
-     "Over 220 regulars who remember you",
-     "Answers what you say or type",
-     "Runs on your PC. Nothing gets posted"
-    ]
-   },
-   "manual": [
-    {
-     "title": "You're live",
-     "pic": "streamsim-screen.jpg",
-     "text": [
-      "Chat starts filling in as soon as you open it. Give them something to watch and they'll talk about it.",
-      "It's all simulated. Nobody real is watching, and nothing is posted anywhere."
-     ]
-    },
-    {
-     "title": "Pick a source",
-     "list": [
-      [
-       "Demo scene",
-       "A small fake game. The quickest way to see chat react."
-      ],
-      [
-       "Screen or window",
-       "Share what's on your screen."
-      ],
-      [
-       "Virtual Camera",
-       "Start it in OBS, then pick it here."
-      ],
-      [
-       "OBS stream",
-       "Send your stream straight in. Needs ffmpeg on your PC."
-      ]
-     ],
-     "text": [
-      "The OBS stream only works in the Windows app."
-     ]
-    },
-    {
-     "title": "Talk to them",
-     "pic": "streamsim-chat.jpg",
-     "text": [
-      "Type in chat, or turn on the mic and ask out loud. They answer from what they remember of the last five minutes.",
-      "Ask \"X or Y?\" and they vote."
-     ]
-    },
-    {
-     "title": "Set the mood",
-     "list": [
-      [
-       "Viewers",
-       "From an empty room to about 200,000."
-      ],
-      [
-       "Chaos",
-       "From wholesome to feral."
-      ],
-      [
-       "Game pack",
-       "FPS, racing, horror, RPG, sports, music or just chatting."
-      ],
-      [
-       "Language",
-       "English, Spanish, Portuguese or German."
-      ],
-      [
-       "Theme",
-       "Twitch, YouTube, Kick or Midnight."
-      ]
-     ]
-    },
-    {
-     "title": "Make things happen",
-     "list": [
-      [
-       "Raid me",
-       "A crowd shows up at once."
-      ],
-      [
-       "Hype train",
-       "Subs and bits start rolling."
-      ],
-      [
-       "Big play, Fail, Scary",
-       "Tell chat what just happened."
-      ],
-      [
-       "Start poll",
-       "Let them decide."
-      ]
-     ]
-    },
-    {
-     "title": "Practice drills",
-     "list": [
-      [
-       "Starting soon",
-       "A countdown with an impatient waiting room."
-      ],
-      [
-       "Troll drill",
-       "Someone acts up. Find the ban hammer."
-      ],
-      [
-       "Dead-air coach",
-       "A private nudge when you go quiet."
-      ],
-      [
-       "Question queue",
-       "They ask again if you ignore them."
-      ],
-      [
-       "End stream",
-       "A recap card you can save."
-      ]
-     ]
-    },
-    {
-     "title": "Put chat on stream",
-     "pic": "streamsim-overlay.jpg",
-     "text": [
-      "In OBS, add a Browser Source with this address while StreamSim is open:",
-      "localhost:8787/overlay.html",
-      "Keep the \"AI simulated chat\" label showing. Passing off a fake crowd as real can get your channel in trouble."
-     ]
-    },
-    {
-     "title": "Real chat too",
-     "text": [
-      "Connect Twitch, Kick or YouTube and real messages show up next to the simulated ones. The crowd greets real people by name.",
-      "It only reads. StreamSim never posts back.",
-      "Not affiliated with Twitch, YouTube or Kick."
-     ]
-    }
-   ]
+   "play": "https://beef-yogurt.github.io/Fair-Line/",
+   "tattoo": "fl-tattoo.jpg"
   },
   {
    "id": "battle-chess",
@@ -1065,7 +821,258 @@
       ]
      ]
     }
-   ]
+   ],
+   "tattoo": "bch-tattoo.jpg"
+  },
+  {
+   "id": "civic",
+   "name": "Civic EG",
+   "made": "December 25, 2026",
+   "art": "civic.jpg",
+   "type": "condensed",
+   "color": "#b9460f",
+   "windowed": true,
+   "from": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/download/civic",
+   "disc": "civic-disc.jpg",
+   "back": {
+    "title": "One real car, down to the washers.",
+    "text": "A 1994 Honda Civic hatchback with a B18C swap, in 3D. Spin it, pull it apart and learn to fix it.",
+    "pics": [
+     "civic-every-part.jpg",
+     "civic-engine.jpg",
+     "civic-inside.jpg"
+    ],
+    "points": [
+     "About 1,600 separate pieces",
+     "Step-by-step lessons for beginners",
+     "Work the wheel, horn, lights and gears",
+     "Set it up as your own car"
+    ]
+   },
+   "manual": [
+    {
+     "title": "Meet the car",
+     "pic": "civic-rear.jpg",
+     "text": [
+      "This is one real car: a Thermal Orange 1994 Civic hatchback with a B18C engine swapped in.",
+      "Drag to look around it. Tap any part to see its name, what it does, and what it looks like when it fails."
+     ]
+    },
+    {
+     "title": "Look inside",
+     "pic": "civic-see-through.jpg",
+     "text": [
+      "Make the body see-through to find where things sit, or pull every part away from the car to see how it goes together.",
+      "Not sure what something is called? Search for it at the top."
+     ]
+    },
+    {
+     "title": "Learn step by step",
+     "pic": "civic-stick.jpg",
+     "text": [
+      "Lessons move the car, the camera, the tools and a pair of gloved hands for you.",
+      "Pumping gas, driving a stick shift, oil, tires, jump-starts, spark plugs and more."
+     ]
+    },
+    {
+     "title": "Changing a flat",
+     "pic": "civic-flat-tire.jpg",
+     "text": [
+      "A good first lesson. Loosen each nut a quarter turn while the tire is still on the ground, then lift the car.",
+      "Before you do it for real, check the owner's manual for where the jack goes."
+     ]
+    },
+    {
+     "title": "Take it apart",
+     "pic": "civic-wheel-apart.jpg",
+     "text": [
+      "Take-apart walkthroughs show the tools, the bolts and the order.",
+      "Hear a noise, or see a warning light? The troubleshooter helps you narrow it down."
+     ]
+    },
+    {
+     "title": "Work the controls",
+     "pic": "civic-inside.jpg",
+     "text": [
+      "Turn the steering wheel, honk the horn, use the lights and wipers, shift gears and slide the heater levers. They all make sound.",
+      "There's a wind tunnel too."
+     ]
+    },
+    {
+     "title": "Keep a log",
+     "pic": "civic-underneath.jpg",
+     "text": [
+      "Write down oil changes, repairs and mileage by date. Your log is saved on this PC."
+     ]
+    },
+    {
+     "title": "Before you grab a wrench",
+     "pic": "civic-wind-tunnel.jpg",
+     "text": [
+      "Shapes come from photos and measurements, not factory drawings, so some details are estimates.",
+      "Check torque specs and safety steps in the Honda service manual before you work on a real car.",
+      "This is a personal project and isn't affiliated with Honda."
+     ]
+    }
+   ],
+   "tattoo": "civic-tattoo.jpg"
+  },
+  {
+   "id": "streamsim",
+   "name": "StreamSim",
+   "made": "December 13, 2026",
+   "art": "streamsim.jpg",
+   "type": "",
+   "color": "#4a1d96",
+   "windowed": true,
+   "from": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/download/streamsim",
+   "disc": "streamsim-disc.jpg",
+   "back": {
+    "title": "Your own audience.",
+    "text": "Practice streaming in front of a simulated crowd that watches your screen, remembers and talks back.",
+    "pics": [
+     "streamsim-screen.jpg",
+     "streamsim-chat.jpg",
+     "streamsim-overlay.jpg"
+    ],
+    "points": [
+     "From 0 to about 200,000 viewers",
+     "Over 220 regulars who remember you",
+     "Answers what you say or type",
+     "Runs on your PC. Nothing gets posted"
+    ]
+   },
+   "manual": [
+    {
+     "title": "You're live",
+     "pic": "streamsim-screen.jpg",
+     "text": [
+      "Chat starts filling in as soon as you open it. Give them something to watch and they'll talk about it.",
+      "It's all simulated. Nobody real is watching, and nothing is posted anywhere."
+     ]
+    },
+    {
+     "title": "Pick a source",
+     "list": [
+      [
+       "Demo scene",
+       "A small fake game. The quickest way to see chat react."
+      ],
+      [
+       "Screen or window",
+       "Share what's on your screen."
+      ],
+      [
+       "Virtual Camera",
+       "Start it in OBS, then pick it here."
+      ],
+      [
+       "OBS stream",
+       "Send your stream straight in. Needs ffmpeg on your PC."
+      ]
+     ],
+     "text": [
+      "The OBS stream only works in the Windows app."
+     ]
+    },
+    {
+     "title": "Talk to them",
+     "pic": "streamsim-chat.jpg",
+     "text": [
+      "Type in chat, or turn on the mic and ask out loud. They answer from what they remember of the last five minutes.",
+      "Ask \"X or Y?\" and they vote."
+     ]
+    },
+    {
+     "title": "Set the mood",
+     "list": [
+      [
+       "Viewers",
+       "From an empty room to about 200,000."
+      ],
+      [
+       "Chaos",
+       "From wholesome to feral."
+      ],
+      [
+       "Game pack",
+       "FPS, racing, horror, RPG, sports, music or just chatting."
+      ],
+      [
+       "Language",
+       "English, Spanish, Portuguese or German."
+      ],
+      [
+       "Theme",
+       "Twitch, YouTube, Kick or Midnight."
+      ]
+     ]
+    },
+    {
+     "title": "Make things happen",
+     "list": [
+      [
+       "Raid me",
+       "A crowd shows up at once."
+      ],
+      [
+       "Hype train",
+       "Subs and bits start rolling."
+      ],
+      [
+       "Big play, Fail, Scary",
+       "Tell chat what just happened."
+      ],
+      [
+       "Start poll",
+       "Let them decide."
+      ]
+     ]
+    },
+    {
+     "title": "Practice drills",
+     "list": [
+      [
+       "Starting soon",
+       "A countdown with an impatient waiting room."
+      ],
+      [
+       "Troll drill",
+       "Someone acts up. Find the ban hammer."
+      ],
+      [
+       "Dead-air coach",
+       "A private nudge when you go quiet."
+      ],
+      [
+       "Question queue",
+       "They ask again if you ignore them."
+      ],
+      [
+       "End stream",
+       "A recap card you can save."
+      ]
+     ]
+    },
+    {
+     "title": "Put chat on stream",
+     "pic": "streamsim-overlay.jpg",
+     "text": [
+      "In OBS, add a Browser Source with this address while StreamSim is open:",
+      "localhost:8787/overlay.html",
+      "Keep the \"AI simulated chat\" label showing. Passing off a fake crowd as real can get your channel in trouble."
+     ]
+    },
+    {
+     "title": "Real chat too",
+     "text": [
+      "Connect Twitch, Kick or YouTube and real messages show up next to the simulated ones. The crowd greets real people by name.",
+      "It only reads. StreamSim never posts back.",
+      "Not affiliated with Twitch, YouTube or Kick."
+     ]
+    }
+   ],
+   "tattoo": "streamsim-tattoo.jpg"
   }
  ]
 }
