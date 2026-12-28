@@ -109,8 +109,13 @@ document.addEventListener('keydown', e => {
 if (WEB && launcher.os) { $('#app').hidden = false; $('#app').textContent = `Get the ${launcher.os} app`; }
 $('#snd').checked = Sound.on; $('#snd').addEventListener('change', e => { Sound.set(e.target.checked); draw(); });
 $('#auto').addEventListener('change', e => launcher.do('auto', e.target.checked));
-/** a dithered dusk behind the shelf, drawn in chunky pixels */
-function sky() { const c = $('#sky'), w = c.width = Math.ceil(c.clientWidth / 3), h = c.height = Math.ceil(c.clientHeight / 3), g = c.getContext('2d'), im = g.createImageData(w, h), B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], C = [[22, 5, 48], [46, 11, 92], [88, 24, 122], [146, 42, 138], [206, 78, 150]]; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const v = Math.min(3.99, Math.max(0, (y / h) ** 1.5 * 4.6 - .1)), i = v | 0, p = C[Math.min(4, i + (v - i > (B[(y & 3) * 4 + (x & 3)] + .5) / 16 ? 1 : 0))], k = (y * w + x) * 4; im.data[k] = p[0]; im.data[k + 1] = p[1]; im.data[k + 2] = p[2]; im.data[k + 3] = 255; } g.putImageData(im, 0, 0); }
+/** the wall behind the shelf: Beef Yogurt's stripes, running into his purple damask wallpaper */
+const damask = new Image(); damask.onload = () => sky(); damask.src = 'damask.png';
+function sky() {
+  const c = $('#sky'), r = Math.min(devicePixelRatio || 1, 2), W = c.clientWidth, H = c.clientHeight; if (!W || !H) return; c.width = W * r; c.height = H * r; const g = c.getContext('2d'); g.scale(r, r); const u = Math.max(.72, Math.min(1.15, H / 560)), q = g.createLinearGradient(0, 0, 0, 125 * u);
+  for (const [y, k] of [[0, '#05fe95'], [6, '#1cfd94'], [15, '#8fffa9'], [21, '#e4ffae'], [25, '#fbf59d'], [30, '#fdc56b'], [36, '#fa853a'], [43, '#ff5f50'], [58, '#fc595e'], [62, '#ff9aa6'], [64.5, '#ae53c9'], [68, '#5f0cc4'], [74, '#8a10d8'], [86, '#ee22ea'], [92, '#e01eea'], [106, '#ac10e6'], [125, '#7a00ff']]) q.addColorStop(y / 125, k); g.fillStyle = q; g.fillRect(0, 0, W, H);
+  if (damask.naturalWidth) { const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; const p = o.getContext('2d'), k = .58 * u * r, t = p.createPattern(damask, 'repeat'); t.setTransform(new DOMMatrix().translate(c.width / 2 - 154 * k, 60 * u * r).scale(k)); p.fillStyle = t; p.fillRect(0, 0, o.width, o.height); p.globalCompositeOperation = 'destination-in'; const f = p.createLinearGradient(0, 84 * u * r, 0, 150 * u * r); f.addColorStop(0, '#0000'); f.addColorStop(1, '#000'); p.fillStyle = f; p.fillRect(0, 0, o.width, o.height); g.drawImage(o, 0, 0, W, H); }
+}
 new ResizeObserver(sky).observe($('#sky')); addEventListener('resize', () => book.fit());
 let first = true; const take = s0 => { const at0 = G()?.id, s = { ...s0, games: arrange(s0.games) }; S = s; if (!first && at0) sel = Math.max(0, s.games.findIndex(g => g.id === at0)); if (first && s.games.length) { first = false; let a = ''; try { a = localStorage.getItem('at'); } catch { } sel = Math.max(0, s.games.findIndex(g => g.id === a)); } draw(); setTimeout(announce, 1200); };
 launcher.on(take); launcher.state().then(take);

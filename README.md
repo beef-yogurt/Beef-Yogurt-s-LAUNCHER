@@ -1,4 +1,6 @@
-# Beef Yogurt's Vibe Projects
+<p align="center"><img src="docs/brand/beef-yogurt-logo.png" width="420" alt="Beef Yogurt"></p>
+
+# Vibe Projects
 
 All my projects in one place, as discs on a shelf. Flip a case over, open it, read the manual, put the disc in the drive and you're in.
 
@@ -21,7 +23,9 @@ On a computer, the app downloads the newest version of every project for you. On
 
 ## On the shelf
 
-![Four cases on a shelf: Break Cover, Trigger Line, Civic EG and StreamSim](docs/launcher.jpg)
+![The shelf in front of purple wallpaper, with a case flipped to show its back](docs/launcher.jpg)
+
+![An open case with a manual, a disc and a card with a code to scan](docs/open-case.jpg)
 
 - **Break Cover** is a tactical cover shooter, 8 against 8.
 - **Trigger Line** is an easygoing arcade shooter that teaches you where to aim, alone with bots or online with friends.
