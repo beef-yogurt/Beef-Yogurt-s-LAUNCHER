@@ -1,0 +1,28 @@
+# Reads new and changed manual pages aloud, so every page has a voice. Runs after games.json changes, and does nothing when every page has one.
+name: Manual voices
+on:
+  push: { branches: [main], paths: ['games.json', 'tools/voices.py', '.github/workflows/voices.yml'] }
+  workflow_dispatch:
+permissions: { contents: write, actions: write }
+concurrency: { group: voices }
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        id: kokoro
+        with: { path: ~/kokoro, key: kokoro-v1.0 }
+      - if: steps.kokoro.outputs.cache-hit != 'true'
+        run: mkdir -p ~/kokoro && cd ~/kokoro && for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -sSfLO "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"; done
+      - run: npm ci --ignore-scripts && pip install -q kokoro-onnx soundfile && sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - run: python3 tools/voices.py ~/kokoro
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add -A art; git diff --cached --quiet && { echo "Every page has its voice."; exit 0; }
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm "Manual pages read aloud"; git pull -q --rebase; git push -q; gh workflow run web.yml || true

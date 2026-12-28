@@ -32,4 +32,4 @@ All in `games.json`: `art` is the cover, `logo` an optional picture of the name 
 
 ## The voice that reads the manual
 
-`tools/voices.py` records every page, in a voice of its own for each project. Without a recording, the computer's own voice reads the page.
+GitHub records every page a few minutes after `games.json` changes (`voices.yml`, with `tools/voices.py`). Pick a voice with `"voice"`: `radio`, `cheerful`, `commentator`, `storyteller`, `mechanic`, `streamer`, `heroine` or `butler`. Until a page is recorded, the computer's own voice reads it.

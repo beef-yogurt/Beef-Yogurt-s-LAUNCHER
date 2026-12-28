@@ -2,6 +2,7 @@
  "games": [
   {
    "id": "break-cover",
+   "voice": "radio",
    "dates": {"2.5": "2026-12-28", "2.4": "2026-12-28", "2.3": "2026-12-27", "2.2": "2026-12-27", "2.1": "2026-12-27"},
    "name": "Break Cover",
    "made": "December 26, 2026",
@@ -229,6 +230,7 @@
   },
   {
    "id": "trigger-line",
+   "voice": "cheerful",
    "dates": {"0.32": "2026-12-28", "0.31": "2026-12-27"},
    "name": "Trigger Line",
    "made": "December 25, 2026",
@@ -441,6 +443,7 @@
   },
   {
    "id": "fair-line",
+   "voice": "commentator",
    "dates": {"2.1.0": "2026-12-28", "2.0.0": "2026-12-28", "1.0.0": "2026-12-28"},
    "name": "Fair Line",
    "art": "fair-line.jpg",
@@ -657,6 +660,7 @@
   },
   {
    "id": "battle-chess",
+   "voice": "storyteller",
    "name": "Battle Chess",
    "art": "battle-chess.jpg",
    "logo": "bch-logo.png",
@@ -868,6 +872,7 @@
   },
   {
    "id": "civic",
+   "voice": "mechanic",
    "pack": {"repo": "beef-yogurt/Civic-EG-Living-Manual", "files": ["*.js", "*.css", "index.html", "LICENSE", "NOTICE.md"]},
    "kind": "tool",
    "dates": {"December 27": "2026-12-27"},
@@ -966,6 +971,7 @@
   },
   {
    "id": "streamsim",
+   "voice": "streamer",
    "pack": {"repo": "beef-yogurt/StreamSim", "files": ["server.js", "public", "plugins", "LICENSE", "README.md", "CHANGELOG.md"], "serve": "server.js"},
    "kind": "tool",
    "dates": {"1.6.0": "2026-12-28", "1.5.0": "2026-12-27", "1.4.2": "2026-12-13", "1.4.1": "2026-12-13", "1.4.0": "2026-12-13"},
