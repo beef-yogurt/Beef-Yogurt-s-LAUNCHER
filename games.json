@@ -515,10 +515,10 @@
     }
    ],
    "sub": "Battle Royale",
-   "disc": "tt3-chute.jpg",
+   "disc": "tt-disc-royale.jpg",
    "second": {
     "name": "Survive",
-    "disc": "tt3-survive.jpg",
+    "color": "#2f6f96", "disc": "tt-disc-survive.jpg",
     "theme": "tt-survive-theme.mp3",
     "manual": [
      {
@@ -564,7 +564,7 @@
   {
     "id": "fair-line",
     "voice": "lady",
-    "take": 3,
+    "take": 4,
     "dates": {"2.3.0": "2026-12-28", "2.2.1": "2026-12-28", "2.2.0": "2026-12-28", "2.1.0": "2026-12-28", "2.0.0": "2026-12-28", "1.0.0": "2026-12-28"},
     "name": "Fair Line",
    "made": "December 27, 2026",
