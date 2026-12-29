@@ -716,7 +716,7 @@
      "list": [
       [
        "Campaign",
-       "Sixteen battles and puzzles that unlock an army and three places. Four are bosses, who call for help when they're losing."
+       "Sixteen battles and puzzles that unlock an army and three places. Four are bosses, who call for help when they're losing. A battle gets easier each time you lose it."
       ],
       [
        "Puzzle of the day",
@@ -778,6 +778,7 @@
    "theme": "bch-theme.mp3",
    "github": "beef-yogurt/Battle-Chess",
    "dates": {
+    "3.3.1": "2026-12-28",
     "3.3.0": "2026-12-28",
     "3.2.0": "2026-12-28",
     "3.1.0": "2026-12-28",
