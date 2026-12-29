@@ -32,4 +32,4 @@ All in `games.json`: `art` is the cover, `logo` an optional picture of the name 
 
 ## The voice that reads the manual
 
-GitHub records every page a few minutes after `games.json` changes (`voices.yml`, with `tools/voices.py`). Pick a voice with `"voice"`: `radio`, `cheerful`, `commentator`, `velvet`, `survivor`, `storyteller`, `mechanic`, `craftsman`, `streamer`, `heroine` or `butler`. When you change a voice, raise `"take"` as well (2, 3 and so on), so launchers fetch the new recordings. Until a page is recorded, the computer's own voice reads it.
+GitHub records every page a few minutes after `games.json` changes (`voices.yml`, with `tools/voices.py`). Pick a voice with `"voice"`: `radio`, `cheerful`, `commentator`, `velvet`, `lady`, `survivor`, `storyteller`, `mechanic`, `craftsman`, `streamer`, `heroine` or `butler`. When you change a voice, raise `"take"` as well (2, 3 and so on), so launchers fetch the new recordings. Until a page is recorded, the computer's own voice reads it.

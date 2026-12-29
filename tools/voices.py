@@ -17,6 +17,7 @@ CAST = {
   'craftsman': ({'jm_kumo': 1}, .92, 'en-us', 'asetrate=24000*1.13,aresample=24000'),  # a Japanese man in his late twenties, in good English. No pitch tool here (rubberband): it leaves an echo
   'streamer': ({'af_bella': .6, 'af_nova': .4}, 1.1, 'en-us', 'anull'),
   'velvet': ({'af_nicole': .55, 'af_heart': .45}, .9, 'en-us', 'bass=g=3:f=180,acompressor=threshold=-22dB:ratio=3:makeup=2'),  # a slow, breathy woman, close to the microphone
+  'lady': ({'bf_emma': .65, 'bf_isabella': .35}, .9, 'en-gb', 'asetrate=24000*0.91,aresample=24000,bass=g=3:f=170,acompressor=threshold=-22dB:ratio=3:makeup=2'),  # a warm British woman, a little older
   'survivor': ({'am_fenrir': .55, 'am_onyx': .45}, .97, 'en-us', 'asetrate=24000*0.96,aresample=24000,bass=g=2:f=160'),  # a low, rough man
   'heroine': ({'af_heart': 1}, 1.0, 'en-us', 'anull'),
   'butler': ({'bm_daniel': 1}, .94, 'en-gb', 'anull'),
