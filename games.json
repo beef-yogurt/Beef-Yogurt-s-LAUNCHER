@@ -29,10 +29,9 @@
     ]
    },
    "manual": [
-    {"title": "Stay behind something", "pic": "bc-linden.jpg", "text": ["Most fights are lost by standing in the open. What you learn here is to take cover, and to show only what you have to.", "Lean out just far enough for the shot, then get back. Before you move, know which piece of cover is next."]},
+    {"title": "Stay behind something", "pic": "bc-linden.jpg", "look": "bleed", "text": ["Most fights are lost by standing in the open. What you learn here is to take cover, and to show only what you have to.", "Lean out just far enough for the shot, then get back. Before you move, know which piece of cover is next."]},
     {
-     "title": "Your mission",
-     "pic": "bc-dome.jpg",
+     "title": "Your mission", "pic": "bc-dome.jpg", "look": "snap",
      "text": [
       "Two squads of eight fight over the same ground. Nobody lasts long in the open, so move from cover to cover and push together.",
       "Bots fill every empty place, so you always have a full squad.",
@@ -129,8 +128,7 @@
      ]
     },
     {
-     "title": "Pick a class",
-     "pic": "bc-gun.jpg",
+     "title": "Pick a class", "pic": "break-cover.jpg", "look": "side", "at": "50% 30%", "icons": ["ico-cb-shield.svg", "ico-cb-binoculars.svg", "ico-cb-first-aid-kit.svg"],
      "list": [
       [
        "Assault",
@@ -147,7 +145,7 @@
      ]
     },
     {
-     "title": "Four ways to play", "pic": "draw-cb-modes.png",
+     "title": "Four ways to play", "pic": "bc-saffron.jpg", "look": "foot", "icons": ["ico-cb-crosshair-simple.svg", "ico-cb-flag-banner.svg", "ico-cb-arrows-merge.svg", "ico-cb-flag-pennant.svg"],
      "list": [
       [
        "Team Deathmatch",
@@ -168,8 +166,7 @@
      ]
     },
     {
-     "title": "Smoke is not a wall",
-     "pic": "bc-smoke.jpg",
+     "title": "Smoke is not a wall", "pic": "bc-smoke.jpg", "look": "bleed",
      "text": [
       "Smoke fills a street for about ten seconds. Every bullet leaves a hole in it, and you can see through the hole. So can they.",
       "The Dome soaks up fire from outside while your team shoots out."
@@ -260,15 +257,14 @@
    },
    "manual": [
     {
-     "title": "One habit",
-     "pic": "tl-rail-yard.jpg",
+     "title": "One habit", "pic": "tl-rail-yard.jpg", "look": "bleed",
      "text": [
       "Every shooter comes down to one thing: keep your crosshair where the next enemy will appear.",
       "Here, up and down is handled for you. Put the crosshair on them from side to side, and you learn the rest as you go."
      ]
     },
     {
-     "title": "Hip or sights", "pic": "draw-tl-hip.png",
+     "title": "Hip or sights", "pic": "tl-ember-works.jpg", "look": "foot", "at": "50% 60%", "icons": ["ico-tl-hand-grabbing.svg", "ico-tl-crosshair.svg", "ico-tl-arrow-bend-down-left.svg"],
      "list": [
       [
        "From the hip",
@@ -362,7 +358,7 @@
      ]
     },
     {
-     "title": "Pick a class", "pic": "draw-tl-class.png",
+     "title": "Pick a class", "pic": "trigger-line.jpg", "look": "side", "at": "56% 50%", "icons": ["ico-tl-crosshair-simple.svg", "ico-tl-person-simple-run.svg", "ico-tl-first-aid-kit.svg"],
      "list": [
       [
        "Assault",
@@ -382,14 +378,14 @@
      ]
     },
     {
-     "title": "Play with friends", "pic": "draw-tl-friends.png",
+     "title": "Play with friends", "pic": "tl-cold-store.jpg", "look": "snap", "icons": ["ico-tl-users-three.svg", "ico-tl-game-controller.svg"],
      "text": [
       "Press Friends and open a room. Share the five-letter code or the link, and bots fill the empty places.",
       "Nobody needs an account, and friends in a browser can join you too. Two of you can also share one computer with a split screen. Player 2 needs a controller."
      ]
     },
     {
-     "title": "Four ways to play", "pic": "draw-tl-modes.png",
+     "title": "Four ways to play", "pic": "tl-hollow-station.jpg", "look": "wide", "at": "50% 60%", "icons": ["ico-tl-users-four.svg", "ico-tl-crown-simple.svg", "ico-tl-goat.svg", "ico-tl-trophy.svg"],
      "list": [
       [
        "Team Deathmatch",
@@ -410,8 +406,7 @@
      ]
     },
     {
-     "title": "About the goat",
-     "pic": "tl-goat-2.jpg",
+     "title": "About the goat", "pic": "tl-goat-2.jpg", "look": "two", "at": "55% 50%", "pic2": "tl-goat.jpg",
      "text": [
       "While you carry it you can only use your pistol and your melee weapon, and you can't sprint.",
       "It's yours until someone brings you down, so shoot whoever has it."
@@ -473,23 +468,21 @@
    },
    "manual": [
     {
-     "title": "Know where you are",
-     "pic": "tt3-chute.jpg",
+     "title": "Know where you are", "pic": "tt3-chute.jpg", "look": "foot",
      "text": [
       "Good aim helps, but three other things win the match: knowing the map, standing in the right place, and making your supplies last.",
       "Look at the map before you run. Get to a good spot early, and save your ammo for the fights that matter."
      ]
     },
     {
-     "title": "Drop in",
-     "pic": "tt3-battle-royale.jpg",
+     "title": "Drop in", "pic": "tt3-battle-royale.jpg", "look": "side", "at": "74% 50%",
      "text": [
       "100 players start high in the sky. Push forward to dive and get down fast. With your parachute open, a fast landing doesn't hurt.",
       "You land with only your fists, so find a gun first."
      ]
     },
     {
-     "title": "How a match goes", "pic": "draw-tt-match.png",
+     "title": "How a match goes", "pic": "two-tap-4.jpg", "look": "wide", "at": "50% 52%", "icons": ["ico-br-hand-fist.svg", "ico-br-jeep.svg", "ico-br-cloud-fog.svg", "ico-br-trophy.svg"],
      "list": [
       [
        "Your hands",
@@ -510,7 +503,7 @@
      ]
     },
     {
-     "title": "Coming soon", "pic": "draw-tt-soon.png",
+     "title": "Coming soon", "pic": "tt3-chute.jpg", "look": "snap", "at": "30% 80%", "icons": ["ico-br-hourglass-medium.svg", "ico-br-disc.svg"],
      "text": [
       "Two Tap is still being made, so you can't play it yet. There are no discs in the case until it's done.",
       "It's two games in one case. Turn the page in the middle for the other one, Survive. Your skins will work in both."
@@ -526,21 +519,20 @@
     "theme": "tt-survive-theme.mp3",
     "manual": [
      {
-      "title": "Make it last",
-      "pic": "tt3-survive.jpg",
+      "title": "Make it last", "pic": "tt3-survive.jpg", "look": "bleed", "at": "50% 40%",
       "text": [
        "There's no last round here, and nobody wins by rushing. What you learn is to look after what you have and to plan for tomorrow.",
        "Before you leave a safe place, know what you need and which way you're coming back."
       ]
      },
      {
-      "title": "Stay alive", "pic": "draw-tt-alive.png",
+      "title": "Stay alive", "pic": "tt-book-survive.jpg", "look": "side", "at": "8% 50%", "icons": ["ico-sv-backpack.svg"],
       "text": [
        "Search for supplies, craft what you can't find, and build up your armor. The game never ends, so everything you save now helps later."
       ]
      },
      {
-      "title": "Raise your flag", "pic": "draw-tt-flag.png",
+      "title": "Raise your flag", "pic": "tt3-survive.jpg", "look": "foot", "at": "80% 40%", "icons": ["ico-sv-skull.svg", "ico-sv-flag-pennant.svg", "ico-sv-shield-check.svg"],
       "list": [
        [
         "Clear it out",
@@ -557,7 +549,7 @@
       ]
      },
      {
-      "title": "Coming soon", "pic": "draw-tt-soon-2.png",
+      "title": "Coming soon", "pic": "two-tap-4.jpg", "look": "snap", "at": "50% 55%", "icons": ["ico-sv-hourglass-medium.svg"],
       "text": [
        "Survive comes after Battle Royale. Both play the same way, and your skins will work in both."
       ]
@@ -580,23 +572,23 @@
     "disc": "fl-disc.jpg",
     "back": {"title": "One good swing at a time.", "text": "Casual 3D golf. Pull the ball back, let go when the needle crosses the middle, then drive the cart to wherever it landed.", "pics": ["fl6-golfers.jpg", "fl6-card.jpg", "fl7-courses.jpg"], "points": ["48 courses in eight areas", "Win tournaments and buy better clubs", "A cart that drifts and jumps, with other golfers around you", "Two to six players, no accounts"]},
     "manual": [
-     {"title": "Timing and wind", "pic": "fair-line.jpg", "text": ["A good shot comes down to two things: letting go at the right moment, and knowing what the wind will do to the ball.", "Watch the needle, not the ball. Check the wind arrow before every shot, and aim a little into it."]},
-     {"title": "Pick your spot", "pic": "fl7-plan.jpg", "text": ["You start above the hole. Drag the target to where the ball should land, and the club changes to suit.", "The colors show where the ball comes down: gold for perfect timing, green for good, red for bad. You also see how far it goes if you pull too little or too much. Press Ready when you like the look of it."]},
-     {"title": "Your swing", "pic": "fl6-swing.jpg", "text": ["Pull the ball back until it sits in the ring. It stretches like a rubber band. Let go when the needle crosses the middle. Mistime it and the club tears up the turf.", "Pull past the ring for extra distance, but the needle speeds up. While the ball flies, move the mouse to look around it and turn the wheel to zoom."]},
+     {"title": "Timing and wind", "pic": "fair-line.jpg", "look": "side", "at": "40% 60%", "text": ["A good shot comes down to two things: letting go at the right moment, and knowing what the wind will do to the ball.", "Watch the needle, not the ball. Check the wind arrow before every shot, and aim a little into it."]},
+     {"title": "Pick your spot", "pic": "fl7-plan.jpg", "look": "bleed", "text": ["You start above the hole. Drag the target to where the ball should land, and the club changes to suit.", "The colors show where the ball comes down: gold for perfect timing, green for good, red for bad. You also see how far it goes if you pull too little or too much. Press Ready when you like the look of it."]},
+     {"title": "Your swing", "pic": "fl6-swing.jpg", "look": "top", "text": ["Pull the ball back until it sits in the ring. It stretches like a rubber band. Let go when the needle crosses the middle. Mistime it and the club tears up the turf.", "Pull past the ring for extra distance, but the needle speeds up. While the ball flies, move the mouse to look around it and turn the wheel to zoom."]},
      {"title": "Controls", "pic": "draw-fl-controls.png", "keys": [["Mouse", "Drag to aim, pull the ball to swing"], ["Space", "Swing, three taps"], ["Enter", "Ready, or back to the plan"], ["A and D", "Aim left and right"], ["W and S", "Target farther or nearer"], ["Q and E", "Longer or shorter club"], ["F", "Spin"], ["Shift", "Fine aim, hold"], ["V", "Look around, hold"], ["G", "Take the cart, or leave it"], ["Shift", "Boost, in the cart"], ["Space", "Handbrake, in the cart"], ["Tab", "Scorecard"]], "text": ["You can change every key in Settings."]},
-     {"title": "Spin and wind", "pic": "draw-fl-spin.png", "list": [["Topspin", "The ball runs on after it lands."], ["Backspin", "It stops quickly, or rolls back."], ["Sidespin", "It curves in the air."], ["Wind", "The arrow shows where it blows. Aim into it."]], "text": ["On easygoing courses the guide line allows for the wind. On the others you judge it."]},
-     {"title": "Mind your lie", "pic": "fl3-bunker.jpg", "list": [["Fairway", "A clean hit."], ["Rough", "Takes some distance. The rough iron doesn't mind."], ["Bunker", "Takes half. Use the sand wedge."], ["Water", "One extra stroke, and a drop."]]},
-     {"title": "Read the green", "pic": "fl6-putt.jpg", "text": ["Dots on the grid run downhill. A moving trail shows where a perfectly timed putt rolls. Turn it until it glows gold, then pull into the ring. The flag comes out while you putt.", "Too fast and the ball skips over the hole."]},
-     {"title": "Take the cart", "pic": "fl5-drift.jpg", "text": ["Drive anywhere between shots. Follow the cart paths to the other courses in the area, or tap the round map to go straight there.", "Hold Boost and the rear wheels get all the power. Flick it sideways with the handbrake and hold the drift."]},
-     {"title": "The lay of the land", "pic": "fl7-land.jpg", "text": ["Every course has a landscape of its own: valleys, long ridges, dunes, terraces or mesas. Take a crest with the boost and you fly. Hit a tree, a boulder or another cart and you bounce or spin.", "There are big sand pits too. Water up to the hubs is fine. In too deep, and you're put back on dry land."]},
-     {"title": "The weather", "pic": "fl8-rain.jpg", "text": ["Fog, rain, snow and blowing sand come and go, and after the rain you may see a rainbow.", "Wet grass stops a shot sooner, and the cart slides a little more. Putts roll the same. In Settings you can keep it always fine."]},
-     {"title": "The landmarks", "pic": "fl8-landmarks.jpg", "text": ["Every course has one of its own: a bridge, a ruin, a giant tree, a rock arch, a waterfall, a castle or a shipwreck. Forty-eight in all.", "They stand well back from play. Take the cart and go and find them. The stone is solid."]},
-     {"title": "Other golfers", "pic": "fl6-crew.jpg", "text": ["Other groups play the other holes. They walk, swing, putt and drive their own carts, and jump aside if you get too close.", "Now and then a groundskeeper turns up with a small truck to plant flowers or rake a bunker. You can switch them all off in Settings."]},
-     {"title": "The scorecard", "pic": "fl6-card.jpg", "list": [["One circle", "Birdie, one under par."], ["Two circles", "Eagle, two under."], ["One square", "Bogey, one over."], ["Two squares", "Two or more over."]], "text": ["Write your name on the name tag on the main menu. A pencil fills in your card after every hole."]},
+     {"title": "Spin and wind", "pic": "fl6-golfers.jpg", "look": "foot", "at": "50% 40%", "icons": ["ico-fl-arrow-clockwise.svg", "ico-fl-arrow-counter-clockwise.svg", "ico-fl-arrow-bend-up-right.svg", "ico-fl-wind.svg"], "list": [["Topspin", "The ball runs on after it lands."], ["Backspin", "It stops quickly, or rolls back."], ["Sidespin", "It curves in the air."], ["Wind", "The arrow shows where it blows. Aim into it."]], "text": ["On easygoing courses the guide line allows for the wind. On the others you judge it."]},
+     {"title": "Mind your lie", "pic": "fl3-bunker.jpg", "look": "bleed", "at": "50% 70%", "icons": ["ico-fl-golf.svg", "ico-fl-plant.svg", "ico-fl-island.svg", "ico-fl-drop.svg"], "list": [["Fairway", "A clean hit."], ["Rough", "Takes some distance. The rough iron doesn't mind."], ["Bunker", "Takes half. Use the sand wedge."], ["Water", "One extra stroke, and a drop."]]},
+     {"title": "Read the green", "pic": "fl6-putt.jpg", "look": "snap", "text": ["Dots on the grid run downhill. A moving trail shows where a perfectly timed putt rolls. Turn it until it glows gold, then pull into the ring. The flag comes out while you putt.", "Too fast and the ball skips over the hole."]},
+     {"title": "Take the cart", "pic": "fl5-drift.jpg", "look": "foot", "text": ["Drive anywhere between shots. Follow the cart paths to the other courses in the area, or tap the round map to go straight there.", "Hold Boost and the rear wheels get all the power. Flick it sideways with the handbrake and hold the drift."]},
+     {"title": "The lay of the land", "pic": "fl7-land.jpg", "look": "round", "at": "55% 60%", "text": ["Every course has a landscape of its own: valleys, long ridges, dunes, terraces or mesas. Take a crest with the boost and you fly. Hit a tree, a boulder or another cart and you bounce or spin.", "There are big sand pits too. Water up to the hubs is fine. In too deep, and you're put back on dry land."]},
+     {"title": "The weather", "pic": "fl8-rain.jpg", "look": "bleed", "text": ["Fog, rain, snow and blowing sand come and go, and after the rain you may see a rainbow.", "Wet grass stops a shot sooner, and the cart slides a little more. Putts roll the same. In Settings you can keep it always fine."]},
+     {"title": "The landmarks", "pic": "fl8-landmarks.jpg", "look": "snap", "text": ["Every course has one of its own: a bridge, a ruin, a giant tree, a rock arch, a waterfall, a castle or a shipwreck. Forty-eight in all.", "They stand well back from play. Take the cart and go and find them. The stone is solid."]},
+     {"title": "Other golfers", "pic": "fl6-crew.jpg", "look": "two", "at": "50% 50%", "pic2": "fl6-golfers.jpg", "text": ["Other groups play the other holes. They walk, swing, putt and drive their own carts, and jump aside if you get too close.", "Now and then a groundskeeper turns up with a small truck to plant flowers or rake a bunker. You can switch them all off in Settings."]},
+     {"title": "The scorecard", "pic": "fl6-card.jpg", "look": "top", "list": [["One circle", "Birdie, one under par."], ["Two circles", "Eagle, two under."], ["One square", "Bogey, one over."], ["Two squares", "Two or more over."]], "text": ["Write your name on the name tag on the main menu. A pencil fills in your card after every hole."]},
      {"title": "The courses", "list": [["Harvest Woods", "Parks, pines and autumn leaves. Start here."], ["The Highlands", "Castles, a mill and a cove."], ["Garden Coast", "Villas, lavender and a marble quay."], ["Blossom Coast", "Pagodas, bamboo and red maples."], ["Snow Country", "Peaks and northern lights."], ["Palm Coast", "Lagoons, palms and flamingos."], ["The Dry Lands", "Savanna, canyons and a pyramid."], ["The Hollows", "Night golf, pumpkins and an old abbey."]]},
-     {"title": "Tournaments", "pic": "fl3-tour.jpg", "text": ["Play nine holes against 23 other golfers. Finish in the top 10 to win play money.", "The first tour is free. Two finishes in the top 5 open the next one."]},
-     {"title": "The pro shop", "pic": "fl6-shop.jpg", "text": ["Spend your winnings on drivers, irons, wedges, putters and balls. There are five of each, from old persimmon to carbon.", "Every card shows what changes: distance, accuracy, spin and guide line. Nothing costs real money."]},
-     {"title": "Play with friends", "pic": "draw-fl-friends.png", "text": ["Press Play with friends and share your five-letter code or the link. Up to six can play.", "Whoever is farthest from the hole goes next. Everyone gets a ball color and a cart with a bag to match.", "Friends in a browser, on a phone or in the app can all join."]}
+     {"title": "Tournaments", "pic": "fl3-tour.jpg", "look": "foot", "text": ["Play nine holes against 23 other golfers. Finish in the top 10 to win play money.", "The first tour is free. Two finishes in the top 5 open the next one."]},
+     {"title": "The pro shop", "pic": "fl6-shop.jpg", "look": "wide", "text": ["Spend your winnings on drivers, irons, wedges, putters and balls. There are five of each, from old persimmon to carbon.", "Every card shows what changes: distance, accuracy, spin and guide line. Nothing costs real money."]},
+     {"title": "Play with friends", "pic": "fl7-land.jpg", "look": "snap", "icons": ["ico-fl-users-three.svg", "ico-fl-golf.svg", "ico-fl-devices.svg"], "text": ["Press Play with friends and share your five-letter code or the link. Up to six can play.", "Whoever is farthest from the hole goes next. Everyone gets a ball color and a cart with a bag to match.", "Friends in a browser, on a phone or in the app can all join."]}
    ],
     "play": "https://beef-yogurt.github.io/Fair-Line/",
     "tattoo": "fl-tattoo.jpg",
@@ -632,10 +624,9 @@
     ]
    },
    "manual": [
-    {"title": "Think ahead", "pic": "bch3-queen.jpg", "text": ["The fights look wild, but nobody wins by luck. What you learn here is strategy: see what the other side wants, and have a plan of your own.", "Before every move, ask yourself two things. What can they take? And what will they do next?"]},
+    {"title": "Think ahead", "pic": "bch3-queen.jpg", "look": "bleed", "text": ["The fights look wild, but nobody wins by luck. What you learn here is strategy: see what the other side wants, and have a plan of your own.", "Before every move, ask yourself two things. What can they take? And what will they do next?"]},
     {
-     "title": "How it plays",
-     "pic": "bch31-board.jpg",
+     "title": "How it plays", "pic": "bch31-board.jpg", "look": "snap",
      "text": [
       "It's chess, with every rule you know. The difference is what happens when you take something: the two pieces fight on that square while the others stand and watch.",
       "New to chess? How to play has twelve short lessons. The first opponents miss a lot, and each win brings a slightly sharper one."
@@ -698,7 +689,7 @@
      ]
     },
     {
-     "title": "Reading the dots", "pic": "draw-ch-dots.png",
+     "title": "Reading the dots", "pic": "bch31-board.jpg", "look": "foot", "at": "50% 60%", "icons": ["ico-ch-dot.svg", "ico-ch-ring.svg", "ico-ch-risk.svg"],
      "list": [
       [
        "Blue dot",
@@ -747,15 +738,14 @@
      ]
     },
     {
-     "title": "The armies",
-     "pic": "bch35-newarmies.jpg",
+     "title": "The armies", "pic": "bch34-tombguard.jpg", "look": "foot",
      "text": [
       "Statues, Knights, Legion, Arcanists, Celestials, War Machines, Bone Undead, Wraiths, the Tomb Guard, Vikings, Samurai and Pirates. All twelve are open from the start.",
       "Each side picks its own army and two colors."
      ]
     },
     {
-     "title": "Your opponent", "pic": "draw-ch-opponents.png",
+     "title": "Your opponent", "pic": "bch3-army.jpg", "look": "wide", "at": "50% 40%", "icons": ["ico-ch-scales.svg", "ico-ch-sword.svg", "ico-ch-castle-turret.svg", "ico-ch-mask-happy.svg", "ico-ch-coins.svg"],
      "list": [
       [
        "The Commander",
@@ -780,8 +770,7 @@
      ]
     },
     {
-     "title": "Play a friend",
-     "pic": "bch31-lobby.jpg",
+     "title": "Play a friend", "pic": "bch31-lobby.jpg", "look": "top",
      "text": [
       "One of you presses Play a friend online and makes a code. The other types in the five letters, or opens the link.",
       "You set up the battle together. Either of you can change anything, and it starts when you both accept.",
@@ -792,15 +781,14 @@
     },
     {
      "title": "The tournament",
-     "pic": "bch35-cup.jpg",
+     "pic": "bch35-cup.jpg", "look": "foot",
      "text": [
       "Four cups: Bronze, Silver, Gold and Crown. Beat four champions in a row and the cup is yours. Win one to open the next.",
       "You may lose once. Lose twice and the cup starts over, but everyone goes a little easier on you. You fight with your own army."
      ]
     },
     {
-     "title": "Other ways to play",
-     "pic": "bch33-boss.jpg",
+     "title": "Other ways to play", "pic": "bch33-boss.jpg", "look": "wide",
      "list": [
       [
        "Campaign",
@@ -913,65 +901,57 @@
     ]
    },
    "manual": [
-    {"title": "Get to know your car", "pic": "civic-hero.jpg", "text": ["A car is a lot of simple parts that work together. Once you know what each one does, nothing under the hood is a mystery.", "Look first, then learn the job here, and only then pick up a real wrench."]},
+    {"title": "Get to know your car", "pic": "civic-hero.jpg", "look": "bleed", "text": ["A car is a lot of simple parts that work together. Once you know what each one does, nothing under the hood is a mystery.", "Look first, then learn the job here, and only then pick up a real wrench."]},
     {
-     "title": "Meet the car",
-     "pic": "civic-rear.jpg",
+     "title": "Meet the car", "pic": "civic-rear.jpg", "look": "snap",
      "text": [
       "This is one real car: a 1994 Honda Civic with a B18C engine swapped in from a 1997 Acura Integra.",
       "Drag to look around it. Tap any part to see its name, what it does, and what it looks like when it fails."
      ]
     },
     {
-     "title": "Look inside",
-     "pic": "civic-see-through.jpg",
+     "title": "Look inside", "pic": "civic-see-through.jpg", "look": "foot",
      "text": [
       "Make the body see-through to find where things sit, or pull every part away from the car to see how it goes together.",
       "Not sure what something is called? Search for it at the top."
      ]
     },
     {
-     "title": "Learn step by step",
-     "pic": "civic-stick.jpg",
+     "title": "Learn step by step", "pic": "civic-stick.jpg", "look": "round",
      "text": [
       "Lessons move the car, the camera, the tools and a pair of gloved hands for you.",
       "Pumping gas, driving a stick shift, oil, tires, jump-starts, spark plugs and more."
      ]
     },
     {
-     "title": "Changing a flat",
-     "pic": "civic-flat-tire.jpg",
+     "title": "Changing a flat", "pic": "civic-flat-tire.jpg", "look": "side",
      "text": [
       "A good first lesson. Loosen each nut a quarter turn while the tire is still on the ground, then lift the car.",
       "Before you do it for real, check the owner's manual for where the jack goes."
      ]
     },
     {
-     "title": "Take it apart",
-     "pic": "civic-wheel-apart.jpg",
+     "title": "Take it apart", "pic": "civic-wheel-apart.jpg", "look": "bleed",
      "text": [
       "Take-apart walkthroughs show the tools, the bolts and the order.",
       "Hear a noise, or see a warning light? The troubleshooter helps you narrow it down."
      ]
     },
     {
-     "title": "Work the controls",
-     "pic": "civic-inside.jpg",
+     "title": "Work the controls", "pic": "civic-inside.jpg", "look": "foot",
      "text": [
       "Turn the steering wheel, honk the horn, use the lights and wipers, shift gears and slide the heater levers. They all make sound.",
       "There's a wind tunnel too."
      ]
     },
     {
-     "title": "Keep a log",
-     "pic": "civic-underneath.jpg",
+     "title": "Keep a log", "pic": "civic-underneath.jpg", "look": "two", "at": "50% 50%", "pic2": "civic-engine.jpg",
      "text": [
       "Write down oil changes, repairs and mileage by date. Your log is saved on this PC."
      ]
     },
     {
-     "title": "Before you grab a wrench",
-     "pic": "civic-wind-tunnel.jpg",
+     "title": "Before you grab a wrench", "pic": "civic-wind-tunnel.jpg", "look": "wide",
      "text": [
       "Shapes come from photos and measurements, not factory drawings, so some details are estimates.",
       "Check torque specs and safety steps in the Honda service manual before you work on a real car.",
@@ -1015,17 +995,16 @@
     ]
    },
    "manual": [
-    {"title": "Keep talking", "pic": "streamsim-chat.jpg", "text": ["The hard part of streaming is talking when nobody is there yet. This is a safe place to practice that.", "Say what you're doing and why, read chat out loud, and ask them things. When it feels easy here, go live for real."]},
+    {"title": "Keep talking", "pic": "streamsim-chat.jpg", "look": "bleed", "at": "0% 40%", "text": ["The hard part of streaming is talking when nobody is there yet. This is a safe place to practice that.", "Say what you're doing and why, read chat out loud, and ask them things. When it feels easy here, go live for real."]},
     {
-     "title": "You're live",
-     "pic": "streamsim-screen.jpg",
+     "title": "You're live", "pic": "streamsim-screen.jpg", "look": "snap",
      "text": [
       "Chat starts filling in as soon as you open it. Give them something to watch and they'll talk about it.",
       "It's all simulated. Nobody real is watching, and nothing is posted anywhere."
      ]
     },
     {
-     "title": "Pick a source", "pic": "draw-ss-source.png",
+     "title": "Pick a source", "pic": "streamsim-overlay.jpg", "look": "foot", "at": "50% 30%", "icons": ["ico-ss-monitor-play.svg", "ico-ss-app-window.svg", "ico-ss-webcam.svg", "ico-ss-broadcast.svg"],
      "list": [
       [
        "Demo scene",
@@ -1049,15 +1028,14 @@
      ]
     },
     {
-     "title": "Talk to them",
-     "pic": "streamsim-chat.jpg",
+     "title": "Talk to them", "pic": "streamsim-chat.jpg", "look": "side", "at": "0% 50%",
      "text": [
       "Type in chat, or turn on the mic and ask out loud. They answer from what they remember of the last five minutes.",
       "Ask \"X or Y?\" and they vote."
      ]
     },
     {
-     "title": "Set the mood", "pic": "draw-ss-mood.png",
+     "title": "Set the mood", "pic": "ss-crowd.jpg", "look": "wide", "at": "50% 60%", "icons": ["ico-ss-users-three.svg", "ico-ss-fire.svg", "ico-ss-game-controller.svg", "ico-ss-translate.svg", "ico-ss-palette.svg"],
      "list": [
       [
        "Viewers",
@@ -1082,7 +1060,7 @@
      ]
     },
     {
-     "title": "Make things happen", "pic": "draw-ss-happen.png",
+     "title": "Make things happen", "pic": "ss-crowd.jpg", "look": "foot", "at": "50% 40%", "icons": ["ico-ss-rocket-launch.svg", "ico-ss-train-simple.svg", "ico-ss-confetti.svg", "ico-ss-chart-bar-horizontal.svg"],
      "list": [
       [
        "Raid me",
@@ -1103,7 +1081,7 @@
      ]
     },
     {
-     "title": "Practice drills", "pic": "draw-ss-drills.png",
+     "title": "Practice drills", "pic": "streamsim-chat.jpg", "look": "wide", "at": "0% 55%", "icons": ["ico-ss-hourglass-medium.svg", "ico-ss-gavel.svg", "ico-ss-microphone.svg", "ico-ss-question.svg", "ico-ss-ranking.svg"],
      "list": [
       [
        "Starting soon",
@@ -1128,8 +1106,7 @@
      ]
     },
     {
-     "title": "Put chat on stream",
-     "pic": "streamsim-overlay.jpg",
+     "title": "Put chat on stream", "pic": "streamsim-overlay.jpg", "look": "two", "at": "0% 90%", "pic2": "streamsim-screen.jpg",
      "text": [
       "In OBS, add a Browser Source with this address while StreamSim is open:",
       "localhost:8787/overlay.html",
@@ -1137,7 +1114,7 @@
      ]
     },
     {
-     "title": "Real chat too", "pic": "draw-ss-chat.png",
+     "title": "Real chat too", "pic": "streamsim-chat.jpg", "look": "round", "at": "0% 60%",
      "text": [
       "Connect Twitch, Kick or YouTube and real messages show up next to the simulated ones. The crowd greets real people by name.",
       "It only reads. StreamSim never posts back.",

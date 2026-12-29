@@ -1,0 +1,12 @@
+// The icons beside the lines in the manuals: dark ink, filled with the game's color, the owner's choice. The shapes are Phosphor's (MIT), the chess squares are ours.
+// npm i @phosphor-icons/core somewhere, then from the repository's folder: node tools/looks/icons.mjs <folder with node_modules>. Reads the names in games.json ("icons": ["ico-<color>-<shape>.svg"]), writes art/ico-*.svg
+import fs from 'fs'; import path from 'path';
+const C = { cb: '#1f7f95', tl: '#c9521f', br: '#c23b2a', sv: '#2f6f96', fl: '#2a7a53', ch: '#8f2430', ss: '#6a35c4' }, I = '#2b2622', own = {
+  dot: '<rect x="24" y="24" width="208" height="208" rx="14" fill="#fff" stroke="#2b2622" stroke-width="16"/><circle cx="128" cy="128" r="46" fill="#3f8fd6"/>',
+  ring: '<rect x="24" y="24" width="208" height="208" rx="14" fill="#fff" stroke="#2b2622" stroke-width="16"/><circle cx="128" cy="128" r="62" fill="none" stroke="#d8372c" stroke-width="22"/>',
+  risk: '<rect x="24" y="24" width="208" height="208" rx="14" fill="#fff" stroke="#2b2622" stroke-width="16"/><circle cx="128" cy="128" r="62" fill="#d8372c"/><path d="M128 92v44" stroke="#fff" stroke-width="18" stroke-linecap="round"/><circle cx="128" cy="164" r="11" fill="#fff"/>',
+  goat: '<path d="M96 84C84 24 40 28 36 76M160 84c12-60 56-56 60-8" fill="none" stroke="#2b2622" stroke-width="16" stroke-linecap="round"/><path d="M88 84c26-18 54-18 80 0l10 46-26 82c-10 20-38 20-48 0l-26-82z" fill="#fff" stroke="#2b2622" stroke-width="16" stroke-linejoin="round"/><path d="M84 104l-46 12 42 22M172 104l46 12-42 22" fill="{A}" stroke="#2b2622" stroke-width="14" stroke-linejoin="round"/><path d="M108 128v10M148 128v10M114 188h28" stroke="#2b2622" stroke-width="14" stroke-linecap="round"/>' };
+const dir = path.join(process.argv[2] || '.', 'node_modules/@phosphor-icons/core/assets/duotone'), want = new Set(JSON.stringify(JSON.parse(fs.readFileSync('games.json', 'utf8'))).match(/ico-[a-z0-9-]+\.svg/g) || []);
+for (const f of fs.readdirSync('art')) if (/^ico-.*\.svg$/.test(f) && !want.has(f)) fs.unlinkSync('art/' + f);
+for (const f of want) { const [, c, n] = f.match(/^ico-([a-z]+)-(.+)\.svg$/), A = C[c]; if (!A) throw new Error(f); const s = own[n] ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">${own[n].replaceAll('{A}', A)}</svg>` : fs.readFileSync(path.join(dir, n + '-duotone.svg'), 'utf8').replace(/ opacity="0\.2"/g, ` fill="${A}"`).replace('fill="currentColor"', `fill="${I}"`); fs.writeFileSync('art/' + f, s); }
+console.log(want.size, 'icons');

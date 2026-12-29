@@ -33,3 +33,11 @@ All in `games.json`: `art` is the cover, `logo` an optional picture of the name 
 ## The voice that reads the manual
 
 GitHub records every page a few minutes after `games.json` changes (`voices.yml`, with `tools/voices.py`). Pick a voice with `"voice"`: `radio`, `cheerful`, `aussie`, `commentator`, `velvet`, `lady`, `survivor`, `storyteller`, `mechanic`, `craftsman`, `streamer`, `heroine` or `butler`. When you change a voice, raise `"take"` as well (2, 3 and so on), so launchers fetch the new recordings. Until a page is recorded, the computer's own voice reads it.
+
+## What a manual page can look like
+
+Besides `title`, `text`, `list` and `keys`, a page can have:
+
+- `pic`: a photo, and `look`: how it's printed. `top` (the plain way), `bleed` (across the top, up to the edges), `wide` (a strip under the title), `foot` (across the bottom), `side` (a tall strip along the outer edge), `snap` (a taped photo), `two` (two taped photos, the other one is `pic2`) or `round`. Give pages next to each other different looks. `at` picks the part of the photo that shows, for example `"70% 40%"`.
+- `icons`: one for each line of the `list`, or for each paragraph: `"ico-<color>-<shape>.svg"`, with a shape from [Phosphor](https://phosphoricons.com). `tools/looks/icons.mjs` makes the files.
+
