@@ -2,9 +2,9 @@
 
 # Vibe Projects
 
-All my projects in one place, as discs on a shelf. Flip a case over, open it, let the manual read itself to you, pull the disc into the player and press Play.
+All my games and tools in one place, as disc cases on a shelf. Open a case, have the manual read to you, pull the disc into the player and press Play. It's free, runs in your browser or as an app, and the whole launcher is open source.
 
-![Switching between games and tools, opening a case, pulling the disc into the player and pressing Play](docs/play.webp)
+![Looking through the cases, pulling the light chain for night mode, opening a case, putting the disc in the player and pressing Play](docs/play.webp)
 
 ### [Play in your browser](https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/)
 
@@ -23,38 +23,40 @@ On a computer, the app downloads the newest version of every project for you. On
 
 ## On the shelf
 
-![The shelf in front of purple wallpaper, with a disc player built into it](docs/launcher.jpg)
+![Seven cases on a desk in front of purple wallpaper, with a disc player](docs/launcher.jpg)
+
+| | |
+|---|---|
+| **Cover Break** | A tactical cover shooter, 8 against 8 |
+| **Trigger Line** | An easygoing arcade shooter that teaches you where to aim, alone with bots or online with friends |
+| **Fair Line** | Casual 3D golf: 48 courses, tournaments, a cart that drifts, and up to six players |
+| **Civic EG** | One real 1994 Civic in 3D, down to the washers. Pull it apart and learn to fix it |
+| **StreamSim** | A simulated audience, for practicing streaming |
+| **Battle Chess** | Full chess with living statues that fight over every capture. Alone, or against a friend with a join code |
+| **Two Tap** | Coming soon. A battle royale and a survival game on one disc |
+
+## How it works
 
 ![An open case with a manual and a disc](docs/open-case.jpg)
 
-- **Cover Break** is a tactical cover shooter, 8 against 8.
-- **Trigger Line** is an easygoing arcade shooter that teaches you where to aim, alone with bots or online with friends.
-- **Fair Line** is casual 3D golf: 48 courses, tournaments, a cart that drifts, and up to six players.
-- **Civic EG** is one real 1994 Civic in 3D, down to the washers. Pull it apart and learn to fix it.
-- **StreamSim** is a simulated audience, for practicing streaming.
-- **Battle Chess** is full chess with living statues that fight over every capture. Alone, or against a friend with a join code.
+- **Open a case** by clicking it. Its theme starts to play. Drag a case to see the back, or hold it to give it another place on the shelf.
+- **Read the manual.** Every project has one, and a voice of its own that reads it to you.
+- **Play.** Pull the disc by its middle down to the player, then press **Play** on the player.
+- **Throw a disc** if you like. It stays on the floor until you refresh.
 
-## Play
+![An open manual showing the controls](docs/manual.jpg)
 
-Pull the disc by its middle down to the player. The drawer opens by itself, or use the player's own buttons. Then press **Play**, and the project loads while the code falls. In a hurry? Press P.
+## Clean the disc
 
-You can slide the player around, and throw a disc. A disc on the floor stays there until you refresh.
+Take a disc out and turn it over. It's dirty, so give it a wipe and see what's underneath.
 
-The tabs show only games or only tools. The others wait on the shelf at the back.
+![A cloth wiping the shiny side of a disc, with a picture appearing under it](docs/disc.jpg)
 
-## Read the manual
+## Turn off the light
 
-Every case has one, with the controls and pictures. A voice reads it to you as you turn the pages, a different one for every project.
+Pull the chain under the tabs for night mode. It's easier on the eyes, and the sign lights up.
 
-![An open manual showing the controls and the three classes](docs/manual.jpg)
-
-## Turn the disc over
-
-Every disc has a picture from its game burned into the shiny side.
-
-![The underside of a disc, with a soldier and a shield dome etched into the rainbow shine](docs/disc.jpg)
-
-Hold a case to move it to another place on the shelf. Open one and it plays its theme.
+![The same shelf in the dark, with a glowing pink neon logo](docs/night.jpg)
 
 ## See what's new before you update
 
