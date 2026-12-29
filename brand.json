@@ -29,6 +29,17 @@
       "url": "https://www.deviantart.com/beef-yogurt/gallery/all"
     }
   ],
+  "donate": [
+    {
+      "url": "https://cash.app/$beefyogurt"
+    },
+    {
+      "url": "https://venmo.com/u/beefyogurt"
+    },
+    {
+      "lightning": "beefyogurt69420@getalby.com"
+    }
+  ],
   "repo": "beef-yogurt/Beef-Yogurt-s-LAUNCHER",
   "id": "com.beefyogurt.launcher",
   "package": "beef-yogurt-launcher",
