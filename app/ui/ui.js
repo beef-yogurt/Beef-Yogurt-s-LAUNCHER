@@ -4,7 +4,7 @@ const mb = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round
 const day = d => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString(undefined, { month: 'long', day: 'numeric' }); };
 const pct = g => g.job.phase === 'unpack' ? 100 : Math.min(100, Math.floor(100 * g.job.got / g.job.total));
 const btn = (act, text, cls = '') => `<button data-act="${act}" class="${cls}">${text}</button>`, off = text => `<button class="go" disabled>${text}</button>`, G = () => S?.games[sel];
-try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : what === 'turn' ? (turned = v, draw()) : what === 'order' ? reorder(v) : what === 'lift' ? tip('Move it where you want it, then let go') : what === 'swap' ? 0 : what === 'pass' ? shuffle() : what === 'face' ? (under = v, draw()) : what === 'pull' ? pull(v) : what === 'drop' ? drop(v) : what === 'leaf' ? (v !== side ? flipDisc(true) : draw()) : what === 'port' ? Rain.port(v) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
+try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : what === 'turn' ? (turned = v, draw()) : what === 'order' ? reorder(v) : what === 'lift' ? tip('Move it where you want it, then let go') : what === 'swap' ? 0 : what === 'pass' ? shuffle() : what === 'face' ? (under = v, draw()) : what === 'pull' ? pull(v) : what === 'drop' ? drop(v) : what === 'leaf' ? (v !== side ? flipDisc(true) : draw()) : what === 'near' ? document.documentElement.classList.toggle('near', v) : what === 'port' ? Rain.port(v) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
 
 /** what the big button does right now */
 function big(g) {
@@ -94,8 +94,8 @@ const lost = new Set();
 /** a disc lands on the tray. One that was in there and never got played is thrown out; one that was played goes back in its case */
 function seat(id) { const old = deck.disc; if (old && old !== id && old !== deck.played) { lost.add(old); shelf?.toss(old); crash(); } deck.disc = id; deck.played = ''; }
 /** it lands somewhere out of sight. Now and then it hits something */
-const HITS = ['cat', 'dishes']; let hitLast = '', calm = 0;
-function crash() { Sound.play('disc-drop', .7); if (++calm < 2 || Math.random() > .38 && calm < 5) return; calm = 0; const l = HITS.filter(x => x !== hitLast); hitLast = l[Math.random() * l.length | 0]; setTimeout(() => Sound.play(hitLast, .75), 820); }
+const HITS = ['cat', 'dishes']; /* the owner's order: the first disc off the counter gets the cat, the second one breaks something, the rest just land. Loading the page again starts over */ let fallen = 0;
+function crash() { Sound.play('disc-drop', .7); const hit = HITS[fallen++]; if (hit) setTimeout(() => Sound.play(hit, .75), 820); }
 function drop({ id, home, back, thrown }) { if (back) { mode = 'open'; Sound.play('disc-out', .3); tidy(700); } if (thrown) { lost.add(id); if (G()?.id === id && G().theme) { Sound.cut(); Sound.play('scratch', .28); } crash(); if (mode === 'disc') mode = 'open'; tidy(900); } if (home) { seat(id); Sound.play('disc-out', .3); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); keep = false; draw(); }, 650); } draw(); }
 /** a click on the disc in the open drawer puts it back in its case */
 function unload(i) { clearTimeout(shutting); deck.disc = ''; Sound.play('disc-out', .5); sel = i; mode = 'open'; draw(); }
