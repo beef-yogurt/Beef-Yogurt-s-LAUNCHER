@@ -20,6 +20,7 @@ jobs:
         run: for id in $(ls packages 2>/dev/null | grep -v '^news$'); do mkdir -p "/tmp/out/$id"; cp -r "packages/$id/." "/tmp/out/$id/"; node tools/pack-for-launcher.mjs "--id=$id" "--folder=/tmp/out/$id" "--version=$(jq -r '.[0].version' "packages/news/$id/news.json")" "--notes=packages/news/$id/news.json"; done
       - run: npm ci --ignore-scripts # the donate popup draws its code with qrcode-generator
       - run: node tools/build-web.mjs site $(for id in $(ls /tmp/out 2>/dev/null); do echo "$id=/tmp/out/$id"; done)
+        env: { GITHUB_TOKEN: '${{ github.token }}' } # reads which downloads each project has
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }

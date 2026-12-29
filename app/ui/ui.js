@@ -20,7 +20,7 @@ function row(g) {
   return big(g) + (shelf ? '' : btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Flip case')) /* on the 3D shelf you click a case to open it and drag it to turn it */ + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
 }
 /** every button at the bottom stays in one row: when it gets narrow, first the text moves above, then the letters shrink, then the download and GitHub buttons step aside for the case's own */
-let fitted = ''; const fitBar = () => { const b = $('#base'), t = $('#say'), key = [innerWidth, innerHeight, was, b.textContent, $('#app').hidden, $('#self').hidden].join(); if (key === fitted) return; fitted = key; const items = () => [...b.querySelectorAll('button, label, .copy')].filter(e => e.offsetParent !== null || getComputedStyle(e).position === 'fixed'); for (let n = 0; n < 7; n++) { b.dataset.fit = n; if (new Set(items().map(e => Math.round(e.getBoundingClientRect().bottom))).size < 2 && (n || t.scrollWidth <= t.clientWidth + 1 || !t.offsetWidth)) break; } };
+let fitted = ''; const fitBar = () => { const b = $('#base'), t = $('#say'), key = [innerWidth, innerHeight, was, b.textContent, $('#app').hidden, $('#pad').hidden, $('#self').hidden].join(); if (key === fitted) return; fitted = key; const items = () => [...b.querySelectorAll('button, label, .copy')].filter(e => e.offsetParent !== null || getComputedStyle(e).position === 'fixed'); for (let n = 0; n < 7; n++) { b.dataset.fit = n; if (new Set(items().map(e => Math.round(e.getBoundingClientRect().bottom))).size < 2 && (n || t.scrollWidth <= t.clientWidth + 1 || !t.offsetWidth)) break; } };
 /** the line at the bottom: a problem first, then whatever is going on */
 function status() {
   const bad = S.games.find(g => g.error && !g.job); if (bad) return `${bad.name}: ${bad.error}`;
@@ -50,6 +50,14 @@ function draw() {
 /** cases sliding past each other */
 let slid = 0, sleeve = 0; const shuffle = () => { const t = performance.now(); if (t - slid < 80) return; slid = t; sleeve = (sleeve + 1 + (Math.random() * 2 | 0)) % 3; Sound.play('shuffle-' + (sleeve + 1), .28 + Math.random() * .05); };
 const page = repo => open('https://github.com/' + repo, '_blank', 'noopener');
+/** Direct download: the project in front, or the whole launcher, in the kind of file this device can open */
+const KINDS = { '.apk': 'Android app', '.exe': 'Windows installer', '.dmg': 'Mac app', '.AppImage': 'Linux app', '.zip': 'zip file' };
+function fetchIt(os = launcher.os) {
+  const g = G(), own = g ? launcher.file(g, os) : [], all = launcher.file(null, os), end = u => (u.match(/\.\w+$/) || [''])[0], one = (u, name, chip) => `<button value="${esc(u)}"><b>${esc(name)}</b><small>${esc([KINDS[end(u)] + ' (' + end(u) + ')', chip].filter(Boolean).join(', '))}</small></button>`;
+  const none = !g || own.length ? '' : `<p>${g.state === 'soon' ? `${esc(g.name)} isn't out yet.` : `${esc(g.name)} has no ${os} download of its own. It runs in the launcher.`}</p>`;
+  ask('Download for ' + os, none + `<div class="gets">${own.map(([u, chip]) => one(u, g.name, chip)).join('')}${all.map(([u]) => one(u, 'The launcher, with everything')).join('')}</div>`, `<label>Another device <select>${['Windows', 'Mac', 'Linux', 'Android'].map(o => `<option${o === os ? ' selected' : ''}>${o}</option>`).join('')}</select></label>`, u => /^https:/.test(u) && launcher.fetch(u), 'dl');
+  box.querySelector('select').onchange = e => { const v = e.target.value; box.onclose = null; box.close('no'); fetchIt(v); };
+}
 const tip = t => { $('#tip').textContent = t; };
 /** the shelf in the order this person likes. A new game takes the place the list gives it, next to its neighbour */
 function arrange(games) {
@@ -130,7 +138,7 @@ async function enter(g, sure) {
     document.documentElement.classList.add('dive'); /* the chain, the logo and the tabs lie on top of the room: they go before the camera flies in */ shelf.enter([{ at: .1, f: () => Sound.play('load', .8) }, { at: .4, f: () => Rain.start(g.name, 'Loading') }, { at: 3.6, f: deep }]); await inside; await Promise.race([ready, wait(9000)]); if (window.__trip) window.__trip.push(performance.now() - t0); await launcher.do('show', id); await wait(500);
   } finally { if (WEB) await wait(4000); Sound.hush(); going = false; mode = 'shelf'; Rain.stop(); shelf?.reset(); document.documentElement.classList.remove('dive'); draw(); }
 }
-function ask(title, body, buttons, then, cls = '') { box.className = cls; box.querySelector('h2').textContent = title; box.querySelector('.body').innerHTML = body; box.querySelector('.row').innerHTML = buttons; box.returnValue = 'no'; box.onclose = () => { if (box.returnValue !== 'no') then?.(box.returnValue); }; box.showModal(); box.querySelector('.body').scrollTop = 0; box.querySelector('.row button').focus(); }
+function ask(title, body, buttons, then, cls = '') { box.className = cls; box.querySelector('h2').textContent = title; box.querySelector('.body').innerHTML = body; box.querySelector('.row').innerHTML = buttons; box.returnValue = 'no'; box.onclose = () => { if (box.returnValue !== 'no') then?.(box.returnValue); }; box.showModal(); box.querySelector('.body').scrollTop = 0; (box.querySelector('.row button') || box.querySelector('.body button'))?.focus(); }
 
 /** what changed, with pictures, and the choice to update when there is something newer */
 const onDay = d => /^\d{4}-\d\d-\d\d$/.test(d || '') ? new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
@@ -194,7 +202,7 @@ const give = $('#give'); if (give) {
 }
 document.addEventListener('click', e => {
   if (e.target.closest('#give, #brand')) return; const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.tab) return toTab(b.dataset.tab); if (b.dataset.win) return launcher.win(b.dataset.win); if (b.closest('dialog')) return box.close(b.value || 'no'); if (b.id === 'self') return launcher.do('restart'); if (b.id === 'app') return launcher.app(); if (b.id === 'hub') return page(document.body.dataset.repo);
+  if (b.dataset.tab) return toTab(b.dataset.tab); if (b.dataset.win) return launcher.win(b.dataset.win); if (b.closest('dialog')) return box.close(b.value || 'no'); if (b.id === 'self') return launcher.do('restart'); if (b.id === 'app') return fetchIt(); if (b.id === 'hub') return page(document.body.dataset.repo);
   const g = G(), a = b.dataset.act; if (!g || !a) return; if (a === 'fwd') return book.turn(1); if (a === 'back') return book.turn(-1); if (a === 'shut') return book.shut();
   if (a === 'open') return go('open'); if (a === 'close') return go('shelf'); if (a === 'take') return go('disc'); if (a === 'putback') return go('open'); if (a === 'read') return book.open(facing(g)); if (a === 'other') return flipDisc(); if (a === 'turn') { turned = !turned; return draw(); }
   if (a === 'news') return news(g); if (a === 'github') return page(g.github);
@@ -210,6 +218,7 @@ document.addEventListener('keydown', e => {
   if (mode === 'shelf' && k.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey) { turned = !turned; return draw(); }
   if (k === 'Escape') { if (mode === 'disc') go('open'); else if (mode === 'open') go('shelf'); return; } if (mode === 'shelf' && (k === 'ArrowRight' || k === 'ArrowLeft')) { pick(sel + (k === 'ArrowRight' ? 1 : -1)); return e.preventDefault(); } if (k === 'Enter' && document.activeElement === $('#stage')) mode === 'shelf' ? go('open') : mode === 'open' && G().state !== 'soon' && !lost.has(G().id) && deck.disc !== G().id ? go('disc') : mode === 'disc' ? (pull(G().id), setTimeout(() => drop({ id: G().id, home: true }), 900)) : go('shelf');
 });
+if (shelf?.tilt) Tilt((x, y) => { if (!box.open && !give?.open && !going) shelf.tilt(x, y); });
 if (WEB && launcher.os) { $('#app').hidden = false; $('#app').textContent = 'Direct download'; $('#app').title = `${document.body.dataset.title} for ${launcher.os}`; }
 $('#snd').checked = Sound.on; $('#snd').addEventListener('change', e => { Sound.set(e.target.checked); if (!Sound.on) Voice.stop(); draw(); });
 $('#auto').addEventListener('change', e => launcher.do('auto', e.target.checked));
