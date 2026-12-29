@@ -10,6 +10,7 @@
    "art": "break-cover.jpg",
    "logo": "cb-logo.png", "line": "cover-break-line.png",
    "type": "condensed",
+   "paper": "field",
    "color": "#16414f",
    "from": "https://break-cover-production.up.railway.app",
    "disc": "bc-disc.jpg",
@@ -238,6 +239,7 @@
    "made": "December 25, 2026",
    "art": "trigger-line.jpg",
    "type": "stencil",
+   "paper": "arcade",
    "color": "#c9521f",
    "disc": "tl-disc.jpg",
    "back": {
@@ -455,6 +457,7 @@
    "theme": "tt-theme.mp3",
    "logo": "tt-logo-4.png", "line": "two-tap-line.png",
    "type": "condensed",
+   "paper": "poster",
    "color": "#c07a12",
    "back": {
     "title": "Drop in. Loot up. Outlast 99 others.",
@@ -519,6 +522,7 @@
    "disc": "tt-disc-royale.jpg",
    "second": {
     "name": "Survive",
+    "paper": "notebook",
     "color": "#2f6f96", "art": "tt-book-survive.jpg", "disc": "tt-disc-survive.jpg",
     "theme": "tt-survive-theme.mp3",
     "manual": [
@@ -573,6 +577,7 @@
      "logo": "zm-logo-2.png",
      "line": "zm-line-2.png",
      "type": "condensed",
+     "paper": "flightlog",
      "color": "#24487a",
      "back": {
       "title": "One plane. One credit card.",
@@ -656,14 +661,15 @@
     },
     {
     "id": "fair-line",
-    "voice": "lady",
-    "take": 6,
+    "voice": "bright",
+    "take": 7,
     "dates": {"2.7.0": "2026-12-29", "2.6.0": "2026-12-29","2.5.0": "2026-12-29","2.4.0": "2026-12-29", "2.3.0": "2026-12-28", "2.2.1": "2026-12-28", "2.2.0": "2026-12-28", "2.1.0": "2026-12-28", "2.0.0": "2026-12-28", "1.0.0": "2026-12-28"},
     "name": "Fair Line",
    "made": "December 27, 2026",
     "art": "fair-line.jpg",
     "logo": "fl-logo.png", "line": "fair-line-line.png",
     "type": "condensed",
+    "paper": "scorecard",
     "color": "#174632",
     "from": "https://beef-yogurt.github.io/Fair-Line",
     "disc": "fl-disc.jpg",
@@ -703,6 +709,7 @@
    "art": "bch3-cover.jpg",
    "logo": "bch-logo.png", "line": "battle-chess-line.png",
    "type": "condensed",
+   "paper": "oldbook",
    "color": "#5a1a22",
    "disc": "bch3-disc.jpg",
    "back": {
@@ -979,6 +986,7 @@
    "made": "December 25, 2026",
    "art": "civic.jpg",
    "type": "condensed",
+   "paper": "graph",
    "color": "#b9460f",
    "windowed": true,
    "from": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/download/civic",
@@ -1073,6 +1081,7 @@
    "made": "December 13, 2026",
    "art": "streamsim.jpg",
    "type": "",
+   "paper": "chat",
    "color": "#4a1d96",
    "windowed": true,
    "from": "https://github.com/beef-yogurt/Beef-Yogurt-s-LAUNCHER/releases/download/streamsim",

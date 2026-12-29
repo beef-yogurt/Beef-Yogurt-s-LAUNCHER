@@ -147,7 +147,8 @@ dialog .row button { height: 46px; min-width: 120px; }
 .night :is(#tabs, #row, footer, .row, dialog, .bar) button:active:not(:disabled) { border-color: #08060c #4b4454 #4b4454 #08060c; }
 /* two light greens that are hard to see on the gray: a slight shadow by day */
 :root:not(.night) #links a:is([href*="spotify"], [href*="deviantart"]) svg { filter: drop-shadow(1px 1px 0 #0009) drop-shadow(0 0 .5px #0008); }
-:is(#chain, #brand, #tabs, #tip) { transition: opacity .15s; } .dive :is(#chain, #brand, #tabs, #tip) { opacity: 0; }
+:is(#chain, #brand, #tabs) { transition: transform .5s cubic-bezier(.45, 0, .25, 1), opacity .15s, filter .35s; } #tip { transition: opacity .15s; } .dive #tip { opacity: 0; }
+.dive :is(#chain, #brand, #tabs) { transform: translateY(calc(-100% - 60px)); transition-timing-function: cubic-bezier(.5, 0, .85, .6); } .dive #cord { pointer-events: none; } /* up and away, under the border with the title. Afterwards they come back down */
 /* on the back of a manual only the code itself is a link */
 .page.l.front { cursor: default; } .qr { pointer-events: none; } .qr img { pointer-events: auto; cursor: pointer; }
 .near :is(#chain, #brand, #tabs, #tip) { opacity: 0; pointer-events: none; } .near #cord { pointer-events: none; }

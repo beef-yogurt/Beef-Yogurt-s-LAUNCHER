@@ -3,6 +3,7 @@ const Cord = onPull => {
   const c = document.getElementById('chain'), b = document.getElementById('cord'), g = c.getContext('2d'), N = 15, calm = matchMedia('(prefers-reduced-motion: reduce)');
   let P = [], W = 0, H = 0, ax = 0, ay = 0, len = 0, give = 0, dx = 0, dy = 1, hold = null, fired = false, run = false, last = 0, rest = 0, bead = null;
   function layout() {
+    if (document.documentElement.classList.contains('dive')) return; // the tabs are on their way up
     const m = c.parentElement.getBoundingClientRect(), t = document.querySelector('#tabs button:last-child').getBoundingClientRect(), box = c.parentElement, left = m.left + box.clientLeft, top = m.top + box.clientTop; if (!m.width || !t.width) return;
     const small = box.clientWidth < 720 || box.clientHeight < 420, w0 = Math.min(box.clientWidth, 480), x = t.left + t.width / 2 - left - (box.clientWidth - w0), y = t.bottom - top - 5, l = small ? Math.min(78, box.clientHeight * .17) : Math.min(135, box.clientHeight * .23), h = Math.min(box.clientHeight, y + l + 150);
     if (w0 === W && Math.abs(h - H) < 1 && Math.abs(x - ax) < .5 && Math.abs(l - len) < .5) return; W = w0; H = h; const r = Math.min(devicePixelRatio || 1, 2); c.width = W * r; c.height = H * r; c.style.width = W + 'px'; c.style.height = H + 'px'; g.setTransform(r, 0, 0, r, 0, 0); ax = x; ay = y; len = l;

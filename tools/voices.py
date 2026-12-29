@@ -18,6 +18,7 @@ CAST = {
   'craftsman': ({'jm_kumo': 1}, 1.05, 'en-us', 'asetrate=24000*1.13,aresample=24000'),  # a Japanese man in his late twenties, in good English. No pitch tool here (rubberband): it leaves an echo
   'streamer': ({'af_bella': .6, 'af_nova': .4}, 1.2, 'en-us', 'anull'),
   'velvet': ({'af_nicole': .55, 'af_heart': .45}, 1.06, 'en-us', 'bass=g=3:f=180,acompressor=threshold=-22dB:ratio=3:makeup=2'),  # a slow, breathy woman, close to the microphone
+  'bright': ({'bf_emma': .6, 'af_bella': .4}, 1.22, 'en-gb', 'asetrate=24000*1.05,aresample=24000,treble=g=2'),  # a quick, cheerful British woman, Fair Line's, the owner's choice. Its title and last sentence end with an exclamation mark, that keeps it lively
   'lady': ({'af_bella': .3, 'af_kore': .2, 'bf_emma': .35, 'bf_isabella': .15}, 1.12, 'en-gb', 'asetrate=24000*0.92,aresample=24000,bass=g=2:f=170,acompressor=threshold=-22dB:ratio=3:makeup=2'),  # smooth and low, British, a little older: the owner's choice for Fair Line
   'survivor': ({'am_fenrir': .55, 'am_onyx': .45}, 1.13, 'en-us', 'asetrate=24000*0.96,aresample=24000,bass=g=2:f=160'),  # a low, rough man
   'heroine': ({'af_heart': 1}, 1.12, 'en-us', 'anull'),
@@ -34,7 +35,9 @@ years = lambda t: re.sub(r'\b(1[6-9]|20)([1-9]\d)\b(?![,.]\d|%)', r'\1 \2', t)
 KEYS = {'W A S D': 'W, A, S, D', 'Ctrl': 'Control', 'Esc': 'Escape', 'RMB': 'Right mouse button', 'LMB': 'Left mouse button'}
 for j in todo:
   mix, speed, lang, fx = CAST.get(j['voice']) or list(CAST.values())[sum(map(ord, j['id'])) % len(CAST)]; style = sum(k.get_voice_style(v) * w for v, w in mix.items()); parts = []
-  for t in j['text'].split('\n'):
+  lines = j['text'].split('\n')
+  if j['voice'] == 'bright': lines = [re.sub(r'\.$', '!', t) if i in (0, len(lines) - 1) else t for i, t in enumerate(lines)]
+  for t in lines:
     a, sep, b = t.partition(': '); t = KEYS.get(a, a) + (', ' + b if sep else ''); t = k.tokenizer.phonemize(years(t), lang)
     s, rate = k.create(t, voice=style, speed=speed, lang=lang, is_phonemes=True); parts += [s, np.zeros(int(rate * .14), np.float32)]
   with tempfile.NamedTemporaryFile(suffix='.wav') as w:
