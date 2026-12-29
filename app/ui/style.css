@@ -2,14 +2,14 @@
 @font-face { font-family: Condensed; src: url(fonts/barlow-condensed.woff2); font-weight: 700; }
 @font-face { font-family: Condensed; src: url(fonts/barlow-condensed-500.woff2); font-weight: 500; }
 @font-face { font-family: Stencil; src: url(fonts/stencil.woff2); font-weight: 100 900; }
-:root { --face: #c3c3c3; --lit: #fff; --dim: #4a4a4a; --grape: #3b0a78; --pink: #e0479e; --out: var(--lit) var(--dim) var(--dim) var(--lit); --in: var(--dim) var(--lit) var(--lit) var(--dim); }
+:root { --face: #c3c3c3; --lit: #fff; --dim: #4a4a4a; --ink: #000; --page: #fff; --note: #ffffe1; --gold: #ffd23c; --grape: #3b0a78; --pink: #e0479e; --out: var(--lit) var(--dim) var(--dim) var(--lit); --in: var(--dim) var(--lit) var(--lit) var(--dim); }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; } html { background: #1b0638; }
-body { height: 100dvh; background: var(--face); color: #000; font: 500 18px/1.35 Pixel, monospace; user-select: none; font-variant-ligatures: none; border: 3px solid; border-color: var(--out); padding: 4px; display: flex; flex-direction: column; }
-button { font: inherit; color: #000; background: var(--face); border: 3px solid; border-color: var(--out); padding: 0 16px; cursor: default; }
+body { height: 100dvh; background: var(--face); color: var(--ink); font: 500 18px/1.35 Pixel, monospace; user-select: none; font-variant-ligatures: none; border: 3px solid; border-color: var(--out); padding: 4px; display: flex; flex-direction: column; }
+button { font: inherit; color: var(--ink); background: var(--face); border: 3px solid; border-color: var(--out); padding: 0 16px; cursor: default; }
 button:active:not(:disabled) { border-color: var(--in); padding: 2px 14px 0 18px; }
-button:disabled { color: #5c5c5c; text-shadow: 1px 1px 0 #fff; }
-button:focus-visible { outline: 2px dotted #000; outline-offset: -9px; }
+button:disabled { color: #5c5c5c; text-shadow: 1px 1px 0 var(--lit); }
+button:focus-visible { outline: 2px dotted var(--ink); outline-offset: -9px; }
 [hidden] { display: none !important; }
 
 .bar { flex: none; height: 42px; display: flex; align-items: center; gap: 3px; padding: 0 5px 0 9px; color: #fff; background: linear-gradient(to right, var(--grape), var(--pink)); -webkit-app-region: drag; }
@@ -24,17 +24,23 @@ main { position: relative; flex: 1; min-height: 0; margin: 10px 8px 0; border: 3
 #stage { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 #stage[hidden], #flat[hidden] { display: none; } #flat { position: absolute; left: 0; right: 0; top: 7%; height: 86%; max-width: 80%; margin: auto; object-fit: contain; } /* a computer without 3D graphics sees the cover alone */
 #stage:focus-visible { outline: 2px dotted #fff; outline-offset: -8px; }
-#tip { position: absolute; left: 50%; transform: translateX(-50%); top: 10px; width: max-content; max-width: 92%; padding: 3px 12px 5px; background: #ffffe1; border: 2px solid #000; text-align: center; color: #000; pointer-events: none; } #tip:empty { display: none; }
+#tip { position: absolute; left: 50%; transform: translateX(-50%); top: 10px; width: max-content; max-width: 92%; padding: 3px 12px 5px; background: var(--note); border: 2px solid #000; text-align: center; color: var(--ink); pointer-events: none; } #tip:empty { display: none; }
 /* the tabs sit on the header, like folders in a drawer */
-#tabs { position: absolute; right: 12px; top: 10px; display: flex; z-index: 2; } #tabs button { height: 40px; min-width: 76px; padding: 0 14px; } #tabs button + button { margin-left: -2px; } #tabs [aria-pressed=true] { background: #ffd23c; border-color: var(--in); padding: 2px 13px 0 15px; }
+#tabs { position: absolute; right: 12px; top: 10px; display: flex; z-index: 2; } #tabs button { height: 40px; min-width: 76px; padding: 0 14px; } #tabs button + button { margin-left: -2px; } #tabs [aria-pressed=true] { background: var(--gold); border-color: var(--in); padding: 2px 13px 0 15px; }
 /* the player's buttons again, for the keyboard and screen readers: they show only when tabbed to */
 #keys { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; gap: 8px; justify-content: center; } #keys button { height: 46px; } #keys:not(:focus-within) { clip-path: inset(100%); pointer-events: none; }
 #brand { position: absolute; left: 18px; top: 14px; width: clamp(120px, 20%, 230px); z-index: 1; pointer-events: none; } #brand img { display: block; width: 100%; }
 /* the owner's sites, beside the logo */
 #links { display: flex; gap: 4px; margin: 0 6px 0 10px; -webkit-app-region: no-drag; } #links a { width: 30px; height: 30px; display: grid; place-items: center; background: var(--face); border: 2px solid; border-color: var(--out); } #links a:active { border-color: var(--in); } #links a:focus-visible { outline: 2px solid #fff; outline-offset: 1px; } #links svg { width: 18px; height: 18px; font-family: Pixel; } #links:empty { display: none; }
 @media (max-width: 1060px) { #tip { top: auto; bottom: 8px; } }
-.side { position: absolute; top: calc(50% - 38px); width: 46px; height: 76px; padding: 0; display: grid; place-items: center; }
-.side:active:not(:disabled) { padding: 2px 0 0 2px; } .side:disabled { visibility: hidden; } #prev { left: 12px; } #next { right: 12px; }
+/* the light, on a pull chain from the ceiling */
+#cord { position: absolute; z-index: 1; top: 0; left: calc(18px + clamp(120px, 20%, 230px) + 34px); width: 38px; height: 152px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 0; transition: transform .12s; } #cord:active:not(:disabled) { padding: 0; transform: translateY(13px); } #cord:focus-visible { outline: 2px dotted #fff; outline-offset: 0; }
+#cord i { position: absolute; left: 50%; top: -20px; bottom: 34px; width: 6px; margin-left: -3px; background: radial-gradient(circle at 35% 35%, #fff3c4 0 1px, #d9a53a 1.8px 2.6px, #7a5210 3px, #0000 3.2px) 0 0 / 6px 6px; } #cord b { position: absolute; left: 50%; bottom: 0; width: 16px; height: 37px; margin-left: -8px; border-radius: 7px 7px 9px 9px / 14px 14px 7px 7px; background: linear-gradient(90deg, #7a4a12, #f0c060 35%, #c98a28 60%, #6b3f0d); box-shadow: 0 0 0 1px #4a2c08, inset 0 -7px 0 #0003; }
+#cord.swing { animation: swing 1.7s ease-out; } @keyframes swing { 0% { transform: translateY(13px); } 12% { transform: rotate(7deg); } 32% { transform: rotate(-5deg); } 52% { transform: rotate(3deg); } 72% { transform: rotate(-1.5deg); } 100% { transform: none; } } @media (prefers-reduced-motion: reduce) { #cord.swing { animation: none; } }
+/* night mode: dark greys, no white, and the pictures dimmed */
+#sky, #flat, #brand, #pages { transition: filter .35s; }
+.night { --face: #37333d; --lit: #5b5563; --dim: #16141a; --ink: #d9d2c6; --page: #26232b; --note: #3d382c; --gold: #a8801f; --grape: #1c0838; --pink: #6b2450; }
+.night :is(#sky, #flat) { filter: brightness(.22) saturate(.75); } .night #brand { filter: brightness(.62); } .night #pages { filter: brightness(.6) sepia(.25); } .night #links a, .night #give .ways a { background: #8d8794; border-color: #b3adba #45404b #45404b #b3adba; } .night #give .ways a { color: #000; } .night :is(#tabs [aria-pressed=true], #wipe) { color: #140e00; } .night button:disabled { color: #8a8391; } .night dialog .when { color: #a59d92; } .night dialog .body img { filter: brightness(.75); } .night ::-webkit-scrollbar-track { background: #1d1a21; } .night .bar h1, .night .bar h2 { color: #d9d2c6; } .night #cord { filter: brightness(.8); }
 /* the logo opens the ways to give */
 button#brand { padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; } button#brand:hover img { transform: scale(1.03) rotate(-1deg); } button#brand img { transition: transform .15s; } button#brand:focus-visible { outline: 3px solid #fff; }
 #give .ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; margin-top: 14px; } #give .ways:empty { display: none; } #give .ways a { display: flex; align-items: center; justify-content: center; gap: 9px; height: 50px; background: var(--face); border: 3px solid; border-color: var(--out); color: #000; text-decoration: none; font-weight: 700; } #give .ways a:active { border-color: var(--in); } #give .ways a:focus-visible { outline: 2px solid #000; outline-offset: 1px; } #give .ways svg { width: 24px; height: 24px; }
@@ -42,7 +48,7 @@ button#brand { padding: 0; border: 0; background: none; pointer-events: auto; cu
 @media (orientation: landscape) and (max-height: 500px) { #give .code { width: 118px; } }
 @media (max-width: 480px) { #give .ways a { font-size: 15px; gap: 5px; } #give .ln { flex-direction: column; text-align: center; } #give .ln h3 { justify-content: center; } }
 /* right under the disc in your hand. The scene says where that is */
-#wipe { position: absolute; left: var(--dx, 50%); top: var(--dy, 60%); transform: translate(-50%, 0); height: 44px; min-width: 128px; padding: 0 22px 2px; font-size: 22px; font-weight: 700; background: #ffd23c; z-index: 1; box-shadow: 0 4px 0 #0005; } #wipe[hidden] { display: none; } @media (orientation: landscape) and (max-height: 500px) { #wipe { height: 38px; min-width: 100px; font-size: 18px; } }
+#wipe { position: absolute; left: var(--dx, 50%); top: var(--dy, 60%); transform: translate(-50%, 0); height: 44px; min-width: 128px; padding: 0 22px 2px; font-size: 22px; font-weight: 700; background: var(--gold); z-index: 1; box-shadow: 0 4px 0 #0005; } #wipe[hidden] { display: none; } @media (orientation: landscape) and (max-height: 500px) { #wipe { height: 38px; min-width: 100px; font-size: 18px; } }
 /* one thin bar: what you can do on the left, what is going on in the middle, the rest on the right */
 #base { flex: none; display: flex; gap: 6px; margin-top: 6px; align-items: stretch; } #base footer { flex: 1; min-width: 0; } #row { padding: 0; min-height: 0; gap: 4px; } #row:empty { display: none; } #row button { height: 34px; padding: 0 13px; border-width: 2px; font-size: 18px; } #row .go { min-width: 120px; height: 34px; font-size: 20px; border-width: 2px; outline: 0; margin: 0; } #row .end { margin-left: 0; } #row .copy { flex: none; display: flex; align-items: center; gap: 8px; } #row .copy p { margin: 0; gap: 8px; } #row .well { width: 190px; height: 28px; }
 @media (max-width: 900px) { #base { flex-direction: column; gap: 4px; } #base footer { flex: none; } }
@@ -87,10 +93,10 @@ label i { width: 20px; height: 20px; background: #fff; border: 2px solid; border
 label input:checked + i { background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath d='M2 6h2v2h2v2h2V8h2V6h2V4h2v4h-2v2h-2v2H8v2H6v-2H4v-2H2z'/%3E%3C/svg%3E") center no-repeat; }
 label input:focus-visible + i { outline: 2px dotted #000; outline-offset: 2px; }
 
-dialog { z-index: 8; margin: auto; width: min(560px, 88vw); max-height: 84vh; border: 3px solid; border-color: var(--out); padding: 4px; background: var(--face); color: #000; outline: 1px solid #000; }
+dialog { z-index: 8; margin: auto; width: min(560px, 88vw); max-height: 84vh; border: 3px solid; border-color: var(--out); padding: 4px; background: var(--face); color: var(--ink); outline: 1px solid #000; }
 dialog[open] { display: flex; flex-direction: column; }
 dialog::backdrop { background: #0006; }
-dialog .body { overflow-y: auto; margin: 12px 10px; padding: 14px 16px; background: #fff; border: 2px solid; border-color: var(--in); }
+dialog .body { overflow-y: auto; margin: 12px 10px; padding: 14px 16px; background: var(--page); border: 2px solid; border-color: var(--in); }
 dialog .body p + p { margin-top: 10px; }
 dialog.wide { width: min(820px, 92vw); } dialog h3 { font-size: 21px; margin-bottom: 8px; } dialog .plan { margin: 0 0 14px; padding: 8px 12px; border: 2px solid; border-color: var(--in); } dialog .when { margin: -4px 0 10px; color: #4a4a4a; } dialog hr { border: 0; border-top: 2px solid #c3c3c3; margin: 18px 0 14px; }
 .clips { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin: 10px 0; } .clips figure { margin: 0; } .clips img { display: block; width: 100%; border: 2px solid; border-color: var(--in); } .clips figcaption { font-size: 16px; margin-top: 4px; }
@@ -102,7 +108,7 @@ dialog .row button { height: 46px; min-width: 120px; }
 @media (max-width: 350px) { header.bar h1 { font-size: 0; } }
 /* phones and small windows */
 @media (max-width: 720px) {
-  body { font-size: 16px; border-width: 2px; padding: 2px; } .bar h1 { font-size: 18px; } main { margin: 6px 4px 0; } #tip { font-size: 15px; top: auto; bottom: 14px; } #tabs { right: 8px; top: 8px; } #tabs button { min-width: 0; padding-inline: 9px; font-size: 16px; } #brand { width: 150px; left: 10px; top: 10px; } .bar { padding-inline: 6px 3px; } #links { gap: 3px; margin: 0 0 0 6px; } #links a { width: 27px; height: 27px; } #links svg { width: 16px; height: 16px; } header.bar h1 { font-size: 15px; line-height: 1.1; white-space: normal; max-height: 34px; } header.bar img { margin-right: 4px; }
+  body { font-size: 16px; border-width: 2px; padding: 2px; } .bar h1 { font-size: 18px; } main { margin: 6px 4px 0; } #tip { font-size: 15px; top: auto; bottom: 14px; } #tabs { right: 8px; top: 8px; } #tabs button { min-width: 0; padding-inline: 9px; font-size: 16px; } #brand { width: 150px; left: 10px; top: 10px; } .bar { padding-inline: 6px 3px; } #links { gap: 3px; margin: 0 0 0 6px; } #links a { width: 27px; height: 27px; } #links svg { width: 16px; height: 16px; } header.bar h1 { font-size: 15px; line-height: 1.1; white-space: normal; max-height: 34px; } header.bar img { margin-right: 4px; } #cord { left: 162px; height: 104px; width: 32px; }
   #base { margin-top: 4px; } #row { flex-wrap: wrap; } #row button { height: 40px; flex: 1 1 auto; padding: 0 6px; font-size: 16px; } #row .go { flex: 1 1 100%; } footer { font-size: 15px; flex-wrap: wrap; } footer span { flex: 1 1 100%; } footer span.idle { display: none; } footer button, footer label { flex: 1 1 auto; justify-content: center; }
   #book { --ph: min(100dvh - 170px, (100vw - 26px) / .71); inset: 45px 3px 3px; } #book .row { flex-wrap: wrap; gap: 7px; } #leaf { order: 3; margin: auto 0; }
 }
@@ -113,10 +119,10 @@ dialog .row button { height: 46px; min-width: 120px; }
 @media (orientation: landscape) and (max-height: 500px) {
   :root { --sl: max(10px, env(safe-area-inset-left)); --sr: max(10px, env(safe-area-inset-right)); --sb: max(8px, env(safe-area-inset-bottom)); }
   body { font-size: 15px; border: 0; padding: 0; } header.bar { display: contents; } header.bar > :not(#links) { display: none; } main { position: fixed; inset: 0; margin: 0; border: 0; }
-  #brand { width: 112px; left: var(--sl); top: 8px; } #links { position: fixed; z-index: 1; margin: 0; left: var(--sl); top: 70px; gap: 3px; } #links a { width: 29px; height: 29px; } #links svg { width: 17px; height: 17px; }
+  #brand { width: 112px; left: var(--sl); top: 8px; } #cord { left: calc(var(--sl) + 118px); height: 66px; } #cord b { height: 26px; } #cord i { bottom: 24px; } #links { position: fixed; z-index: 1; margin: 0; left: var(--sl); top: 70px; gap: 3px; } #links a { width: 29px; height: 29px; } #links svg { width: 17px; height: 17px; }
   #tabs { right: var(--sr); top: 8px; } #tabs button { height: 36px; min-width: 0; padding: 0 9px; font-size: 15px; } #tabs [aria-pressed=true] { padding: 2px 8px 0 10px; }
   #tip { font-size: 14px; top: 8px; bottom: auto; max-width: calc(100vw - 470px); min-width: 170px; padding: 2px 9px 4px; }
-  .side { width: 42px; height: 58px; top: calc(50% - 40px); } #prev { left: calc(var(--sl) + 132px); } #next { right: var(--sr); }
+  
   #row { position: fixed; z-index: 2; left: var(--sl); bottom: var(--sb); width: auto; max-width: 27vw; min-height: 0; padding: 0; gap: 5px; flex-wrap: wrap; } #row button { height: 38px; flex: none; margin: 0; padding: 0 10px; font-size: 15px; } #row .go { height: 40px; min-width: 0; font-size: 18px; flex: none; } #row .copy { flex: 0 0 210px; }
   footer { position: fixed; z-index: 2; right: var(--sr); bottom: var(--sb); width: 128px; margin: 0; padding: 0; gap: 4px; flex-direction: column; align-items: stretch; font-size: 14px; flex-wrap: nowrap; background: none; border: 0; } footer span { display: none; } footer button, footer label { flex: none; white-space: nowrap; height: 32px; min-height: 0; font-size: 13px; padding-inline: 4px; justify-content: center; padding-block: 0; background: var(--face); }
   #book { --ph: min(100dvh - 44px, (100vw - 40px) / 1.44); inset: 0; } #how { bottom: 2px; font-size: 13px; }
