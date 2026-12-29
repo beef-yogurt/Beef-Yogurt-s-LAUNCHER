@@ -24,7 +24,8 @@ function status() {
   const bad = S.games.find(g => g.error && !g.job); if (bad) return `${bad.name}: ${bad.error}`;
   const busy = S.games.find(g => g.job); if (busy) return busy.installed ? `Updating ${busy.name}` : `Installing ${busy.name}, ${mb(busy.job.got)} of ${mb(busy.job.total)}`;
   const run = S.games.find(g => g.running); if (run) return `${run.name} is open`; if (!S.checked) return 'Looking for updates'; if (!S.online) return 'You\'re offline. Installed games still work.';
-  const g = G(), num = /^\d/.test(g?.version) ? ' ' + g.version : '', up = ahead(g); return (WEB && g ? g.state === 'soon' ? `${g.name} is coming soon` : up ? g.name + num : `${g.name}${num} plays right here in your browser` : !g ? 'No games yet' : g.state === 'new' ? `${g.name} is ready to install, ${mb(g.size)}` : g.state === 'soon' ? `${g.name} is coming soon` : g.state === 'update' ? `${g.name} has an update` : `${g.name}${num} is up to date`) + (up ? g.state === 'soon' ? `, planned for ${day(up.date + 'T12:00')}` : `. Next update: ${day(up.date + 'T12:00')}` : '');
+  // the owner wants only this here: the version, and the day of the next update when there is one waiting
+  const g = G(); if (!g) return 'No games yet'; const up = ahead(g), on = up && day(up.date + 'T12:00'); if (g.state === 'soon') return on ? `Coming ${on}` : 'Coming soon'; return [g.version && (/^\d/.test(g.version) ? 'Version ' : 'Updated ') + g.version, on && 'Next update: ' + on].filter(Boolean).join('. ');
 }
 /** the day the next update is planned for, until that day is over: a date that has passed never stays on show */
 const ahead = g => g?.upcoming && new Date(g.upcoming.date + 'T23:59:59') > new Date() ? g.upcoming : null;
