@@ -28,6 +28,7 @@
     ]
    },
    "manual": [
+    {"title": "Stay behind something", "pic": "bc-linden.jpg", "text": ["Most fights are lost by standing in the open. What you learn here is to take cover, and to show only what you have to.", "Lean out just far enough for the shot, then get back. Before you move, know which piece of cover is next."]},
     {
      "title": "Your mission",
      "pic": "bc-dome.jpg",
@@ -277,7 +278,7 @@
       ],
       [
        "When you go down",
-       "The view turns to a red outline of where the shot came from."
+       "You're shown where the shot came from, so you know for next time."
       ]
      ]
     },
@@ -382,7 +383,7 @@
      "title": "Play with friends",
      "text": [
       "Press Friends and open a room. Share the five-letter code or the link, and bots fill the empty places.",
-      "Nobody needs an account, and friends in a browser can join you too."
+      "Nobody needs an account, and friends in a browser can join you too. Two of you can also share one computer with a split screen. Player 2 needs a controller."
      ]
     },
     {
@@ -440,15 +441,16 @@
    "from": "https://trigger-line-production.up.railway.app",
    "play": "https://trigger-line-production.up.railway.app/",
    "tattoo": "tl-tattoo.jpg",
-   "theme": "tl-theme.mp3",
+   "theme": "tl-theme-2.mp3",
    "github": "beef-yogurt/Trigger-Line"
   },
   {
    "id": "two-tap",
-   "voice": "heroine",
+   "voice": "survivor",
    "name": "Two Tap",
    "made": "December 28, 2026",
    "art": "two-tap-4.jpg", "sticker": "coming-soon-sticker.png",
+   "theme": "tt-theme.mp3",
    "logo": "tt-logo-4.png", "line": "two-tap-line.png",
    "type": "condensed",
    "color": "#c07a12",
@@ -468,33 +470,101 @@
    },
    "manual": [
     {
-     "title": "Two games in one",
-     "pic": "tt3-battle-royale.jpg",
-     "text": [
-      "Two Tap is still being made, so there's no disc in the case yet.",
-      "When it's done, you'll pick Battle Royale or Survive on the home screen. They play the same way, and your skins will work in both."
-     ]
-    },
-    {
-     "title": "Battle Royale",
+     "title": "Know where you are",
      "pic": "tt3-chute.jpg",
      "text": [
-      "100 players parachute in from high up. You land with only your fists, so find a gun fast.",
-      "Gas closes in on the map. The last one standing wins."
+      "Good aim helps, but three other things win the match: knowing the map, standing in the right place, and making your supplies last.",
+      "Look at the map before you run. Get to a good spot early, and save your ammo for the fights that matter."
      ]
     },
     {
-     "title": "Survive",
-     "pic": "tt3-survive.jpg",
+     "title": "Drop in",
+     "pic": "tt3-battle-royale.jpg",
      "text": [
-      "This one comes after Battle Royale. Gather, craft and make it through the night."
+      "100 players start high in the sky. Push forward to dive and get down fast. With your parachute open, a fast landing doesn't hurt.",
+      "You land with only your fists, so find a gun first."
+     ]
+    },
+    {
+     "title": "How a match goes",
+     "list": [
+      [
+       "Your hands",
+       "Fists on 1. Guns on 2, 3 and 4."
+      ],
+      [
+       "Getting around",
+       "Quads, jeeps, trucks and police cars."
+      ],
+      [
+       "The gas",
+       "It closes in on the map. Stay ahead of it."
+      ],
+      [
+       "Winning",
+       "Be the last one standing."
+      ]
+     ]
+    },
+    {
+     "title": "Coming soon",
+     "text": [
+      "Two Tap is still being made, so you can't play it yet. The discs are here to show what's coming.",
+      "It's two games in one case. Click the disc to turn to the other one, Survive. Your skins will work in both."
      ]
     }
-   ]
+   ],
+   "sub": "Battle Royale",
+   "disc": "tt3-chute.jpg",
+   "second": {
+    "name": "Survive",
+    "disc": "tt3-survive.jpg",
+    "theme": "tt-survive-theme.mp3",
+    "manual": [
+     {
+      "title": "Make it last",
+      "pic": "tt3-survive.jpg",
+      "text": [
+       "There's no last round here, and nobody wins by rushing. What you learn is to look after what you have and to plan for tomorrow.",
+       "Before you leave a safe place, know what you need and which way you're coming back."
+      ]
+     },
+     {
+      "title": "Stay alive",
+      "text": [
+       "Search for supplies, craft what you can't find, and build up your armor. The game never ends, so everything you save now helps later."
+      ]
+     },
+     {
+      "title": "Raise your flag",
+      "list": [
+       [
+        "Clear it out",
+        "Pick a place on the map and get rid of the zombies inside."
+       ],
+       [
+        "Raise your flag",
+        "It's somewhere in there. Now the place is yours, and safe from zombies."
+       ],
+       [
+        "Hold on to it",
+        "Other players can fight you for it and take it over."
+       ]
+      ]
+     },
+     {
+      "title": "Coming soon",
+      "text": [
+       "Survive comes after Battle Royale. Both play the same way, and your skins will work in both."
+      ]
+     }
+    ]
+   }
   },
   {
     "id": "fair-line",
-    "voice": "commentator",
+    "voice": "velvet",
+    "take": 2,
     "dates": {"2.3.0": "2026-12-28", "2.2.1": "2026-12-28", "2.2.0": "2026-12-28", "2.1.0": "2026-12-28", "2.0.0": "2026-12-28", "1.0.0": "2026-12-28"},
     "name": "Fair Line",
    "made": "December 27, 2026",
@@ -506,6 +576,7 @@
     "disc": "fl-disc.jpg",
     "back": {"title": "One good swing at a time.", "text": "Casual 3D golf. Pull the ball back, let go when the needle crosses the middle, then drive the cart to wherever it landed.", "pics": ["fl6-golfers.jpg", "fl6-card.jpg", "fl6-courses.jpg"], "points": ["48 courses in eight areas", "Win tournaments and buy better clubs", "A cart that drifts and jumps, with other golfers around you", "Two to six players, no accounts"]},
     "manual": [
+     {"title": "Timing and wind", "pic": "fair-line.jpg", "text": ["A good shot comes down to two things: letting go at the right moment, and knowing what the wind will do to the ball.", "Watch the needle, not the ball. Check the wind arrow before every shot, and aim a little into it."]},
      {"title": "Pick your spot", "pic": "fl6-plan.jpg", "text": ["You start above the hole. Drag the target to where the ball should land, and the club changes to suit.", "The colors show where the ball comes down: gold for perfect timing, green for good, red for bad. You also see how far it goes if you pull too little or too much. Press Ready when you like the look of it."]},
      {"title": "Your swing", "pic": "fl6-swing.jpg", "text": ["Pull the ball back until it sits in the ring. It stretches like a rubber band. Let go when the needle crosses the middle. Mistime it and the club tears up the turf.", "Pull past the ring for extra distance, but the needle speeds up. While the ball flies, move the mouse to look around it and turn the wheel to zoom."]},
      {"title": "Controls", "keys": [["Mouse", "Drag to aim, pull the ball to swing"], ["Space", "Swing, three taps"], ["Enter", "Ready, or back to the plan"], ["A and D", "Aim left and right"], ["W and S", "Target farther or nearer"], ["Q and E", "Longer or shorter club"], ["F", "Spin"], ["Shift", "Fine aim, hold"], ["V", "Look around, hold"], ["G", "Take the cart, or leave it"], ["Shift", "Boost, in the cart"], ["Space", "Handbrake, in the cart"], ["Tab", "Scorecard"]], "text": ["You can change every key in Settings."]},
@@ -516,7 +587,7 @@
      {"title": "Hills and sand pits", "pic": "fl5-hills.jpg", "text": ["Round hills stand between the holes. Take one with the boost and you fly. Hit a tree or another cart and you bounce or spin.", "There are dips and big sand pits too. Water up to the hubs is fine. In too deep, and you're put back on dry land."]},
      {"title": "Other golfers", "pic": "fl6-crew.jpg", "text": ["Other groups play the other holes. They walk, swing, putt and drive their own carts, and jump aside if you get too close.", "Now and then a groundskeeper turns up with a small truck to plant flowers or rake a bunker. You can switch them all off in Settings."]},
      {"title": "The scorecard", "pic": "fl6-card.jpg", "list": [["One circle", "Birdie, one under par."], ["Two circles", "Eagle, two under."], ["One square", "Bogey, one over."], ["Two squares", "Two or more over."]], "text": ["Write your name on the name tag on the main menu. A pencil fills in your card after every hole."]},
-     {"title": "The courses", "pic": "fl6-courses.jpg", "list": [["Harvest Woods", "Parks, pines and autumn leaves. Start here."], ["The Highlands", "Castles, a mill and a cove."], ["Garden Coast", "Villas, lavender and a marble quay."], ["Blossom Coast", "Pagodas, bamboo and red maples."], ["Snow Country", "Peaks and northern lights."], ["Palm Coast", "Lagoons, palms and flamingos."], ["The Dry Lands", "Savanna, canyons and a pyramid."], ["The Hollows", "Night golf, pumpkins and an old abbey."]]},
+     {"title": "The courses", "list": [["Harvest Woods", "Parks, pines and autumn leaves. Start here."], ["The Highlands", "Castles, a mill and a cove."], ["Garden Coast", "Villas, lavender and a marble quay."], ["Blossom Coast", "Pagodas, bamboo and red maples."], ["Snow Country", "Peaks and northern lights."], ["Palm Coast", "Lagoons, palms and flamingos."], ["The Dry Lands", "Savanna, canyons and a pyramid."], ["The Hollows", "Night golf, pumpkins and an old abbey."]]},
      {"title": "Tournaments", "pic": "fl3-tour.jpg", "text": ["Play nine holes against 23 other golfers. Finish in the top 10 to win play money.", "The first tour is free. Two finishes in the top 5 open the next one."]},
      {"title": "The pro shop", "pic": "fl6-shop.jpg", "text": ["Spend your winnings on drivers, irons, wedges, putters and balls. There are five of each, from old persimmon to carbon.", "Every card shows what changes: distance, accuracy, spin and guide line. Nothing costs real money."]},
      {"title": "Play with friends", "text": ["Press Play with friends and share your five-letter code or the link. Up to six can play.", "Whoever is farthest from the hole goes next. Everyone gets a ball color and a cart with a bag to match.", "Friends in a browser, on a phone or in the app can all join."]}
@@ -555,6 +626,7 @@
     ]
    },
    "manual": [
+    {"title": "Think ahead", "pic": "bch3-queen.jpg", "text": ["The fights look wild, but nobody wins by luck. What you learn here is strategy: see what the other side wants, and have a plan of your own.", "Before every move, ask yourself two things. What can they take? And what will they do next?"]},
     {
      "title": "How it plays",
      "pic": "bch31-board.jpg",
@@ -638,7 +710,6 @@
     },
     {
      "title": "How they kill",
-     "pic": "bch31-knight.jpg",
      "list": [
       [
        "Pawn",
@@ -718,7 +789,7 @@
      "list": [
       [
        "Campaign",
-       "Sixteen battles and puzzles that unlock an army and three places. Four are bosses, who call for help when they're losing. A battle gets easier each time you lose it."
+       "Sixteen battles and puzzles that unlock an army and three places. Four are bosses. Lose one, and it gets easier."
       ],
       [
        "Puzzle of the day",
@@ -792,7 +863,7 @@
   {
    "id": "civic",
    "voice": "craftsman",
-   "take": 4,
+   "take": 5,
    "pack": {"repo": "beef-yogurt/Civic-EG-Living-Manual", "files": ["*.js", "*.css", "index.html", "LICENSE", "NOTICE.md"]},
    "kind": "tool",
    "dates": {"December 27": "2026-12-27"},
@@ -820,6 +891,7 @@
     ]
    },
    "manual": [
+    {"title": "Get to know your car", "pic": "civic-hero.jpg", "text": ["A car is a lot of simple parts that work together. Once you know what each one does, nothing under the hood is a mystery.", "Look first, then learn the job here, and only then pick up a real wrench."]},
     {
      "title": "Meet the car",
      "pic": "civic-rear.jpg",
@@ -919,6 +991,7 @@
     ]
    },
    "manual": [
+    {"title": "Keep talking", "pic": "streamsim-chat.jpg", "text": ["The hard part of streaming is talking when nobody is there yet. This is a safe place to practice that.", "Say what you're doing and why, read chat out loud, and ask them things. When it feels easy here, go live for real."]},
     {
      "title": "You're live",
      "pic": "streamsim-screen.jpg",

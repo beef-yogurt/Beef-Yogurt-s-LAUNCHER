@@ -13,6 +13,7 @@ The launcher itself is free to use, change and share under the [MIT license](LIC
 | Logo drawing | [opentype.js](https://opentype.js.org) | MIT |
 | Lettering | Pixelify Sans, Barlow Condensed, Big Shoulders Stencil, Saira Condensed (Two Tap's logo); Beef Yogurt's logo is based on Caprasimo | SIL Open Font License |
 | Themes | Written for the projects, played by the FluidR3 GM instruments by Frank Wen | MIT instruments |
+| Battle Royale theme of Two Tap | Made with AI by [Soundza](https://soundza.com) | Soundza license, not covered by the MIT license |
 | Voices in the manuals | Made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
 | Case and disc clicks in this copy | Made with ElevenLabs | Not covered by the MIT license |
 | Tray sounds in this copy | Pixabay, by tohubohu | [Pixabay license](https://pixabay.com/service/license-summary/), not covered by the MIT license |
@@ -20,4 +21,4 @@ The launcher itself is free to use, change and share under the [MIT license](LIC
 | `spit.mp3` in this copy | From the owner | Not covered by the MIT license |
 | `starter/sounds`, `load.mp3`, `press.mp3`, `disc-drop.mp3`, `dishes.mp3`, `wipe.mp3`, `cord-down.mp3`, `cord-up.mp3`, `shuffle-1.mp3` to `shuffle-3.mp3` | Made for the launcher | MIT |
 
-The geode bookends and the night logos are original, drawn by the programs in `tools/looks/`.
+The geode bookends, the night logos and the counter tops are original, drawn by the programs in `tools/looks/`.

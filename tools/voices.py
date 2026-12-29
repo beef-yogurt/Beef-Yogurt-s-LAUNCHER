@@ -2,7 +2,7 @@
 """Records the manuals, each project in its own voice, as art/say-<project>-<code>.mp3. GitHub runs it by itself when games.json changes: only new or changed pages are made, old ones are removed.
 Needs: pip install kokoro-onnx soundfile, ffmpeg, node, and the two files kokoro-v1.0.onnx and voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx/releases (Kokoro, Apache 2.0).
 Usage: python3 tools/voices.py <folder with those two files>"""
-import json, os, subprocess, sys, tempfile
+import json, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); os.chdir(root)
@@ -16,20 +16,24 @@ CAST = {
   'mechanic': ({'am_michael': .7, 'am_adam': .3}, 1.0, 'en-us', 'anull'),
   'craftsman': ({'jm_kumo': 1}, .92, 'en-us', 'asetrate=24000*1.13,aresample=24000'),  # a Japanese man in his late twenties, in good English. No pitch tool here (rubberband): it leaves an echo
   'streamer': ({'af_bella': .6, 'af_nova': .4}, 1.1, 'en-us', 'anull'),
+  'velvet': ({'af_nicole': .55, 'af_heart': .45}, .9, 'en-us', 'bass=g=3:f=180,acompressor=threshold=-22dB:ratio=3:makeup=2'),  # a slow, breathy woman, close to the microphone
+  'survivor': ({'am_fenrir': .55, 'am_onyx': .45}, .97, 'en-us', 'asetrate=24000*0.96,aresample=24000,bass=g=2:f=160'),  # a low, rough man
   'heroine': ({'af_heart': 1}, 1.0, 'en-us', 'anull'),
   'butler': ({'bm_daniel': 1}, .94, 'en-gb', 'anull'),
 }
-js = "const vm=require('vm'),fs=require('fs');const V=vm.runInNewContext(fs.readFileSync('app/ui/voice.js','utf8')+';Voice',{});const {readCatalog}=require('./app/library.cjs');console.log(JSON.stringify(readCatalog(JSON.parse(fs.readFileSync('games.json','utf8'))).flatMap(g=>g.manual.map(p=>({id:g.id,voice:g.voice,file:V.file(g.id,p,g.take),text:V.spoken(p)})))))"
+js = "const vm=require('vm'),fs=require('fs');const V=vm.runInNewContext(fs.readFileSync('app/ui/voice.js','utf8')+';Voice',{});const {readCatalog}=require('./app/library.cjs');console.log(JSON.stringify(readCatalog(JSON.parse(fs.readFileSync('games.json','utf8'))).flatMap(g=>[...g.manual,...(g.second?.manual||[])].map(p=>({id:g.id,voice:g.voice,file:V.file(g.id,p,g.take),text:V.spoken(p)})))))"
 jobs = json.loads(subprocess.check_output(['node', '-e', js])); want = {j['file'] for j in jobs}
 for f in os.listdir('art'):
   if f.startswith('say-') and f not in want: os.remove('art/' + f)
 todo = [j for j in jobs if not os.path.exists('art/' + j['file'])]; print(len(todo), 'pages to record')
 if todo: k = Kokoro(os.path.join(sys.argv[1], 'kokoro-v1.0.onnx'), os.path.join(sys.argv[1], 'voices-v1.0.bin'))
+# a year is said in two halves, nineteen ninety-four. Left alone it came out as nineteen hundred ninety-four
+years = lambda t: re.sub(r'\b(1[6-9]|20)([1-9]\d)\b(?![,.]\d|%)', r'\1 \2', t)
 KEYS = {'W A S D': 'W, A, S, D', 'Ctrl': 'Control', 'Esc': 'Escape', 'RMB': 'Right mouse button', 'LMB': 'Left mouse button'}
 for j in todo:
   mix, speed, lang, fx = CAST.get(j['voice']) or list(CAST.values())[sum(map(ord, j['id'])) % len(CAST)]; style = sum(k.get_voice_style(v) * w for v, w in mix.items()); parts = []
   for t in j['text'].split('\n'):
-    a, sep, b = t.partition(': '); t = KEYS.get(a, a) + (', ' + b if sep else ''); t = k.tokenizer.phonemize(t, lang)
+    a, sep, b = t.partition(': '); t = KEYS.get(a, a) + (', ' + b if sep else ''); t = k.tokenizer.phonemize(years(t), lang)
     s, rate = k.create(t, voice=style, speed=speed, lang=lang, is_phonemes=True); parts += [s, np.zeros(int(rate * .22), np.float32)]
   with tempfile.NamedTemporaryFile(suffix='.wav') as w:
     sf.write(w.name, np.concatenate(parts), rate); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', w.name, '-af', fx + ',loudnorm=I=-17:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '40k', 'art/' + j['file']], check=True)

@@ -6,9 +6,10 @@ const text = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
 
 /** what is printed on the case, the disc and in the manual */
 const DAY = /^\d{4}-\d\d-\d\d$/;
-function extras(g) {
+function extras(g, inner) {
   const art = v => ART.test(v || '') ? v : '', arr = (v, n) => Array.isArray(v) ? v.slice(0, n) : [], two = (v, n, f = x => text(x, 240)) => arr(v, n).filter(Array.isArray).map(q => [text(q[0], 40), f(q[1])]);
   return { color: /^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#3b0a78', logo: art(g.logo), disc: art(g.disc), tattoo: art(g.tattoo), sticker: art(g.sticker), line: art(g.line), github: /^[A-Za-z0-9-]{1,40}\/[A-Za-z0-9._-]{1,100}$/.test(g.github || '') ? g.github : '', voice: text(g.voice, 20), take: Number.isInteger(g.take) && g.take > 0 && g.take < 100 ? g.take : 0, kind: g.kind === 'tool' ? 'tool' : 'game', made: text(g.made, 40), dates: Object.fromEntries(Object.entries(g.dates && typeof g.dates === 'object' ? g.dates : {}).filter(([v, d]) => v.length < 25 && DAY.test(d)).slice(0, 60)), upcoming: g.upcoming && DAY.test(g.upcoming.date || '') ? { date: g.upcoming.date, text: text(g.upcoming.text, 160) } : null, theme: SOUND.test(g.theme || '') ? g.theme : '', back: g.back ? { title: text(g.back.title, 60), text: text(g.back.text, 260), pics: arr(g.back.pics, 3).map(art).filter(Boolean), points: arr(g.back.points, 5).map(p => text(p, 60)) } : null,
+    sub: text(g.sub, 30), /* a second game in the same case, with a disc, a song and a manual of its own */ second: !inner && g.second && typeof g.second === 'object' && g.second.name ? (({ disc, theme, manual }) => ({ name: text(g.second.name, 30), disc, theme, manual }))(extras(g.second, true)) : null,
     manual: arr(g.manual, 30).filter(p => p && typeof p === 'object').map(p => ({ title: text(p.title, 40), pic: art(p.pic), text: arr(p.text, 6).map(t => text(t, 400)), keys: two(p.keys, 14), list: two(p.list, 8), maps: two(p.maps, 6, art) })) };
 }
 /** keeps only what is well formed, so a typo in the list on GitHub can never break the launcher */
