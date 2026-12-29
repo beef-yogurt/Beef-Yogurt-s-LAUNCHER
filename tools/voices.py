@@ -14,7 +14,7 @@ CAST = {
   'commentator': ({'bm_george': .6, 'bm_lewis': .4}, .9, 'en-gb', 'lowpass=f=7500'),  # hushed, at the golf course
   'storyteller': ({'bm_fable': .5, 'bm_lewis': .5}, .86, 'en-gb', 'asetrate=24000*0.9,aresample=24000,' + ROOM),  # deep and slow
   'mechanic': ({'am_michael': .7, 'am_adam': .3}, 1.0, 'en-us', 'anull'),
-  'craftsman': ({'jm_kumo': .65, 'am_puck': .35}, .99, 'en-us', 'asetrate=24000*1.03,aresample=24000,rubberband=pitch=1.12:formant=preserved:pitchq=quality'),  # a Japanese man in his late twenties, in good English
+  'craftsman': ({'jm_kumo': 1}, .92, 'en-us', 'asetrate=24000*1.13,aresample=24000'),  # a Japanese man in his late twenties, in good English. No pitch tool here (rubberband): it leaves an echo
   'streamer': ({'af_bella': .6, 'af_nova': .4}, 1.1, 'en-us', 'anull'),
   'heroine': ({'af_heart': 1}, 1.0, 'en-us', 'anull'),
   'butler': ({'bm_daniel': 1}, .94, 'en-gb', 'anull'),

@@ -165,7 +165,9 @@ const book = (() => {
 
 /** a click on the logo: ways to give the owner something. Only there when brand.json has a "donate" list */
 const give = $('#give'); if (give) {
-  $('#brand').addEventListener('click', () => { if (!going) give.showModal(); });
+  $('#brand').addEventListener('click', () => { if (!going) { give.showModal(); alive(); } });
+  /** the code holds the address, so it never runs out. But a wallet can be switched off: ask it every time, and show the code only while it can take money. No answer means no news, so then it stays */
+  const ln = give.querySelector('.ln'), alive = async () => { if (!ln) return; const [name, host] = ln.dataset.to.split('@'); try { const r = await fetch(`https://${host}/.well-known/lnurlp/${name}`, { signal: AbortSignal.timeout(6000), cache: 'no-store' }), j = await r.json(), ok = r.ok && j.status !== 'ERROR' && j.maxSendable >= Math.max(1, j.minSendable); ln.classList.toggle('off', !ok); } catch { } };
   give.addEventListener('click', async e => {
     if (e.target === give || e.target.closest('[value=no]')) return give.close(); const b = e.target.closest('[data-copy]'); if (!b) return; let ok = false;
     try { await navigator.clipboard.writeText(b.dataset.copy); ok = true; } catch { const r = document.createRange(); r.selectNodeContents(give.querySelector('code')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); ok = document.execCommand('copy'); }
