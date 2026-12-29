@@ -24,4 +24,4 @@ The launcher itself is free to use, change and share under the [MIT license](LIC
 | `spit.mp3` in this copy | From the owner | Not covered by the MIT license |
 | `starter/sounds`, `load.mp3`, `press.mp3`, `disc-drop.mp3`, `dishes.mp3`, `wipe.mp3`, `cord-down.mp3`, `cord-up.mp3`, `shuffle-1.mp3` to `shuffle-3.mp3` | Made for the launcher | MIT |
 
-The geode bookends, the night logos and the counter are original, drawn by the programs in `tools/looks/`.
+The geode bookends, the night logos, the counter and the drawings in the manuals are original, drawn by the programs in `tools/looks/`.

@@ -4,7 +4,7 @@
 
 All my games and tools in one place, as disc cases on a shelf. Open a case, have the manual read to you, pull the disc into the player and press Play. It's free, runs in your browser or as an app, and the whole launcher is open source.
 
-![Looking through the cases, pulling the light chain for night mode, opening a case, putting the disc in the player and pressing Play](docs/play.webp)
+![Looking through the cases, opening one, putting the disc in the player and pressing Play](docs/play.webp)
 
 ### [Play in your browser](https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/)
 
@@ -23,7 +23,7 @@ On a computer, the app downloads the newest version of every project for you. On
 
 ## On the shelf
 
-![Seven cases on a desk in front of purple wallpaper, with a disc player](docs/launcher.jpg)
+![Seven cases on a wooden counter in front of purple wallpaper, with a disc player](docs/launcher.jpg)
 
 | | |
 |---|---|
@@ -45,18 +45,6 @@ On a computer, the app downloads the newest version of every project for you. On
 - **Throw a disc** if you like. It stays on the floor until you refresh.
 
 ![An open manual showing the controls](docs/manual.jpg)
-
-## Clean the disc
-
-Take a disc out and turn it over. It's dirty, so give it a wipe and see what's underneath.
-
-![A cloth wiping the shiny side of a disc, with a picture appearing under it](docs/disc.jpg)
-
-## Turn off the light
-
-Pull the chain under the tabs for night mode. It's easier on the eyes, and the sign lights up.
-
-![The same shelf in the dark, with a glowing pink neon logo](docs/night.jpg)
 
 ## See what's new before you update
 

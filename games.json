@@ -40,7 +40,7 @@
      ]
     },
     {
-     "title": "Moving",
+     "title": "Moving", "pic": "draw-cb-moving.png",
      "keys": [
       [
        "W A S D",
@@ -81,7 +81,7 @@
      ]
     },
     {
-     "title": "Fighting",
+     "title": "Fighting", "pic": "draw-cb-fighting.png",
      "keys": [
       [
        "Left mouse",
@@ -147,7 +147,7 @@
      ]
     },
     {
-     "title": "Four ways to play",
+     "title": "Four ways to play", "pic": "draw-cb-modes.png",
      "list": [
       [
        "Team Deathmatch",
@@ -268,7 +268,7 @@
      ]
     },
     {
-     "title": "Hip or sights",
+     "title": "Hip or sights", "pic": "draw-tl-hip.png",
      "list": [
       [
        "From the hip",
@@ -285,7 +285,7 @@
      ]
     },
     {
-     "title": "Moving",
+     "title": "Moving", "pic": "draw-tl-moving.png",
      "keys": [
       [
        "W A S D",
@@ -313,7 +313,7 @@
      ]
     },
     {
-     "title": "Fighting",
+     "title": "Fighting", "pic": "draw-tl-fighting.png",
      "keys": [
       [
        "Left mouse",
@@ -362,7 +362,7 @@
      ]
     },
     {
-     "title": "Pick a class",
+     "title": "Pick a class", "pic": "draw-tl-class.png",
      "list": [
       [
        "Assault",
@@ -382,14 +382,14 @@
      ]
     },
     {
-     "title": "Play with friends",
+     "title": "Play with friends", "pic": "draw-tl-friends.png",
      "text": [
       "Press Friends and open a room. Share the five-letter code or the link, and bots fill the empty places.",
       "Nobody needs an account, and friends in a browser can join you too. Two of you can also share one computer with a split screen. Player 2 needs a controller."
      ]
     },
     {
-     "title": "Four ways to play",
+     "title": "Four ways to play", "pic": "draw-tl-modes.png",
      "list": [
       [
        "Team Deathmatch",
@@ -489,7 +489,7 @@
      ]
     },
     {
-     "title": "How a match goes",
+     "title": "How a match goes", "pic": "draw-tt-match.png",
      "list": [
       [
        "Your hands",
@@ -510,18 +510,19 @@
      ]
     },
     {
-     "title": "Coming soon",
+     "title": "Coming soon", "pic": "draw-tt-soon.png",
      "text": [
-      "Two Tap is still being made, so you can't play it yet. The discs are here to show what's coming.",
-      "It's two games in one case. Click the disc to turn to the other one, Survive. Your skins will work in both."
+      "Two Tap is still being made, so you can't play it yet. There are no discs in the case until it's done.",
+      "It's two games in one case. Turn the page in the middle for the other one, Survive. Your skins will work in both."
      ]
     }
    ],
    "sub": "Battle Royale",
+    "booklet": { "art": "tt-book-royale.jpg", "color": "#b8322a" },
    "disc": "tt-disc-royale.jpg",
    "second": {
     "name": "Survive",
-    "color": "#2f6f96", "disc": "tt-disc-survive.jpg",
+    "color": "#2f6f96", "art": "tt-book-survive.jpg", "disc": "tt-disc-survive.jpg",
     "theme": "tt-survive-theme.mp3",
     "manual": [
      {
@@ -533,13 +534,13 @@
       ]
      },
      {
-      "title": "Stay alive",
+      "title": "Stay alive", "pic": "draw-tt-alive.png",
       "text": [
        "Search for supplies, craft what you can't find, and build up your armor. The game never ends, so everything you save now helps later."
       ]
      },
      {
-      "title": "Raise your flag",
+      "title": "Raise your flag", "pic": "draw-tt-flag.png",
       "list": [
        [
         "Clear it out",
@@ -556,7 +557,7 @@
       ]
      },
      {
-      "title": "Coming soon",
+      "title": "Coming soon", "pic": "draw-tt-soon-2.png",
       "text": [
        "Survive comes after Battle Royale. Both play the same way, and your skins will work in both."
       ]
@@ -582,8 +583,8 @@
      {"title": "Timing and wind", "pic": "fair-line.jpg", "text": ["A good shot comes down to two things: letting go at the right moment, and knowing what the wind will do to the ball.", "Watch the needle, not the ball. Check the wind arrow before every shot, and aim a little into it."]},
      {"title": "Pick your spot", "pic": "fl7-plan.jpg", "text": ["You start above the hole. Drag the target to where the ball should land, and the club changes to suit.", "The colors show where the ball comes down: gold for perfect timing, green for good, red for bad. You also see how far it goes if you pull too little or too much. Press Ready when you like the look of it."]},
      {"title": "Your swing", "pic": "fl6-swing.jpg", "text": ["Pull the ball back until it sits in the ring. It stretches like a rubber band. Let go when the needle crosses the middle. Mistime it and the club tears up the turf.", "Pull past the ring for extra distance, but the needle speeds up. While the ball flies, move the mouse to look around it and turn the wheel to zoom."]},
-     {"title": "Controls", "keys": [["Mouse", "Drag to aim, pull the ball to swing"], ["Space", "Swing, three taps"], ["Enter", "Ready, or back to the plan"], ["A and D", "Aim left and right"], ["W and S", "Target farther or nearer"], ["Q and E", "Longer or shorter club"], ["F", "Spin"], ["Shift", "Fine aim, hold"], ["V", "Look around, hold"], ["G", "Take the cart, or leave it"], ["Shift", "Boost, in the cart"], ["Space", "Handbrake, in the cart"], ["Tab", "Scorecard"]], "text": ["You can change every key in Settings."]},
-     {"title": "Spin and wind", "list": [["Topspin", "The ball runs on after it lands."], ["Backspin", "It stops quickly, or rolls back."], ["Sidespin", "It curves in the air."], ["Wind", "The arrow shows where it blows. Aim into it."]], "text": ["On easygoing courses the guide line allows for the wind. On the others you judge it."]},
+     {"title": "Controls", "pic": "draw-fl-controls.png", "keys": [["Mouse", "Drag to aim, pull the ball to swing"], ["Space", "Swing, three taps"], ["Enter", "Ready, or back to the plan"], ["A and D", "Aim left and right"], ["W and S", "Target farther or nearer"], ["Q and E", "Longer or shorter club"], ["F", "Spin"], ["Shift", "Fine aim, hold"], ["V", "Look around, hold"], ["G", "Take the cart, or leave it"], ["Shift", "Boost, in the cart"], ["Space", "Handbrake, in the cart"], ["Tab", "Scorecard"]], "text": ["You can change every key in Settings."]},
+     {"title": "Spin and wind", "pic": "draw-fl-spin.png", "list": [["Topspin", "The ball runs on after it lands."], ["Backspin", "It stops quickly, or rolls back."], ["Sidespin", "It curves in the air."], ["Wind", "The arrow shows where it blows. Aim into it."]], "text": ["On easygoing courses the guide line allows for the wind. On the others you judge it."]},
      {"title": "Mind your lie", "pic": "fl3-bunker.jpg", "list": [["Fairway", "A clean hit."], ["Rough", "Takes some distance. The rough iron doesn't mind."], ["Bunker", "Takes half. Use the sand wedge."], ["Water", "One extra stroke, and a drop."]]},
      {"title": "Read the green", "pic": "fl6-putt.jpg", "text": ["Dots on the grid run downhill. A moving trail shows where a perfectly timed putt rolls. Turn it until it glows gold, then pull into the ring. The flag comes out while you putt.", "Too fast and the ball skips over the hole."]},
      {"title": "Take the cart", "pic": "fl5-drift.jpg", "text": ["Drive anywhere between shots. Follow the cart paths to the other courses in the area, or tap the round map to go straight there.", "Hold Boost and the rear wheels get all the power. Flick it sideways with the handbrake and hold the drift."]},
@@ -593,7 +594,7 @@
      {"title": "The courses", "list": [["Harvest Woods", "Parks, pines and autumn leaves. Start here."], ["The Highlands", "Castles, a mill and a cove."], ["Garden Coast", "Villas, lavender and a marble quay."], ["Blossom Coast", "Pagodas, bamboo and red maples."], ["Snow Country", "Peaks and northern lights."], ["Palm Coast", "Lagoons, palms and flamingos."], ["The Dry Lands", "Savanna, canyons and a pyramid."], ["The Hollows", "Night golf, pumpkins and an old abbey."]]},
      {"title": "Tournaments", "pic": "fl3-tour.jpg", "text": ["Play nine holes against 23 other golfers. Finish in the top 10 to win play money.", "The first tour is free. Two finishes in the top 5 open the next one."]},
      {"title": "The pro shop", "pic": "fl6-shop.jpg", "text": ["Spend your winnings on drivers, irons, wedges, putters and balls. There are five of each, from old persimmon to carbon.", "Every card shows what changes: distance, accuracy, spin and guide line. Nothing costs real money."]},
-     {"title": "Play with friends", "text": ["Press Play with friends and share your five-letter code or the link. Up to six can play.", "Whoever is farthest from the hole goes next. Everyone gets a ball color and a cart with a bag to match.", "Friends in a browser, on a phone or in the app can all join."]}
+     {"title": "Play with friends", "pic": "draw-fl-friends.png", "text": ["Press Play with friends and share your five-letter code or the link. Up to six can play.", "Whoever is farthest from the hole goes next. Everyone gets a ball color and a cart with a bag to match.", "Friends in a browser, on a phone or in the app can all join."]}
    ],
     "play": "https://beef-yogurt.github.io/Fair-Line/",
     "tattoo": "fl-tattoo.jpg",
@@ -639,7 +640,7 @@
      ]
     },
     {
-     "title": "Controls",
+     "title": "Controls", "pic": "draw-ch-controls.png",
      "keys": [
       [
        "Drag a piece",
@@ -695,7 +696,7 @@
      ]
     },
     {
-     "title": "Reading the dots",
+     "title": "Reading the dots", "pic": "draw-ch-dots.png",
      "list": [
       [
        "Blue dot",
@@ -752,7 +753,7 @@
      ]
     },
     {
-     "title": "Your opponent",
+     "title": "Your opponent", "pic": "draw-ch-opponents.png",
      "list": [
       [
        "The Commander",
@@ -1013,7 +1014,7 @@
      ]
     },
     {
-     "title": "Pick a source",
+     "title": "Pick a source", "pic": "draw-ss-source.png",
      "list": [
       [
        "Demo scene",
@@ -1045,7 +1046,7 @@
      ]
     },
     {
-     "title": "Set the mood",
+     "title": "Set the mood", "pic": "draw-ss-mood.png",
      "list": [
       [
        "Viewers",
@@ -1070,7 +1071,7 @@
      ]
     },
     {
-     "title": "Make things happen",
+     "title": "Make things happen", "pic": "draw-ss-happen.png",
      "list": [
       [
        "Raid me",
@@ -1091,7 +1092,7 @@
      ]
     },
     {
-     "title": "Practice drills",
+     "title": "Practice drills", "pic": "draw-ss-drills.png",
      "list": [
       [
        "Starting soon",
@@ -1125,7 +1126,7 @@
      ]
     },
     {
-     "title": "Real chat too",
+     "title": "Real chat too", "pic": "draw-ss-chat.png",
      "text": [
       "Connect Twitch, Kick or YouTube and real messages show up next to the simulated ones. The crowd greets real people by name.",
       "It only reads. StreamSim never posts back.",

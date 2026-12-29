@@ -72,10 +72,12 @@ button#brand { padding: 0; border: 0; background: none; pointer-events: auto; cu
 .leaf.over { transform: rotateY(-180deg); }
 #pages.closed { transform: translateX(calc(var(--pw) / -2)); } #pages.ended { transform: translateX(calc(var(--pw) / 2)); } #pages { transition: transform .6s cubic-bezier(.45,.05,.3,1); }
 .page { position: absolute; inset: 0; backface-visibility: hidden; background: #f4f1e8; color: #17141c; overflow: hidden; padding: calc(var(--ph) * .05) calc(var(--ph) * .048) calc(var(--ph) * .07); font: 500 calc(var(--ph) * .0305 * var(--fs, 1))/1.33 Condensed, sans-serif; cursor: pointer; }
-.page.r { box-shadow: inset 14px 0 18px -14px #0007; } .page.l { transform: rotateY(180deg); box-shadow: inset -14px 0 18px -14px #0007; }
+.page.r { } .page.l { transform: rotateY(180deg); }
 .page h3 { font: 700 calc(var(--ph) * .068)/1 Condensed, sans-serif; margin-bottom: calc(var(--ph) * .026); padding-bottom: calc(var(--ph) * .014); border-bottom: calc(var(--ph) * .009) solid var(--c); }
 .page img.pic { display: block; width: 100%; height: calc(var(--ph) * .3 * var(--pic, 1)); object-fit: cover; margin-bottom: calc(var(--ph) * .028); }
-.page.full { padding: 0; } .page.full img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page img.draw { width: 100%; height: calc(var(--ph) * .2 * var(--pic, 1)); object-fit: contain; }
+.page.full { padding: calc(var(--ph) * .075) calc(var(--ph) * .062) calc(var(--ph) * .085); } .page.full img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page::after { content: ''; position: absolute; inset: 0; pointer-events: none; } .page.r::after { background: linear-gradient(90deg, #0007, #0003 2.5%, #0001 7%, #0000 14%); } .page.l::after { background: linear-gradient(270deg, #0007, #0003 2.5%, #0001 7%, #0000 14%); } /* the shade where the paper goes down into the spine lies over the pictures too */
 .page p + p { margin-top: .7em; } .page dl { display: grid; gap: .52em; } .page dl + p { margin-top: 1em; } .page dt { font-weight: 700; } .page dl.keys { grid-template-columns: minmax(27%, auto) 1fr; column-gap: .9em; }
 .page dl.keys dt { background: #17141c; color: #fff; padding: 0 .5em; text-align: center; align-self: start; white-space: nowrap; }
 .page .maps { display: grid; gap: calc(var(--ph) * .012); grid-template-columns: 1fr; } .page figure { position: relative; margin: 0; } .page .maps img { display: block; width: 100%; height: calc(var(--ph) * var(--mh)); object-fit: cover; } .page figcaption { position: absolute; left: 0; bottom: 0; background: var(--c); color: #fff; font-weight: 700; padding: 0 .6em; }
@@ -146,3 +148,5 @@ dialog .row button { height: 46px; min-width: 120px; }
 /* two light greens that are hard to see on the gray: a slight shadow by day */
 :root:not(.night) #links a:is([href*="spotify"], [href*="deviantart"]) svg { filter: drop-shadow(1px 1px 0 #0009) drop-shadow(0 0 .5px #0008); }
 :is(#chain, #brand, #tabs, #tip) { transition: opacity .15s; } .dive :is(#chain, #brand, #tabs, #tip) { opacity: 0; }
+/* on the back of a manual only the code itself is a link */
+.page.l.front { cursor: default; } .qr { pointer-events: none; } .qr img { pointer-events: auto; cursor: pointer; }
