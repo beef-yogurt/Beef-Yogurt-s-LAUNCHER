@@ -693,7 +693,7 @@
    },
   {
    "id": "battle-chess",
-   "upcoming": {"date": "2027-01-01", "text": "Version 3.5 for Windows, Mac, Linux and Android. The browser already has it."},
+   "upcoming": {"date": "2027-01-01", "text": "Version 3.6 for Windows, Mac, Linux and Android. The browser already has it."},
    "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/battle-chess",
    "voice": "storyteller",
    "take": 6,
@@ -715,7 +715,7 @@
     "points": [
      "Twelve armies, eighteen places to play",
      "Join codes to play a friend",
-     "A tournament with four cups to win",
+     "Tournaments against champions or your friends",
      "Sixteen campaign battles, four bosses"
     ]
    },
@@ -830,7 +830,7 @@
       ]
      ],
      "text": [
-      "Every piece has three finishers and takes turns. Tap during a fight to speed it up."
+      "Every piece has three finishers and takes turns. Vikings, Samurai, Pirates and War Machines know two more that belong to them alone. Tap during a fight to speed it up."
      ]
     },
     {
@@ -880,7 +880,7 @@
      "pic": "bch35-cup.jpg", "look": "foot",
      "text": [
       "Four cups: Bronze, Silver, Gold and Crown. Beat four champions in a row and the cup is yours. Win one to open the next.",
-      "You may lose once. Lose twice and the cup starts over, but everyone goes a little easier on you. You fight with your own army."
+      "You may lose once. Lose twice and the cup starts over, but everyone goes a little easier on you. You fight with your own army.", "Or play one with friends: up to eight of you join with a single code. Computer champions take the empty seats."
      ]
     },
     {
@@ -896,7 +896,7 @@
       ],
       [
        "Trophies",
-       "28 of them. They unlock colors, and the Golden Court at ten."
+       "30 of them. They unlock colors, and the Golden Court at ten."
       ],
       [
        "Chess960",
@@ -954,6 +954,7 @@
    "theme": "bch-theme.mp3",
    "github": "beef-yogurt/Battle-Chess",
    "dates": {
+    "3.6.0": "2026-12-29",
     "3.5.0": "2026-12-29",
     "3.4.0": "2026-12-29",
     "3.3.1": "2026-12-28",
