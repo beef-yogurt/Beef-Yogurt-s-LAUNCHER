@@ -447,17 +447,17 @@
    "voice": "heroine",
    "name": "Two Tap",
    "made": "December 28, 2026",
-   "art": "two-tap-soon-2.jpg",
-   "logo": "tt-logo.png",
+   "art": "two-tap-soon-3.jpg",
+   "logo": "tt-logo-3.png",
    "type": "condensed",
    "color": "#c07a12",
    "back": {
     "title": "Drop in. Loot up. Outlast 99 others.",
     "text": "Two games on one disc. Battle Royale comes first, and Survive follows. Both are still being made.",
     "pics": [
-     "tt-battle-royale.jpg",
-     "tt-chute.jpg",
-     "tt-survive.jpg"
+     "tt3-battle-royale.jpg",
+     "tt3-chute.jpg",
+     "tt3-survive.jpg"
     ],
     "points": [
      "Parachute in with nothing but your fists",
@@ -468,7 +468,7 @@
    "manual": [
     {
      "title": "Two games in one",
-     "pic": "tt-battle-royale.jpg",
+     "pic": "tt3-battle-royale.jpg",
      "text": [
       "Two Tap is still being made, so there's no disc in the case yet.",
       "When it's done, you'll pick Battle Royale or Survive on the home screen. They play the same way, and your skins will work in both."
@@ -476,7 +476,7 @@
     },
     {
      "title": "Battle Royale",
-     "pic": "tt-chute.jpg",
+     "pic": "tt3-chute.jpg",
      "text": [
       "100 players parachute in from high up. You land with only your fists, so find a gun fast.",
       "Gas closes in on the map. The last one standing wins."
@@ -484,7 +484,7 @@
     },
     {
      "title": "Survive",
-     "pic": "tt-survive.jpg",
+     "pic": "tt3-survive.jpg",
      "text": [
       "This one comes after Battle Royale. Gather, craft and make it through the night."
      ]
