@@ -871,6 +871,7 @@
   },
   {
    "id": "civic",
+    "line": "civic-line.png",
    "voice": "craftsman",
    "take": 6,
    "pack": {"repo": "beef-yogurt/Civic-EG-Living-Manual", "files": ["*.js", "*.css", "index.html", "LICENSE", "NOTICE.md"]},
@@ -972,6 +973,7 @@
   },
   {
    "id": "streamsim",
+    "line": "streamsim-line.png",
    "voice": "streamer",
     "take": 1,
    "pack": {"repo": "beef-yogurt/StreamSim", "files": ["server.js", "public", "plugins", "LICENSE", "README.md", "CHANGELOG.md"], "serve": "server.js"},
