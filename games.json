@@ -33,7 +33,8 @@
      "pic": "bc-dome.jpg",
      "text": [
       "Two squads of eight fight over the same ground. Nobody lasts long in the open, so move from cover to cover and push together.",
-      "Bots fill every empty place, so you always have a full squad."
+      "Bots fill every empty place, so you always have a full squad.",
+      "New here? Play First mission from the menu. A narrator takes you through everything in about four minutes."
      ]
     },
     {
@@ -118,11 +119,11 @@
       ],
       [
        "T",
-       "Strike"
+       "Melee. From behind, one hit is enough"
       ]
      ],
      "text": [
-      "You can change every key under Controls."
+      "You can change every key in Settings, under Controls."
      ]
     },
     {
