@@ -44,7 +44,7 @@ function draw() {
   shelf?.set({ sel, turned, deck: { ...deck }, is: Object.fromEntries(S.all.map(g => [g.id, { job: !!g.job, empty: g.state === 'soon' || lost.has(g.id), clean: washed.has(g.id) }])), /* a game that isn't out has an empty case */ mode });
 }
 /** cases sliding past each other */
-let slid = 0, sleeve = 0; const shuffle = () => { const t = performance.now(); if (t - slid < 80) return; slid = t; sleeve = (sleeve + 1 + (Math.random() * 2 | 0)) % 3; Sound.play('shuffle-' + (sleeve + 1), .2 + Math.random() * .06); };
+let slid = 0, sleeve = 0; const shuffle = () => { const t = performance.now(); if (t - slid < 80) return; slid = t; sleeve = (sleeve + 1 + (Math.random() * 2 | 0)) % 3; Sound.play('shuffle-' + (sleeve + 1), .28 + Math.random() * .05); };
 const page = repo => open('https://github.com/' + repo, '_blank', 'noopener');
 const tip = t => { $('#tip').textContent = t; };
 /** the shelf in the order this person likes. A new game takes the place the list gives it, next to its neighbour */
@@ -201,7 +201,7 @@ $('#auto').addEventListener('change', e => launcher.do('auto', e.target.checked)
 /** the light, on a pull chain. Night mode is remembered, like the sound switch */
 function light(night) { document.documentElement.classList.toggle('night', night); $('#cord').setAttribute('aria-pressed', night); shelf?.set({ night }); }
 { let dark = false; try { dark = localStorage.getItem('night') === 'on'; } catch { } light(dark);
-  $('#cord').addEventListener('click', () => { dark = !dark; try { localStorage.setItem('night', dark ? 'on' : 'off'); } catch { } Sound.play('cord', .5); $('#cord').classList.remove('swing'); void $('#cord').offsetWidth; $('#cord').classList.add('swing'); setTimeout(() => light(dark), 90); }); }
+Cord(way => { Sound.play('cord-' + way, way === 'down' ? .6 : .35); if (way === 'down') { dark = !dark; try { localStorage.setItem('night', dark ? 'on' : 'off'); } catch { } light(dark); } }); }
 /** the wall behind the shelf: Beef Yogurt's stripes, running into his purple damask wallpaper */
 const damask = new Image(); damask.onload = () => sky(); damask.src = 'damask.png';
 function sky() {
