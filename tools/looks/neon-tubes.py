@@ -1,4 +1,4 @@
-# The owner's original logo made of real neon tubes: one yellow tube round the outside and one tube along the edge of each of its three purples. Run from the repository's folder. Writes p, q, r
+# The owner's original logo made of real neon tubes: one yellow tube round the outside and one tube along the edge of each of its three purples. Run from the repository's folder.
 import re,subprocess,numpy as np
 from PIL import Image
 from scipy.ndimage import distance_transform_edt,gaussian_filter,label
@@ -19,7 +19,7 @@ F,M,B=smooth(front,5),smooth(mid,5),smooth(back,5); GAP=50
 tubes=[(line(smooth(outer,7)),'yellow'),(line(B,(out(F)>GAP)&(out(M)>GAP),260),'blue'),(line(M,out(F)>GAP,260),'violet'),(line(F),'pink')]
 #            glass at its edge, the gas, light next to the white
 COL={'yellow':('#b86400','#ffc200','#ffe978'),'blue':('#1206b0','#3a1fff','#5a45ff'),'violet':('#5a08b4','#a02bff','#b65cff'),'pink':('#a80078','#ff22b8','#ff7ddb')}
-def make(name,r,white,board=None,haze=0,glow=((7,.62),(20,.34),(60,.13))):
+def make(r,white,board=None,haze=0,glow=((7,.62),(20,.34),(60,.13))):
     shape=(*F.shape,3); rgb=np.zeros(shape); a=np.zeros(F.shape); lit=np.zeros(shape)
     if board: # a dark board behind the tubes, cut to the shape of the logo
         a=sm(-3,1,gaussian_filter(outer.astype(float),1)*6-4)*board; rgb[:]=hx('#0d0320')
@@ -31,7 +31,5 @@ def make(name,r,white,board=None,haze=0,glow=((7,.62),(20,.34),(60,.13))):
     G=lambda g: np.stack([gaussian_filter(lit[...,i],g) for i in range(3)],-1); o=sum(G(g)*q for g,q in glow); m=o.max(-1,keepdims=True); al=1-np.exp(-2.1*m); oc=o/np.maximum(m,1e-4); A=a[...,None]; al=np.clip(al,0,1)
     tube=np.clip(sum((1-sm(.92,1.08,distance_transform_edt(~e)/K/r)) for e,_ in tubes),0,1)[...,None]; lift=1-(1-rgb)*(1-np.clip(o*.55,0,.85)); rgb=np.where(tube>.5,rgb,lift)*1.0
     alpha=A+(1-A)*al; col=(rgb*A+oc*al*(1-A))/np.maximum(alpha,1e-4); im=np.dstack([np.clip(col,0,1)**(1/2.2),alpha]); yy,xx=np.mgrid[:im.shape[0],:im.shape[1]]; e=np.minimum(np.minimum(xx,xx[:,::-1]),np.minimum(yy,yy[::-1])); im[...,3]*=sm(0,120,e)
-    Image.fromarray((np.clip(im,0,1)*255+.5).astype(np.uint8)).resize((1314,782),1).save(f'app/ui/try/neon-{name}.webp',quality=93,alpha_quality=92)
-make('p',21,.24)                       # only the tubes, the wall shows through
-make('q',27,.24,board=.94)             # thicker tubes on a dark board
-make('r',21,.24,board=.94,haze=.34)    # and each layer softly lit in its own color
+    Image.fromarray((np.clip(im,0,1)*255+.5).astype(np.uint8)).resize((1314,782),1).save('app/ui/logo-neon.webp',quality=93,alpha_quality=92)
+make(21,.24,board=.94,haze=.34)    # tubes on a dark board, each layer softly lit in its own color
