@@ -340,8 +340,12 @@
        "Take out your melee weapon"
       ],
       [
-       "V or E",
+       "V",
        "Quick melee strike"
+      ],
+      [
+       "E",
+       "Open or close a door"
       ],
       [
        "G",
@@ -434,7 +438,7 @@
      ]
     }
    ],
-   "logo": "tl-logo.png", "line": "trigger-line-line.png",
+   "logo": "tl-logo-2.png", "line": "trigger-line-2-line.png",
    "from": "https://trigger-line-production.up.railway.app",
    "play": "https://trigger-line-production.up.railway.app/",
    "tattoo": "tl-tattoo.jpg",
