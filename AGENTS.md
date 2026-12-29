@@ -13,7 +13,7 @@ A launcher that shows someone's games and tools as disc cases on a shelf. It run
 | Add a project that's on public GitHub | `node tools/add-game.mjs --name="My Game" --repo=sam/My-Game [--kind=tool] [--folder=dist] [--build="npm ci && npm run build"] [--serve=server.js]` |
 | Add a project with its own server or a private repository | Copy `tools/pack-for-launcher.mjs` into it and run it after its build, then `add-game.mjs --name=… --from=https://its.address --play=https://its.address` |
 | Make a case look good | Cover, disc, back, etching, theme and manual in `games.json` and `art/`. Take controls and facts from the project itself, never from memory. Give a changed picture a new file name |
-| A new logo | `node tools/logo.mjs "Name"`, or replace `app/ui/logo.svg`, `app/ui/logo-wide.svg` and `app/ui/logo-neon.svg` (the one shown at night) |
+| A new logo | `node tools/logo.mjs "Name"`, or replace `app/ui/logo.svg`, `app/ui/logo-wide.svg`, `app/ui/logo-mark.svg` (the first letters, small) and `app/ui/logo-neon.svg` (the one shown at night) |
 
 ## Every release of a game
 1. Raise its version. 2. Put a note on top of its `news.json` (`version`, `date`, `title`, `notes`, `clips`) or its `CHANGELOG.md`. 3. Build and publish it as usual. The launcher shows the update by itself. 4. If controls, modes, maps or the look changed, update its manual and pictures here.
