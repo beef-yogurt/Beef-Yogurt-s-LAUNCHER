@@ -525,7 +525,7 @@
    },
   {
    "id": "battle-chess",
-   "upcoming": {"date": "2027-01-01", "text": "Version 3.2 for Android. Every other version already has it."},
+   "upcoming": {"date": "2027-01-01", "text": "Version 3.3 for Windows, Mac, Linux and Android. The browser already has it."},
    "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/battle-chess",
    "voice": "storyteller",
    "take": 2,
@@ -545,10 +545,10 @@
      "bch3-army.jpg"
     ],
     "points": [
-     "Ten armies, eleven places to play",
+     "Ten armies, thirteen places to play",
      "Join codes to play a friend",
      "An opponent that grows with you",
-     "Nine battles in the campaign"
+     "Sixteen campaign battles, four bosses"
     ]
    },
    "manual": [
@@ -557,7 +557,7 @@
      "pic": "bch31-board.jpg",
      "text": [
       "It's chess, with every rule you know. The difference is what happens when you take something: the two pieces fight on that square while the others stand and watch.",
-      "New to chess? Start anyway. The first opponents miss a lot, and each win brings a slightly sharper one."
+      "New to chess? How to play has twelve short lessons. The first opponents miss a lot, and each win brings a slightly sharper one."
      ]
     },
     {
@@ -639,31 +639,31 @@
      "list": [
       [
        "Pawn",
-       "Runs them through and throws them, or takes the legs."
+       "Runs them through and throws them, takes the legs, or ducks a big one and takes the head."
       ],
       [
        "Knight",
-       "One cut and a pause, or both hooves."
+       "One cut and a pause, both hooves, or a kick into the sky and a cut on the way down."
       ],
       [
        "Bishop",
-       "Lightning from the inside, or ash from the feet up."
+       "Lightning from the inside, ash from the feet up, or pulled into the air and dashed on the stone."
       ],
       [
        "Rook",
-       "One shot. Sometimes two."
+       "One shot. Sometimes two. Or it rams them and lands on top."
       ],
       [
        "Queen",
-       "Both arms and an X, or a full turn and the head."
+       "Both arms and an X, a full turn and the head, or four cuts at once."
       ],
       [
        "King",
-       "Splits them crown to base, or takes them by the throat."
+       "Splits them crown to base, takes them by the throat, or brings them to their knees first."
       ]
      ],
      "text": [
-      "Every piece has two finishers and takes turns."
+      "Every piece has three finishers and takes turns. Tap during a fight to speed it up."
      ]
     },
     {
@@ -705,15 +705,25 @@
      "text": [
       "One of you presses Play a friend online and makes a code. The other types in the five letters, or opens the link.",
       "You set up the battle together. Either of you can change anything, and it starts when you both accept.",
-      "Works between browser, phone and app."
+      "Play one battle, or best of 3 or 5. Let people watch, and Say has a link for them. Your king can cheer, threaten, laugh or bow.",
+     "Works between browser, phone and app, if you both have the same version."
      ]
     },
     {
      "title": "Other ways to play",
+     "pic": "bch33-boss.jpg",
      "list": [
       [
        "Campaign",
-       "Nine battles and puzzles that unlock an army and two places."
+       "Sixteen battles and puzzles that unlock an army and three places. Four are bosses, who call for help when they're losing."
+      ],
+      [
+       "Puzzle of the day",
+       "White mates in two or three. Solve one every day to keep your streak."
+      ],
+      [
+       "Trophies",
+       "26 of them. They unlock colors, and the Golden Court at ten."
       ],
       [
        "Chess960",
@@ -751,6 +761,14 @@
       [
        "Enchanted Forest",
        "bch3-forest.jpg"
+      ],
+      [
+       "Golden Court",
+       "bch33-court.jpg"
+      ],
+      [
+       "Blood Moon Hall",
+       "bch33-bloodmoon.jpg"
       ]
      ]
     }
@@ -759,6 +777,7 @@
    "theme": "bch-theme.mp3",
    "github": "beef-yogurt/Battle-Chess",
    "dates": {
+    "3.3.0": "2026-12-28",
     "3.2.0": "2026-12-28",
     "3.1.0": "2026-12-28",
     "3.0.0": "2026-12-28",
