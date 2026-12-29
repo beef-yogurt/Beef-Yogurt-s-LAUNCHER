@@ -603,7 +603,7 @@
    },
   {
    "id": "battle-chess",
-   "upcoming": {"date": "2027-01-01", "text": "Version 3.4 for Windows, Mac, Linux and Android. The browser already has it."},
+   "upcoming": {"date": "2027-01-01", "text": "Version 3.5 for Windows, Mac, Linux and Android. The browser already has it."},
    "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/battle-chess",
    "voice": "storyteller",
    "take": 6,
@@ -620,12 +620,12 @@
     "pics": [
      "bch31-queen.jpg",
      "bch31-board.jpg",
-     "bch3-army.jpg"
+     "bch35-newarmies.jpg"
     ],
     "points": [
-     "Eleven armies, fourteen places to play",
+     "Twelve armies, eighteen places to play",
      "Join codes to play a friend",
-     "An opponent that grows with you",
+     "A tournament with four cups to win",
      "Sixteen campaign battles, four bosses"
     ]
    },
@@ -746,9 +746,9 @@
     },
     {
      "title": "The armies",
-     "pic": "bch34-tombguard.jpg",
+     "pic": "bch35-newarmies.jpg",
      "text": [
-      "Statues, Knights, Legion, Arcanists, Celestials, Slimes, Rust Bots, Bone Undead, Wraiths and the Tomb Guard. The Golems join once you've won enough of the campaign.",
+      "Statues, Knights, Legion, Arcanists, Celestials, War Machines, Bone Undead, Wraiths, the Tomb Guard, Vikings, Samurai and Pirates. All twelve are open from the start.",
       "Each side picks its own army and two colors."
      ]
     },
@@ -789,12 +789,20 @@
      ]
     },
     {
+     "title": "The tournament",
+     "pic": "bch35-cup.jpg",
+     "text": [
+      "Four cups: Bronze, Silver, Gold and Crown. Beat four champions in a row and the cup is yours. Win one to open the next.",
+      "You may lose once. Lose twice and the cup starts over, but everyone goes a little easier on you. You fight with your own army."
+     ]
+    },
+    {
      "title": "Other ways to play",
      "pic": "bch33-boss.jpg",
      "list": [
       [
        "Campaign",
-       "Sixteen battles and puzzles that unlock an army and three places. Four are bosses. Lose one, and it gets easier."
+       "Sixteen battles and puzzles that unlock three places. Four are bosses. Lose one, and it gets easier."
       ],
       [
        "Puzzle of the day",
@@ -802,7 +810,7 @@
       ],
       [
        "Trophies",
-       "26 of them. They unlock colors, and the Golden Court at ten."
+       "28 of them. They unlock colors, and the Golden Court at ten."
       ],
       [
        "Chess960",
@@ -834,20 +842,20 @@
        "bch3-ocean.jpg"
       ],
       [
-       "Frozen Peak",
-       "bch3-snow.jpg"
+       "Snowy Longhouse",
+       "bch35-longhouse.jpg"
       ],
       [
-       "Enchanted Forest",
-       "bch3-forest.jpg"
+       "Blossom Garden",
+       "bch35-garden.jpg"
       ],
       [
-       "Golden Court",
-       "bch33-court.jpg"
+       "Pirate Deck",
+       "bch35-ship.jpg"
       ],
       [
-       "Blood Moon Hall",
-       "bch33-bloodmoon.jpg"
+       "Machine Foundry",
+       "bch35-foundry.jpg"
       ],
       [
        "Pharaoh's Tomb",
@@ -860,6 +868,7 @@
    "theme": "bch-theme.mp3",
    "github": "beef-yogurt/Battle-Chess",
    "dates": {
+    "3.5.0": "2026-12-29",
     "3.4.0": "2026-12-29",
     "3.3.1": "2026-12-28",
     "3.3.0": "2026-12-28",
