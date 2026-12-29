@@ -345,7 +345,7 @@
       ],
       [
        "E",
-       "Open or close a door"
+       "Open or close a door. Hold it to plant or defuse the bomb"
       ],
       [
        "G",
@@ -389,7 +389,7 @@
      ]
     },
     {
-     "title": "Four ways to play", "pic": "tl-hollow-station.jpg", "look": "wide", "at": "50% 60%", "icons": ["ico-tl-users-four.svg", "ico-tl-crown-simple.svg", "ico-tl-goat.svg", "ico-tl-trophy.svg"],
+     "title": "Four ways to play", "pic": "tl-hollow-station.jpg", "look": "wide", "at": "50% 60%", "icons": ["ico-tl-users-four.svg", "ico-tl-crown-simple.svg", "ico-tl-goat.svg", "ico-tl-bomb.svg"],
      "list": [
       [
        "Team Deathmatch",
@@ -404,8 +404,8 @@
        "Carry the goat for 90 seconds in all."
       ],
       [
-       "Free-for-All",
-       "Everyone for themselves. First to 15."
+       "Demolition",
+       "Plant the bomb or stop them. One life a round, first to four rounds."
       ]
      ]
     },
