@@ -63,7 +63,7 @@ button#brand { padding: 0; border: 0; background: none; pointer-events: auto; cu
 
 /* the manual, big enough to read, with real pages to turn */
 #book { overflow: hidden; position: fixed; inset: 49px 7px 7px; z-index: 5; display: flex; flex-direction: column; background: #12041fe8; --ph: min(100dvh - 140px, (100vw - 60px) / 1.44); outline: 0; --pw: calc(var(--ph) * .71); }
-#how { position: absolute; left: 0; right: 0; bottom: 12px; text-align: center; color: #fff; font-weight: 700; pointer-events: none; transition: opacity .4s; } #book.knows #how { opacity: 0; }
+#how { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* only read out to people who can't see the page */
 /* the buttons are for the keyboard and screen readers: they show only when tabbed to */
 #hush { position: absolute; top: 10px; right: 10px; z-index: 98; min-width: 0; height: 40px; padding: 0 12px 0 9px; display: flex; align-items: center; gap: 7px; } #hush[hidden] { display: none; } #hush svg { width: 21px; height: 21px; fill: currentColor; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; } #hush svg path + path { fill: none; }
 #book .row { position: absolute; left: 0; right: 0; bottom: 0; z-index: 99; background: var(--face); padding: 10px; min-height: 0; } #book .row:not(:focus-within) { clip-path: inset(100%); pointer-events: none; } #book .row button { height: 46px; } #leaf { margin-left: 10px; }
@@ -145,3 +145,4 @@ dialog .row button { height: 46px; min-width: 120px; }
 .night :is(#tabs, #row, footer, .row, dialog, .bar) button:active:not(:disabled) { border-color: #08060c #4b4454 #4b4454 #08060c; }
 /* two light greens that are hard to see on the gray: a slight shadow by day */
 :root:not(.night) #links a:is([href*="spotify"], [href*="deviantart"]) svg { filter: drop-shadow(1px 1px 0 #0009) drop-shadow(0 0 .5px #0008); }
+:is(#chain, #brand, #tabs, #tip) { transition: opacity .15s; } .dive :is(#chain, #brand, #tabs, #tip) { opacity: 0; }

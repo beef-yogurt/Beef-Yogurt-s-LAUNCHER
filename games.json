@@ -234,8 +234,8 @@
   {
    "id": "trigger-line",
    "upcoming": {"date": "2027-01-01", "text": "Version 0.38 for Android. Every other version already has it."},
-   "voice": "cheerful",
-    "take": 1,
+   "voice": "aussie",
+    "take": 2,
    "dates": {"0.32": "2026-12-28", "0.31": "2026-12-27"},
    "name": "Trigger Line",
    "made": "December 25, 2026",

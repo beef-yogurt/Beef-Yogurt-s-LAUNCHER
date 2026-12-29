@@ -11,6 +11,7 @@ ROOM = 'aecho=0.9:0.7:32:0.06'  # a hint of a room, no more: the owner found the
 CAST = {
   'radio': ({'am_onyx': .7, 'am_fenrir': .3}, 1.14, 'en-us', 'highpass=f=320,lowpass=f=3600,acompressor=threshold=-20dB:ratio=5:makeup=3,volume=1.1'),  # squad leader on the radio
   'cheerful': ({'am_puck': .8, 'am_eric': .2}, 1.12, 'en-us', 'asetrate=24000*1.04,aresample=24000'),
+  'aussie': ({'bm_george': .5, 'am_puck': .5}, 1.12, 'en-gb', 'anull'),  # Trigger Line is read by an Australian man made with Soundza (see CLAUDE.md). This one only stands in for a page that is new
   'commentator': ({'bm_george': .6, 'bm_lewis': .4}, 1.08, 'en-gb', 'lowpass=f=7500'),  # hushed, at the golf course
   'storyteller': ({'bm_fable': .5, 'bm_lewis': .5}, 1.1, 'en-gb', 'asetrate=24000*0.9,aresample=24000,' + ROOM),  # deep and slow
   'mechanic': ({'am_michael': .7, 'am_adam': .3}, 1.14, 'en-us', 'anull'),
