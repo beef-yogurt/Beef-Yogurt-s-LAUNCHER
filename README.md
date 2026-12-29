@@ -34,6 +34,7 @@ On a computer, the app downloads the newest version of every project for you. On
 | **StreamSim** | A simulated audience, for practicing streaming |
 | **Battle Chess** | Full chess with living statues that fight over every capture. Alone, or against a friend with a join code |
 | **Two Tap** | Coming soon. A battle royale and a survival game on one disc |
+| **Zero Margin** | Coming soon. Bush-plane freight in the mountains, all in first person |
 
 ## How it works
 

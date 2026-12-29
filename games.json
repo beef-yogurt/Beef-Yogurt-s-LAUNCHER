@@ -562,6 +562,98 @@
    }
   },
   {
+     "id": "zero-margin",
+     "voice": "mechanic",
+     "take": 1,
+     "name": "Zero Margin",
+     "made": "December 29, 2026",
+     "art": "zero-margin-B.jpg",
+     "sticker": "coming-soon-sticker.png",
+     "logo": "zm-logo.png",
+     "line": "zero-margin-line.png",
+     "type": "condensed",
+     "color": "#24487a",
+     "back": {
+      "title": "One plane. One credit card.",
+      "text": "Fly freight between tiny strips in the mountains, all in first person. Crash the plane and it's gone for good.",
+      "pics": [
+       "zm-mountains.jpg",
+       "zm-cockpit.jpg",
+       "zm-night.jpg"
+      ],
+      "points": [
+       "64 landing strips, half an hour from end to end",
+       "Land anywhere, get out and walk",
+       "Every broken part costs money"
+      ]
+     },
+     "manual": [
+      {
+       "title": "Look after your stuff",
+       "pic": "zm-mountains.jpg",
+       "look": "foot",
+       "text": [
+        "Zero Margin is about looking after what you have: your plane, your money and yourself.",
+        "Walk around the plane before you fly. Fix what's broken while it's still cheap, and tie the plane down when you leave it in the wind."
+       ]
+      },
+      {
+       "title": "Fly the freight",
+       "pic": "zm-cockpit.jpg",
+       "look": "side",
+       "at": "50% 60%",
+       "text": [
+        "Pick a job at a strip, load the packages yourself and fly them where they need to go. You get paid when you land.",
+        "The wind pushes you around near the mountains, so look at the windsock before you land."
+       ]
+      },
+      {
+       "title": "What it costs",
+       "pic": "zm-landing.jpg",
+       "look": "wide",
+       "at": "50% 60%",
+       "icons": [
+        "ico-zm-airplane-tilt.svg",
+        "ico-zm-wrench.svg",
+        "ico-zm-credit-card.svg",
+        "ico-zm-map-trifold.svg"
+       ],
+       "list": [
+        [
+         "Crash",
+         "The plane is gone. You need another one."
+        ],
+        [
+         "Broken parts",
+         "Each one costs money to fix."
+        ],
+        [
+         "Out of money",
+         "It goes on your credit card, and the debt grows every day."
+        ],
+        [
+         "The map",
+         "It clears as you fly. The higher you are, the more you see."
+        ]
+       ]
+      },
+      {
+       "title": "Coming soon",
+       "pic": "zm-night.jpg",
+       "look": "snap",
+       "at": "55% 60%",
+       "icons": [
+        "ico-zm-hourglass-medium.svg",
+        "ico-zm-users-three.svg"
+       ],
+       "text": [
+        "Zero Margin is still being made, so you can't play it yet. There is no disc in the case until it's done.",
+        "Playing together with friends is planned."
+       ]
+      }
+     ]
+    },
+    {
     "id": "fair-line",
     "voice": "lady",
     "take": 6,

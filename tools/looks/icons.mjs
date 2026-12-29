@@ -1,7 +1,7 @@
 // The icons beside the lines in the manuals: dark ink, filled with the game's color, the owner's choice. The shapes are Phosphor's (MIT), the chess squares are ours.
 // npm i @phosphor-icons/core somewhere, then from the repository's folder: node tools/looks/icons.mjs <folder with node_modules>. Reads the names in games.json ("icons": ["ico-<color>-<shape>.svg"]), writes art/ico-*.svg
 import fs from 'fs'; import path from 'path';
-const C = { cb: '#1f7f95', tl: '#c9521f', br: '#c23b2a', sv: '#2f6f96', fl: '#2a7a53', ch: '#8f2430', ss: '#6a35c4' }, I = '#2b2622', own = {
+const C = { cb: '#1f7f95', tl: '#c9521f', br: '#c23b2a', sv: '#2f6f96', fl: '#2a7a53', ch: '#8f2430', ss: '#6a35c4', zm: '#2f66ad' }, I = '#2b2622', own = {
   dot: '<rect x="24" y="24" width="208" height="208" rx="14" fill="#fff" stroke="#2b2622" stroke-width="16"/><circle cx="128" cy="128" r="46" fill="#3f8fd6"/>',
   ring: '<rect x="24" y="24" width="208" height="208" rx="14" fill="#fff" stroke="#2b2622" stroke-width="16"/><circle cx="128" cy="128" r="62" fill="none" stroke="#d8372c" stroke-width="22"/>',
   risk: '<rect x="24" y="24" width="208" height="208" rx="14" fill="#fff" stroke="#2b2622" stroke-width="16"/><circle cx="128" cy="128" r="62" fill="#d8372c"/><path d="M128 92v44" stroke="#fff" stroke-width="18" stroke-linecap="round"/><circle cx="128" cy="164" r="11" fill="#fff"/>',
