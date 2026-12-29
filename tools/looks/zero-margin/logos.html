@@ -1,0 +1,21 @@
+<style>
+@font-face{font-family:LG;src:url(/tmp/fonts/node_modules/@fontsource/league-gothic/files/league-gothic-latin-400-normal.woff2)}
+@font-face{font-family:AN;src:url(/tmp/fonts/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+@font-face{font-family:SS;src:url(/tmp/fonts/node_modules/@fontsource/saira-stencil-one/files/saira-stencil-one-latin-400-normal.woff2)}
+@font-face{font-family:AB;src:url(/tmp/fonts/node_modules/@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2)}
+body{margin:0;background:transparent}svg{display:block}
+</style><body></body>
+<script>
+const PL=(t)=>`<g transform="${t}" fill="#e2392b"><path d="M0 152 L28 92 60 88 78 128 250 118 268 84 402 64 q40 -4 44 14 l-160 16 14 26 98 4 q46 6 52 26 -8 22 -70 24 l-160 2 -170 -18z"/><circle cx=352 cy=214 r=28 /><path d="M318 180l24 30M372 182l-14 30" stroke="#e2392b" stroke-width=9 /><path d="M456 92v116" stroke="#f4ecd8" stroke-width=9 stroke-linecap=round /><circle cx=30 cy=172 r=11 /></g>`;
+const L={
+S:`<svg id=S width=1700 height=220 viewBox="0 0 1700 220"><g font-family=AN fill="#f4ecd8"><text x=4 y=208 font-size=240 textLength=520 lengthAdjust=spacingAndGlyphs>ZERO</text><text x=590 y=208 font-size=240 textLength=735 lengthAdjust=spacingAndGlyphs>MARGIN</text></g>${PL('translate(1360 28) scale(.72)')}</svg>`,
+// A: the letters stand on a ledge that stops right under the N; the plane waits on the last bit
+A:`<svg id=A width=1500 height=610 viewBox="0 0 1500 610"><g font-family=AN fill="#f4ecd8"><text x=0 y=290 font-size=330 textLength=830 lengthAdjust=spacingAndGlyphs>ZERO</text><text x=0 y=560 font-size=250 textLength=1290 lengthAdjust=spacingAndGlyphs>MARGIN</text></g>
+<path d="M0 582H1296l-10 14 6 12H0z" fill="#e2392b"/><g transform="translate(872 101) scale(1.0)" fill="#e2392b"><path d="M0 152 L28 92 60 88 78 128 250 118 268 84 402 64 q40 -4 44 14 l-160 16 14 26 98 4 q46 6 52 26 -8 22 -70 24 l-160 2 -170 -18z"/><circle cx=352 cy=214 r=28 /><path d="M318 180l24 30M372 182l-14 30" stroke="#e2392b" stroke-width=9 /><path d="M456 92v116" stroke="#f4ecd8" stroke-width=9 stroke-linecap=round /><circle cx=30 cy=172 r=11 /></g></svg>`,
+// B: painted runway numbers, with the centre line running through
+B:`<svg id=B width=1500 height=610 viewBox="0 0 1500 610"><g font-family=SS fill="#fff" text-anchor=middle><text x=750 y=285 font-size=350 textLength=1040 lengthAdjust=spacingAndGlyphs>ZERO</text><text x=750 y=565 font-size=290 textLength=1480 lengthAdjust=spacingAndGlyphs>MARGIN</text></g>${[0,1,2,3].map(i=>`<path d="M${10+i*50} 40h30v245h-30z M${1460-i*50} 40h30v245h-30z" fill="#ffb42a"/>`).join('')}</svg>`,
+// C: the O is the fuel gauge, on empty
+C:(()=>{const cx=1085,cy=162,R=150,P=(t,r)=>[cx+Math.sin(t*Math.PI/180)*r,cy-Math.cos(t*Math.PI/180)*r],T=[];for(let k=0;k<=8;k++){const t=-120+k*30,[a,b]=P(t,118),[c,d]=P(t,k%4?100:88);T.push(`<path d="M${a} ${b}L${c} ${d}" stroke="${k<2?'#ff4a32':'#f4ecd8'}" stroke-width="${k%4?8:13}"/>`)}const [nx,ny]=P(-112,104),[e1,e2]=P(-128,70),[f1,f2]=P(128,72);
+return `<svg id=C width=1500 height=610 viewBox="0 0 1500 610"><g font-family=AB fill="#f4ecd8"><text x=258 y=305 font-size=400 textLength=660 lengthAdjust=spacingAndGlyphs>ZER</text><text x=0 y=600 font-size=330 textLength=1500 lengthAdjust=spacingAndGlyphs>MARGIN</text></g><circle cx=${cx} cy=${cy} r=${R-14} fill="#101214" stroke="#f4ecd8" stroke-width=30 />${T.join('')}<path d="M${nx} ${ny}L${cx+9} ${cy-16} ${cx+30} ${cy+10} ${cx-4} ${cy+16}z" fill="#ff7a1e"/><circle cx=${cx} cy=${cy} r=19 fill="#ff7a1e"/><g font-family=AB font-size=44 fill="#f4ecd8" text-anchor=middle><text x=${cx-52} y=${cy+80} fill="#ff4a32">E</text><text x=${cx+52} y=${cy+80}>F</text></g></svg>`})()};
+document.body.innerHTML=Object.values(L).join('');
+</script>
