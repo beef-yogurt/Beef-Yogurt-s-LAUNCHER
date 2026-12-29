@@ -3,6 +3,7 @@
   {
    "id": "break-cover",
    "voice": "radio",
+    "take": 1,
    "dates": {"2.9": "2026-12-28", "2.5": "2026-12-28", "2.4": "2026-12-28", "2.3": "2026-12-27", "2.2": "2026-12-27", "2.1": "2026-12-27"},
    "name": "Cover Break",
    "made": "December 26, 2026",
@@ -234,6 +235,7 @@
    "id": "trigger-line",
    "upcoming": {"date": "2027-01-01", "text": "Version 0.38 for Android. Every other version already has it."},
    "voice": "cheerful",
+    "take": 1,
    "dates": {"0.32": "2026-12-28", "0.31": "2026-12-27"},
    "name": "Trigger Line",
    "made": "December 25, 2026",
@@ -447,6 +449,7 @@
   {
    "id": "two-tap",
    "voice": "survivor",
+    "take": 1,
    "name": "Two Tap",
    "made": "December 28, 2026",
    "art": "two-tap-4.jpg", "sticker": "coming-soon-sticker.png",
@@ -564,7 +567,7 @@
   {
     "id": "fair-line",
     "voice": "lady",
-    "take": 4,
+    "take": 6,
     "dates": {"2.3.0": "2026-12-28", "2.2.1": "2026-12-28", "2.2.0": "2026-12-28", "2.1.0": "2026-12-28", "2.0.0": "2026-12-28", "1.0.0": "2026-12-28"},
     "name": "Fair Line",
    "made": "December 27, 2026",
@@ -602,7 +605,7 @@
    "upcoming": {"date": "2027-01-01", "text": "Version 3.4 for Windows, Mac, Linux and Android. The browser already has it."},
    "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/battle-chess",
    "voice": "storyteller",
-   "take": 2,
+   "take": 6,
    "name": "Battle Chess",
    "made": "December 27, 2026",
    "art": "bch3-cover.jpg",
@@ -869,7 +872,7 @@
   {
    "id": "civic",
    "voice": "craftsman",
-   "take": 5,
+   "take": 6,
    "pack": {"repo": "beef-yogurt/Civic-EG-Living-Manual", "files": ["*.js", "*.css", "index.html", "LICENSE", "NOTICE.md"]},
    "kind": "tool",
    "dates": {"December 27": "2026-12-27"},
@@ -902,7 +905,7 @@
      "title": "Meet the car",
      "pic": "civic-rear.jpg",
      "text": [
-      "This is one real car: a Thermal Orange 1994 Civic hatchback with a B18C engine swapped in.",
+      "This is one real car: a 1994 Honda Civic with a B18C engine swapped in from a 1997 Acura Integra.",
       "Drag to look around it. Tap any part to see its name, what it does, and what it looks like when it fails."
      ]
     },
@@ -970,6 +973,7 @@
   {
    "id": "streamsim",
    "voice": "streamer",
+    "take": 1,
    "pack": {"repo": "beef-yogurt/StreamSim", "files": ["server.js", "public", "plugins", "LICENSE", "README.md", "CHANGELOG.md"], "serve": "server.js"},
    "kind": "tool",
    "dates": {"1.6.0": "2026-12-28", "1.5.0": "2026-12-27", "1.4.2": "2026-12-13", "1.4.1": "2026-12-13", "1.4.0": "2026-12-13"},
