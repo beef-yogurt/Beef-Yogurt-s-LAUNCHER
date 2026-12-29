@@ -13,6 +13,7 @@ The launcher itself is free to use, change and share under the [MIT license](LIC
 | Logo drawing | [opentype.js](https://opentype.js.org) | MIT |
 | Lettering | Pixelify Sans, Barlow Condensed, Big Shoulders Stencil, Saira Condensed (Two Tap's logo); Beef Yogurt's logo is based on Caprasimo | SIL Open Font License |
 | Themes | Written for the projects, played by the FluidR3 GM instruments by Frank Wen | MIT instruments |
+| `boot.mp3`, the player starting | "Computer boot up" by freesound_community on [Pixabay](https://pixabay.com/sound-effects/), sent by the owner, shortened and evened out | Pixabay Content License, not covered by the MIT license |
 | Battle Royale theme of Two Tap | Made with AI by [Soundza](https://soundza.com) | Soundza license, not covered by the MIT license |
 | Voices in the manuals | Made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
 | Case and disc clicks in this copy | Made with ElevenLabs | Not covered by the MIT license |

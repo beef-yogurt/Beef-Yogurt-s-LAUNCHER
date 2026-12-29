@@ -36,7 +36,7 @@ function draw() {
   if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.all].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo, g.github, g.kind, g.line, g.sticker, g.sub, g.second?.name, g.second?.disc]));
   if (list !== shown) { shown = list; shelf?.games(S.all, S.games.map(g => g.id)); } else shelf?.order(S.games.map(g => g.id));
   if (mode === 'shelf') side = 0; const song = facing(g).theme; Sound.theme((!going || going === 'clean') && mode !== 'shelf' && song && !lost.has(g.id) ? 'art/' + song : '');
-  Sound.fan(deck.on && !S.games.some(g => g.running)); Sound.air((mode === 'shelf' || !g.theme) && !going && !S.games.some(g => g.running));
+  Sound.fan(deck.on, S.games.some(g => g.running)); Sound.air((mode === 'shelf' || !g.theme) && !going && !S.games.some(g => g.running));
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
   if (g.job && !g.installed) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
   $('#wipe').hidden = !(mode === 'disc' && under && !going && canClean(g) && !washed.has(g.id)) /* once a disc is clean, the button is gone until the page is loaded again */;
@@ -79,7 +79,7 @@ function touch(h) {
 const say = (t, ms = 2200) => { note = t; draw(); clearTimeout(say.t); say.t = setTimeout(() => { note = ''; draw(); }, ms); };
 const drawer = open => { if (deck.open === open) return; deck.open = open; if (shelf && !shelf.still()) Sound.play(open ? 'tray-open' : 'tray-close'); };
 function press(a) {
-  if (going || !S) return; shelf?.press(a); Sound.play('press', .5); note = ''; clearTimeout(shutting);
+  if (going || !S) return; shelf?.press(a); if (a !== 'power' || deck.on) Sound.play('press', .5); /* the start-up sound begins with its own click */ note = ''; clearTimeout(shutting);
   if (a === 'power') { deck.on = !deck.on; if (!deck.on) drawer(false); }
   if (a === 'eject') { deck.on = true; drawer(!deck.open); if (deck.open && deck.disc && !S.games.some(g => g.id === deck.disc)) toTab('all'); }
   if (a === 'start') { deck.on = true; drawer(false); const g = S.all.find(g => g.id === deck.disc); if (g) return void enter(g); return say('No disc'); }
