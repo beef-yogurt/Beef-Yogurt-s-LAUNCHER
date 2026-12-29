@@ -201,7 +201,7 @@ $('#auto').addEventListener('change', e => launcher.do('auto', e.target.checked)
 /** the light, on a pull chain. Night mode is remembered, like the sound switch */
 function light(night) { document.documentElement.classList.toggle('night', night); $('#cord').setAttribute('aria-pressed', night); shelf?.set({ night }); }
 { let dark = false; try { dark = localStorage.getItem('night') === 'on'; } catch { } light(dark);
-Cord(way => { Sound.play('cord-' + way, way === 'down' ? .6 : .35); if (way === 'down') { dark = !dark; try { localStorage.setItem('night', dark ? 'on' : 'off'); } catch { } light(dark); } }); }
+Cord(way => { Sound.play('cord-' + way, way === 'down' ? .6 : .35); if (way === 'down') { dark = !document.documentElement.classList.contains('night'); try { localStorage.setItem('night', dark ? 'on' : 'off'); } catch { } light(dark); } }); }
 /** the wall behind the shelf: Beef Yogurt's stripes, running into his purple damask wallpaper */
 const damask = new Image(); damask.onload = () => sky(); damask.src = 'damask.png';
 function sky() {
