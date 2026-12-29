@@ -599,7 +599,7 @@
    },
   {
    "id": "battle-chess",
-   "upcoming": {"date": "2027-01-01", "text": "Version 3.3 for Windows, Mac, Linux and Android. The browser already has it."},
+   "upcoming": {"date": "2027-01-01", "text": "Version 3.4 for Windows, Mac, Linux and Android. The browser already has it."},
    "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/battle-chess",
    "voice": "storyteller",
    "take": 2,
@@ -619,7 +619,7 @@
      "bch3-army.jpg"
     ],
     "points": [
-     "Ten armies, thirteen places to play",
+     "Eleven armies, fourteen places to play",
      "Join codes to play a friend",
      "An opponent that grows with you",
      "Sixteen campaign battles, four bosses"
@@ -742,9 +742,9 @@
     },
     {
      "title": "The armies",
-     "pic": "bch3-army.jpg",
+     "pic": "bch34-tombguard.jpg",
      "text": [
-      "Statues, Knights, Legion, Arcanists, Celestials, Slimes, Rust Bots, Bone Undead and Wraiths. The Golems join once you've won enough of the campaign.",
+      "Statues, Knights, Legion, Arcanists, Celestials, Slimes, Rust Bots, Bone Undead, Wraiths and the Tomb Guard. The Golems join once you've won enough of the campaign.",
       "Each side picks its own army and two colors."
      ]
     },
@@ -780,6 +780,7 @@
       "One of you presses Play a friend online and makes a code. The other types in the five letters, or opens the link.",
       "You set up the battle together. Either of you can change anything, and it starts when you both accept.",
       "Play one battle, or best of 3 or 5. Let people watch, and Say has a link for them. Your king can cheer, threaten, laugh or bow.",
+      "Who's beaten who is kept for every friend you play.",
      "Works between browser, phone and app, if you both have the same version."
      ]
     },
@@ -843,6 +844,10 @@
       [
        "Blood Moon Hall",
        "bch33-bloodmoon.jpg"
+      ],
+      [
+       "Pharaoh's Tomb",
+       "bch34-tomb.jpg"
       ]
      ]
     }
@@ -851,6 +856,7 @@
    "theme": "bch-theme.mp3",
    "github": "beef-yogurt/Battle-Chess",
    "dates": {
+    "3.4.0": "2026-12-29",
     "3.3.1": "2026-12-28",
     "3.3.0": "2026-12-28",
     "3.2.0": "2026-12-28",
