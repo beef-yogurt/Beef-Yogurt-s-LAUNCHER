@@ -663,7 +663,7 @@
     "id": "fair-line",
     "voice": "bright",
     "take": 7,
-    "dates": {"2.7.1": "2026-12-29", "2.7.0": "2026-12-29", "2.6.0": "2026-12-29","2.5.0": "2026-12-29","2.4.0": "2026-12-29", "2.3.0": "2026-12-28", "2.2.1": "2026-12-28", "2.2.0": "2026-12-28", "2.1.0": "2026-12-28", "2.0.0": "2026-12-28", "1.0.0": "2026-12-28"},
+    "dates": {"2.8.0": "2026-12-29", "2.7.1": "2026-12-29", "2.7.0": "2026-12-29", "2.6.0": "2026-12-29","2.5.0": "2026-12-29","2.4.0": "2026-12-29", "2.3.0": "2026-12-28", "2.2.1": "2026-12-28", "2.2.0": "2026-12-28", "2.1.0": "2026-12-28", "2.0.0": "2026-12-28", "1.0.0": "2026-12-28"},
     "name": "Fair Line",
    "made": "December 27, 2026",
     "art": "fair-line.jpg",
@@ -691,7 +691,7 @@
      {"title": "The courses", "list": [["Harvest Woods", "Parks, pines and autumn leaves. Start here."], ["The Highlands", "Castles, a mill and a cove."], ["Garden Coast", "Villas, lavender and a marble quay."], ["Blossom Coast", "Pagodas, bamboo and red maples."], ["Snow Country", "Peaks and northern lights."], ["Palm Coast", "Lagoons, palms and flamingos."], ["The Dry Lands", "Savanna, canyons and a pyramid."], ["The Hollows", "Night golf, pumpkins and an old abbey."]]},
      {"title": "Tournaments", "pic": "fl3-tour.jpg", "look": "foot", "text": ["Play nine holes against 23 other golfers. Finish in the top 10 to win play money.", "The first tour is free. Two finishes in the top 5 open the next one."]},
      {"title": "The pro shop", "pic": "fl6-shop.jpg", "look": "wide", "text": ["Spend your winnings on drivers, irons, wedges, putters and balls. There are five of each, from old persimmon to carbon.", "Every card shows what changes: distance, accuracy, spin and guide line. Nothing costs real money."]},
-     {"title": "Play with friends", "pic": "fl7-land.jpg", "look": "snap", "icons": ["ico-fl-users-three.svg", "ico-fl-golf.svg", "ico-fl-devices.svg"], "text": ["Press Play with friends and share your five-letter code or the link. Up to six can play.", "Whoever is farthest from the hole goes next. Everyone gets a ball color and a cart with a bag to match.", "Friends in a browser, on a phone or in the app can all join."]}
+     {"title": "Play with friends", "pic": "fl7-land.jpg", "look": "snap", "icons": ["ico-fl-users-three.svg", "ico-fl-golf.svg", "ico-fl-devices.svg"], "text": ["Press Play with friends. On one device you take turns with the same controller. Online, share your five-letter code or the link. Up to six can play.", "Whoever is farthest from the hole goes next. Everyone gets a ball color and a cart with a bag to match.", "Friends in a browser, on a phone or in the app can all join."]}
    ],
     "play": "https://beef-yogurt.github.io/Fair-Line/",
     "tattoo": "fl-tattoo.jpg",
