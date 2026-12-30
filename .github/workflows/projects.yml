@@ -19,7 +19,8 @@ jobs:
           bad=0
           for ID in $(node tools/pack-project.mjs --list); do (
             set -e; node tools/pack-project.mjs "$ID" "/tmp/out/$ID"; cd "/tmp/out/$ID" 2>/dev/null || exit 0
-            old=$(curl -sfL "https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/game.json" | grep '"build"' || true); new=$(grep '"build"' launcher/game.json)
+            # everything but the time it was packed: a new number or note counts as new too
+            old=$(curl -sfL "https://github.com/$GITHUB_REPOSITORY/releases/download/$ID/game.json" | grep -v '"date"' || true); new=$(grep -v '"date"' launcher/game.json)
             if [ "$old" = "$new" ]; then echo "$ID: nothing new."; exit 0; fi
             gh release view "$ID" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 || gh release create "$ID" -R "$GITHUB_REPOSITORY" --latest=false --title "$ID" --notes "Files for the launcher. Get the launcher itself from the latest release."
             find launcher -type f ! -name game.json -print0 | xargs -0 gh release upload "$ID" -R "$GITHUB_REPOSITORY" --clobber; gh release upload "$ID" launcher/game.json -R "$GITHUB_REPOSITORY" --clobber
