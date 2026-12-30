@@ -600,7 +600,7 @@
        "look": "foot",
        "text": [
         "Zero Margin is about looking after what you have: your plane, your money and yourself.",
-        "Walk around the plane before you fly. Fix what's broken while it's still cheap, and tie the plane down when you leave it in the wind."
+        "Your first plane is bare bones. Order parts, fit them yourself or pay the mechanic, and fix what's broken while it's still cheap."
        ]
       },
       {
@@ -609,7 +609,7 @@
        "look": "snap",
      "at": "50% 60%",
        "text": [
-        "Pick a job at a strip, load the packages yourself and fly them where they need to go. You get paid when you land.",
+        "Jobs come by email, on the computer at every base. Load the packages yourself and fly them where they need to go. You get paid when you land.",
         "The wind pushes you around near the mountains, so look at the windsock before you land."
        ]
       },
