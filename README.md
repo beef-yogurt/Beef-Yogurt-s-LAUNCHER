@@ -45,7 +45,7 @@ On a computer, the app downloads the newest version of every project for you. On
 - **Play.** Pull the disc by its middle down to the player, then press **Play** on the player.
 - **Throw a disc** if you like. It stays on the floor until you refresh.
 
-![An open manual showing the controls](docs/manual.jpg)
+![An open manual with pictures from the game](docs/manual.jpg)
 
 ## See what's new before you update
 
