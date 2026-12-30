@@ -704,7 +704,7 @@
    },
   {
    "id": "battle-chess",
-   "upcoming": {"date": "2027-01-01", "text": "Version 3.7 for Windows, Mac, Linux and Android. The browser already has it."},
+   "upcoming": {"date": "2027-01-01", "text": "Version 3.8 for Windows, Mac, Linux and Android. The browser already has it."},
    "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/battle-chess",
    "voice": "storyteller",
    "take": 6,
@@ -717,24 +717,24 @@
    "color": "#5a1a22",
    "disc": "bch3-disc.jpg",
    "back": {
-    "title": "Every capture is a fight.",
+    "title": "No piece goes quietly.",
     "text": "Full chess with living statues. Take a piece and the two of them settle it right there on the board, until one is rubble.",
     "pics": [
-     "bch31-queen.jpg",
-     "bch31-board.jpg",
-     "bch35-newarmies.jpg"
+     "bch38-queen.jpg",
+     "bch38-board.jpg",
+     "bch38-newarmies.jpg"
     ],
     "points": [
      "Twelve armies, eighteen places to play",
      "Join codes to play a friend",
-     "Tournaments against champions or your friends",
+     "A new puzzle every day",
      "Sixteen campaign battles, four bosses"
     ]
    },
    "manual": [
-    {"title": "Think ahead", "pic": "bch3-queen.jpg", "look": "bleed", "text": ["The fights look wild, but nobody wins by luck. What you learn here is strategy: see what the other side wants, and have a plan of your own.", "Before every move, ask yourself two things. What can they take? And what will they do next?"]},
+    {"title": "Think ahead", "pic": "bch38-knight.jpg", "look": "bleed", "text": ["The fights look wild, but nobody wins by luck. What you learn here is strategy: see what the other side wants, and have a plan of your own.", "Before every move, ask yourself two things. What can they take? And what will they do next?"]},
     {
-     "title": "How it plays", "pic": "bch31-board.jpg", "look": "snap",
+     "title": "How it plays", "pic": "bch38-board.jpg", "look": "snap",
      "text": [
       "It's chess, with every rule you know. The difference is what happens when you take something: the two pieces fight on that square while the others stand and watch.",
       "New to chess? How to play has twelve short lessons. The first opponents miss a lot, and each win brings a slightly sharper one."
@@ -797,7 +797,7 @@
      ]
     },
     {
-     "title": "Reading the dots", "pic": "bch31-board.jpg", "look": "foot", "at": "50% 60%", "icons": ["ico-ch-dot.svg", "ico-ch-ring.svg", "ico-ch-risk.svg"],
+     "title": "Reading the dots", "pic": "bch38-board.jpg", "look": "foot", "at": "50% 60%", "icons": ["ico-ch-dot.svg", "ico-ch-ring.svg", "ico-ch-risk.svg"],
      "list": [
       [
        "Blue dot",
@@ -811,7 +811,8 @@
        "Red dot with !",
        "You can go there, but you'll be taken. The piece will tell you what it thinks of that."
       ]
-     ]
+     ],
+     "text": ["That warning is a hint. You can switch hints off, there are none with a clock, and against a friend you both have to agree to them."]
     },
     {
      "title": "How they kill",
@@ -846,14 +847,14 @@
      ]
     },
     {
-     "title": "The armies", "pic": "bch34-tombguard.jpg", "look": "foot",
+     "title": "The armies", "pic": "bch38-tombguard.jpg", "look": "foot",
      "text": [
       "Statues, Knights, Legion, Arcanists, Celestials, War Machines, Bone Undead, Wraiths, the Tomb Guard, Vikings, Samurai and Pirates. All twelve are open from the start.",
-      "Each side picks its own army and two colors."
+      "Each side picks its own army. Every army has colors of its own, light for White and dark for Black."
      ]
     },
     {
-     "title": "Your opponent", "pic": "bch3-army.jpg", "look": "wide", "at": "50% 40%", "icons": ["ico-ch-scales.svg", "ico-ch-sword.svg", "ico-ch-castle-turret.svg", "ico-ch-mask-happy.svg", "ico-ch-coins.svg"],
+     "title": "Your opponent", "pic": "bch38-army.jpg", "look": "wide", "at": "50% 40%", "icons": ["ico-ch-scales.svg", "ico-ch-sword.svg", "ico-ch-castle-turret.svg", "ico-ch-mask-happy.svg", "ico-ch-coins.svg"],
      "list": [
       [
        "The Commander",
@@ -878,7 +879,7 @@
      ]
     },
     {
-     "title": "Play a friend", "pic": "bch31-lobby.jpg", "look": "top",
+     "title": "Play a friend", "pic": "bch38-lobby.jpg", "look": "top",
      "text": [
       "One of you presses Play a friend online and makes a code. The other types in the five letters, or opens the link.",
       "You set up the battle together. Either of you can change anything, and it starts when you both accept.",
@@ -888,15 +889,7 @@
      ]
     },
     {
-     "title": "The tournament",
-     "pic": "bch35-cup.jpg", "look": "foot",
-     "text": [
-      "Four cups: Bronze, Silver, Gold and Crown. Beat four champions in a row and the cup is yours. Win one to open the next.",
-      "You may lose once. Lose twice and the cup starts over, but everyone goes a little easier on you. You fight with your own army.", "Or play one with friends: up to eight of you join with a single code. Computer champions take the empty seats."
-     ]
-    },
-    {
-     "title": "Other ways to play", "pic": "bch33-boss.jpg", "look": "wide",
+     "title": "Other ways to play", "pic": "bch38-boss.jpg", "look": "wide",
      "list": [
       [
        "Campaign",
@@ -908,7 +901,7 @@
       ],
       [
        "Trophies",
-       "30 of them. They unlock colors, and the Golden Court at ten."
+       "28 of them. Ten open the Golden Court."
       ],
       [
        "Chess960",
@@ -926,47 +919,14 @@
     },
     {
      "title": "Places",
-     "maps": [
-      [
-       "Gothic Hall",
-       "bch3-hall.jpg"
-      ],
-      [
-       "Volcano",
-       "bch3-volcano.jpg"
-      ],
-      [
-       "Sunken Atlantis",
-       "bch3-ocean.jpg"
-      ],
-      [
-       "Snowy Longhouse",
-       "bch35-longhouse.jpg"
-      ],
-      [
-       "Blossom Garden",
-       "bch35-garden.jpg"
-      ],
-      [
-       "Pirate Deck",
-       "bch35-ship.jpg"
-      ],
-      [
-       "Machine Foundry",
-       "bch35-foundry.jpg"
-      ],
-      [
-       "Pharaoh's Tomb",
-       "bch34-tomb.jpg"
-      ]
-     ]
+     "maps": [["Sunken Atlantis", "bch38-ocean.jpg"], ["Cloud Summit", "bch38-sky.jpg"], ["Castle Courtyard", "bch38-castle.jpg"], ["Frozen Peak", "bch38-snow.jpg"]]
     }
    ],
    "tattoo": "bch3-tattoo.jpg",
    "theme": "bch-theme.mp3",
    "github": "beef-yogurt/Battle-Chess",
    "dates": {
-    "3.7.0": "2026-12-29",
+    "3.8.0": "2026-12-29", "3.7.0": "2026-12-29",
     "3.6.0": "2026-12-29",
     "3.5.0": "2026-12-29",
     "3.4.0": "2026-12-29",

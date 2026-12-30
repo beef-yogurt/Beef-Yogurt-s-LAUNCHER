@@ -1,13 +1,191 @@
 [
- {"version": "3.7.0", "date": "2026-12-29", "title": "The places, rebuilt", "notes": ["All eighteen places are new or improved, with real skies, fire, water and lava that move.", "Sunken Atlantis is now an undersea base with big windows, and the drowned temple lies outside.", "Starfield Void is a space station with a view of a ringed planet.", "Cloud Summit replaces Sky Isles: a temple terrace on a mountain above the clouds.", "Nothing gets between you and the board anymore when you look around."], "clips": []},
- {"version": "3.6.0", "date": "2026-12-29", "title": "Tournament with friends", "notes": ["Up to eight of you join a tournament with one code. The winner gets the cup.", "Too few friends? Computer champions take the empty seats.", "Vikings, Samurai, Pirates and War Machines each have two kills that only they know.", "Two new trophies, so there are 30.", "For a tournament with friends, all of you need this version."], "clips": [["packages/news/battle-chess/pirate-kraken.webp", "A Pirate calls the kraken"], ["packages/news/battle-chess/viking-dragon.webp", "A Viking dragon ship breaks through the board"]]},
- {"version": "3.5.0", "date": "2026-12-29", "title": "Vikings, Samurai and Pirates", "notes": ["Three new armies: Vikings, Samurai and Pirates, each with a place of its own.", "The robots are rebuilt from scratch as War Machines, with their own foundry.", "Tournament: beat four champions in a row to win a cup. There are four cups.", "The slimes and the golems have left the game.", "To play a friend, you both need this version."], "clips": [["packages/news/battle-chess/viking-knight.webp", "A Viking knight takes a queen"], ["packages/news/battle-chess/samurai-queen.webp", "A Samurai queen against a Pirate queen"], ["packages/news/battle-chess/machine-queen.webp", "A War Machine takes a queen"]]},
- {"version": "3.4.0", "date": "2026-12-29", "title": "The Tomb Guard", "notes": ["A new army: jackal heads, gold collars and curved blades. They fall apart into sand.", "A new place: Pharaoh's Tomb. Both are open from the start.", "Lighter on phones, so they stay cooler and run smoother.", "Play a friend shows who's beaten who. You both need this version.", "A clear message if a device can't draw in 3D."], "clips": [["packages/news/battle-chess/tomb-bishop.webp", "A bishop buries a knight"], ["packages/news/battle-chess/tomb-queen.webp", "A queen takes a queen"]]},
- {"version": "3.3.1", "date": "2026-12-28", "title": "A fairer fight for beginners", "notes": ["Campaign battles get easier each time you lose, and after three losses you can skip one.", "Campaign puzzles let you try again, and Hint shows you where to go.", "Easy opponents surrender when they're clearly beaten. You can refuse.", "Your first opponents are easier too."]},
- {"version": "3.3.0", "date": "2026-12-28", "title": "Bosses, puzzles and a third way to die", "notes": ["Every piece has a third finisher, and checkmate and promotion have scenes of their own.", "The campaign has 16 battles now. Four are bosses, who call for help when they're losing.", "A new puzzle every day.", "Twelve short lessons if you're new to chess.", "26 trophies that unlock new colors, and two new places.", "With a friend: best of 3 or 5, a king that taunts, and a link for people to watch. You both need this version.", "Tap during a fight to speed it up."], "clips": [["packages/news/battle-chess/checkmate.webp", "Checkmate"], ["packages/news/battle-chess/third-queen.webp", "A queen takes a queen"], ["packages/news/battle-chess/third-rook.webp", "A rook takes a knight"]]},
- {"version": "3.2.0", "date": "2026-12-28", "title": "Real sounds", "notes": ["Smashing stone, steel, blood, bones, cannon, lightning, footsteps and hooves are now real recordings.", "Knights neigh when they rear up."]},
- {"version": "3.1.0", "date": "2026-12-28", "title": "Fights on the board", "notes": ["Captures are fought on the real squares, with every other piece still standing around them.", "Blood stays on the board, and a piece that crosses it leaves a skid mark.", "A new main menu, clearer buttons, and captured pieces beside each player's name.", "Point at Play in a hint to see the move on the board.", "Phones can be held sideways.", "The gold border no longer flickers."], "clips": [["packages/news/battle-chess/board-queen.webp", "A queen takes a bishop"], ["packages/news/battle-chess/board-knight.webp", "A knight takes a pawn"], ["packages/news/battle-chess/board-king.webp", "A king takes a knight"]]},
- {"version": "3.0.0", "date": "2026-12-28", "title": "New armies, and battles with a friend", "notes": ["All ten armies are sculpted again, with faces, armor and joints that move.", "Every piece has two finishers and takes turns between them.", "Play a friend with a five-letter code. You set up the battle together, and it starts when you both accept.", "77 new sounds, and theme music."], "clips": [["packages/news/battle-chess/queen.webp", "A queen takes a bishop"], ["packages/news/battle-chess/king.webp", "A king takes a knight"], ["packages/news/battle-chess/knight.webp", "A knight takes a pawn"]]},
- {"version": "2.1.0", "date": "2026-12-28", "title": "Theme music", "notes": ["Music before the first move and after the last one."]},
- {"version": "2.0.0", "date": "2026-12-27", "title": "Living statues", "notes": ["Captures are fought out in the Pit.", "New: the Statues, the Gothic Hall, and an easier first opponent."]}
+ {
+  "version": "3.8.0",
+  "date": "2026-12-29",
+  "title": "No more blood",
+  "notes": [
+   "The blood is gone. Every army breaks like a statue now, with new sounds of stone, metal and bones.",
+   "Fixed: on an iPhone the board could go blank in the middle of a battle. It now comes back by itself at the same move, and long battles run lighter.",
+   "Every piece slides, and captured pieces lie beside the board broken the way they died.",
+   "A new main menu, trophies without scrolling, and you turn through the armies to pick one.",
+   "Hints can be switched off. They're never there with a clock, and against a friend only if you both agree.",
+   "On a clock, easy opponents take their time.",
+   "The tournament has left the game. To play a friend, you both need this version."
+  ],
+  "clips": [
+   [
+    "packages/news/battle-chess/queen-2.webp",
+    "A queen takes a pawn"
+   ],
+   [
+    "packages/news/battle-chess/rook-2.webp",
+    "A rook takes a knight"
+   ]
+  ]
+ },
+ {
+  "version": "3.7.0",
+  "date": "2026-12-29",
+  "title": "The places, rebuilt",
+  "notes": [
+   "All eighteen places are new or improved, with real skies, fire, water and lava that move.",
+   "Sunken Atlantis is now an undersea base with big windows, and the drowned temple lies outside.",
+   "Starfield Void is a space station with a view of a ringed planet.",
+   "Cloud Summit replaces Sky Isles: a temple terrace on a mountain above the clouds.",
+   "Nothing gets between you and the board anymore when you look around."
+  ],
+  "clips": []
+ },
+ {
+  "version": "3.6.0",
+  "date": "2026-12-29",
+  "title": "Tournament with friends",
+  "notes": [
+   "Up to eight of you join a tournament with one code. The winner gets the cup.",
+   "Too few friends? Computer champions take the empty seats.",
+   "Vikings, Samurai, Pirates and War Machines each have two kills that only they know.",
+   "Two new trophies, so there are 30.",
+   "For a tournament with friends, all of you need this version."
+  ],
+  "clips": [
+   [
+    "packages/news/battle-chess/pirate-kraken-2.webp",
+    "A Pirate calls the kraken"
+   ],
+   [
+    "packages/news/battle-chess/viking-dragon-2.webp",
+    "A Viking dragon ship breaks through the board"
+   ]
+  ]
+ },
+ {
+  "version": "3.5.0",
+  "date": "2026-12-29",
+  "title": "Vikings, Samurai and Pirates",
+  "notes": [
+   "Three new armies: Vikings, Samurai and Pirates, each with a place of its own.",
+   "The robots are rebuilt from scratch as War Machines, with their own foundry.",
+   "Tournament: beat four champions in a row to win a cup. There are four cups.",
+   "The slimes and the golems have left the game.",
+   "To play a friend, you both need this version."
+  ],
+  "clips": [
+   [
+    "packages/news/battle-chess/viking-knight-2.webp",
+    "A Viking knight takes a queen"
+   ],
+   [
+    "packages/news/battle-chess/samurai-queen-2.webp",
+    "A Samurai queen against a Pirate queen"
+   ]
+  ]
+ },
+ {
+  "version": "3.4.0",
+  "date": "2026-12-29",
+  "title": "The Tomb Guard",
+  "notes": [
+   "A new army: jackal heads, gold collars and curved blades. They fall apart into sand.",
+   "A new place: Pharaoh's Tomb. Both are open from the start.",
+   "Lighter on phones, so they stay cooler and run smoother.",
+   "Play a friend shows who's beaten who. You both need this version.",
+   "A clear message if a device can't draw in 3D."
+  ],
+  "clips": []
+ },
+ {
+  "version": "3.3.1",
+  "date": "2026-12-28",
+  "title": "A fairer fight for beginners",
+  "notes": [
+   "Campaign battles get easier each time you lose, and after three losses you can skip one.",
+   "Campaign puzzles let you try again, and Hint shows you where to go.",
+   "Easy opponents surrender when they're clearly beaten. You can refuse.",
+   "Your first opponents are easier too."
+  ]
+ },
+ {
+  "version": "3.3.0",
+  "date": "2026-12-28",
+  "title": "Bosses, puzzles and a third way to die",
+  "notes": [
+   "Every piece has a third finisher, and checkmate and promotion have scenes of their own.",
+   "The campaign has 16 battles now. Four are bosses, who call for help when they're losing.",
+   "A new puzzle every day.",
+   "Twelve short lessons if you're new to chess.",
+   "26 trophies that unlock new colors, and two new places.",
+   "With a friend: best of 3 or 5, a king that taunts, and a link for people to watch. You both need this version.",
+   "Tap during a fight to speed it up."
+  ],
+  "clips": [
+   [
+    "packages/news/battle-chess/checkmate-2.webp",
+    "Checkmate"
+   ]
+  ]
+ },
+ {
+  "version": "3.2.0",
+  "date": "2026-12-28",
+  "title": "Real sounds",
+  "notes": [
+   "Smashing stone, steel, bones, cannon, lightning, footsteps and hooves are now real recordings.",
+   "Knights neigh when they rear up."
+  ]
+ },
+ {
+  "version": "3.1.0",
+  "date": "2026-12-28",
+  "title": "Fights on the board",
+  "notes": [
+   "Captures are fought on the real squares, with every other piece still standing around them.",
+   "A new main menu, clearer buttons, and captured pieces beside each player's name.",
+   "Point at Play in a hint to see the move on the board.",
+   "Phones can be held sideways.",
+   "The gold border no longer flickers."
+  ],
+  "clips": []
+ },
+ {
+  "version": "3.0.0",
+  "date": "2026-12-28",
+  "title": "New armies, and battles with a friend",
+  "notes": [
+   "All ten armies are sculpted again, with faces, armor and joints that move.",
+   "Every piece has two finishers and takes turns between them.",
+   "Play a friend with a five-letter code. You set up the battle together, and it starts when you both accept.",
+   "77 new sounds, and theme music."
+  ],
+  "clips": [
+   [
+    "packages/news/battle-chess/king-2.webp",
+    "A king takes a knight"
+   ],
+   [
+    "packages/news/battle-chess/knight-2.webp",
+    "A Viking knight takes a bishop"
+   ],
+   [
+    "packages/news/battle-chess/bishop-2.webp",
+    "A bishop takes a rook"
+   ]
+  ]
+ },
+ {
+  "version": "2.1.0",
+  "date": "2026-12-28",
+  "title": "Theme music",
+  "notes": [
+   "Music before the first move and after the last one."
+  ]
+ },
+ {
+  "version": "2.0.0",
+  "date": "2026-12-27",
+  "title": "Living statues",
+  "notes": [
+   "Captures are fought out in the Pit.",
+   "New: the Statues, the Gothic Hall, and an easier first opponent."
+  ]
+ }
 ]
