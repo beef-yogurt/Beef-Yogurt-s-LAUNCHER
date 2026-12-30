@@ -29,3 +29,8 @@
 [data-paper=oldbook] .in:not(:has(dl)) > p:first-of-type::first-letter { font: 900 2.9em/.8 Chess; float: left; color: var(--c); padding: .06em .1em 0 0; }
 [data-paper=chat] .page h3 { margin-left: calc(-.4 * var(--mx)); margin-right: calc(-.4 * var(--mx)); }
 [data-paper=oldbook] .page:not(.front) .no { padding: 0 .7em; bottom: calc(var(--ph) * .028); }
+/* paper with a printed border: every picture stays inside it, whole, and never runs to the edge of the page */
+:is([data-paper=scorecard], [data-paper=oldbook]) .page :is(.look-bleed, .look-wide, .look-foot) .pic { width: 100%; height: calc(var(--ph) * .36 * var(--pic, 1)); margin-left: 0; margin-right: 0; } :is([data-paper=scorecard], [data-paper=oldbook]) .page .look-bleed .pic { margin-top: 0; }
+:is([data-paper=scorecard], [data-paper=oldbook]) .look-foot { height: 100%; } :is([data-paper=scorecard], [data-paper=oldbook]) .page:is(:has(.look-foot), :has(.look-side)) .no { color: inherit; text-shadow: none; }
+:is([data-paper=scorecard], [data-paper=oldbook]) .page .look-side .pic { top: 0; height: 100%; width: 34%; } :is([data-paper=scorecard], [data-paper=oldbook]) .page.l .look-side .pic { left: 0; } :is([data-paper=scorecard], [data-paper=oldbook]) .page.r .look-side .pic { right: 0; } :is([data-paper=scorecard], [data-paper=oldbook]) .page.l .look-side { padding-left: 39%; } :is([data-paper=scorecard], [data-paper=oldbook]) .page.r .look-side { padding-right: 39%; }
+:is([data-paper=scorecard], [data-paper=oldbook]) .look-two .snaps span { width: 53%; } :is([data-paper=scorecard], [data-paper=oldbook]) .page .look-two .pic { height: calc(var(--ph) * .22 * var(--pic, 1)); }
