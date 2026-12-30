@@ -34,7 +34,7 @@ function status() {
 const ahead = g => g?.upcoming && new Date(g.upcoming.date + 'T23:59:59') > new Date() ? g.upcoming : null;
 function draw() {
   if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.all].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo, g.github, g.kind, g.line, g.sticker, g.sub, g.second?.name, g.second?.disc]));
-  if (list !== shown) { shown = list; shelf?.games(S.all, S.games.map(g => g.id)); } else shelf?.order(S.games.map(g => g.id));
+  if (list !== shown) { shown = list; shelf?.games(S.all, S.games.map(g => g.id), G()?.id); } else shelf?.order(S.games.map(g => g.id));
   if (mode === 'shelf') side = 0; const song = facing(g).theme; Sound.theme((!going || going === 'clean') && mode !== 'shelf' && song && !lost.has(g.id) ? 'art/' + song : '');
   Sound.fan(deck.on, S.games.some(g => g.running)); Sound.air((mode === 'shelf' || !g.theme) && !going && !S.games.some(g => g.running));
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
