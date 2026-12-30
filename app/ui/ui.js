@@ -51,6 +51,11 @@ function draw() {
 let slid = 0, sleeve = 0; const shuffle = () => { const t = performance.now(); if (t - slid < 80) return; slid = t; sleeve = (sleeve + 1 + (Math.random() * 2 | 0)) % 3; Sound.play('shuffle-' + (sleeve + 1), .28 + Math.random() * .05); };
 /* the lettering of the manuals, ready before one is opened */ setTimeout(() => ['Field', 'Arcade', 'Marker', 'Typewriter', 'Club', 'Chess', 'Garage'].forEach(f => document.fonts?.load(`40px ${f}`).catch(() => { })), 3000);
 const page = repo => open('https://github.com/' + repo, '_blank', 'noopener');
+/** GitHub: the page of the project in front, or the launcher's own */
+function hubIt() {
+  const g = G(), one = (repo, name, line) => `<button value="${esc(repo)}"><b>${esc(name)}</b><small>${esc(line)}</small></button>`;
+  ask('Open on GitHub', (!g || g.github ? '' : `<p>${esc(g.name)} isn't on GitHub yet.</p>`) + `<div class="gets">${g?.github ? one(g.github, g.name, 'Its own GitHub page') : ''}${one(document.body.dataset.repo, 'The launcher', 'Its own GitHub page')}</div>`, '', page, 'dl');
+}
 /** Direct download: the project in front, or the whole launcher, in the kind of file this device can open */
 const KINDS = { '.apk': 'Android app', '.exe': 'Windows installer', '.dmg': 'Mac app', '.AppImage': 'Linux app', '.zip': 'zip file' };
 function fetchIt(os = launcher.os) {
@@ -203,7 +208,7 @@ const give = $('#give'); if (give) {
 }
 document.addEventListener('click', e => {
   if (e.target.closest('#give, #brand')) return; const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.tab) return toTab(b.dataset.tab); if (b.dataset.win) return launcher.win(b.dataset.win); if (b.closest('dialog')) return box.close(b.value || 'no'); if (b.id === 'self') return launcher.do('restart'); if (b.id === 'app') return fetchIt(); if (b.id === 'hub') return page(document.body.dataset.repo);
+  if (b.dataset.tab) return toTab(b.dataset.tab); if (b.dataset.win) return launcher.win(b.dataset.win); if (b.closest('dialog')) return box.close(b.value || 'no'); if (b.id === 'self') return launcher.do('restart'); if (b.id === 'app') return fetchIt(); if (b.id === 'hub') return hubIt();
   const g = G(), a = b.dataset.act; if (!g || !a) return; if (a === 'fwd') return book.turn(1); if (a === 'back') return book.turn(-1); if (a === 'shut') return book.shut();
   if (a === 'open') return go('open'); if (a === 'close') return go('shelf'); if (a === 'take') return go('disc'); if (a === 'putback') return go('open'); if (a === 'read') return book.open(facing(g)); if (a === 'other') return flipDisc(); if (a === 'turn') { turned = !turned; return draw(); }
   if (a === 'news') return news(g); if (a === 'github') return page(g.github);
