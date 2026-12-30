@@ -35,6 +35,9 @@ module.exports = id => {
     win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(have.serve ? HOME : 'app://game/')) e.preventDefault(); });
     win.webContents.on('before-input-event', (e, i) => { if (i.type === 'keyDown' && (i.key === 'F11' || (i.alt && i.key === 'Enter'))) { win.setFullScreen(!win.isFullScreen()); e.preventDefault(); } });
     session.defaultSession.setDisplayMediaRequestHandler((_r, done) => desktopCapturer.getSources({ types: ['screen'] }).then(s => done(s[0] ? { video: s[0], ...(process.platform === 'win32' ? { audio: 'loopback' } : {}) } : {})).catch(() => done({})));
+    // a controller's motion sensor, for games that let you look round by tilting it: only the game's own page, and only these controllers
+    const pad = d => (d.vendorId === 0x54c && [0x5c4, 0x9cc, 0xba0, 0xce6, 0xdf2].includes(d.productId)) || (d.vendorId === 0x57e && d.productId === 0x2009);
+    session.defaultSession.setDevicePermissionHandler(d => d.deviceType === 'hid' && String(d.origin).startsWith('app://game') && pad(d.device));
     if (have.serve) await serve(); win.loadURL(HOME);
   });
 };
