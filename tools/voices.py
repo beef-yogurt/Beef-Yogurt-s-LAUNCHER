@@ -11,7 +11,7 @@ ROOM = 'aecho=0.9:0.7:32:0.06'  # a hint of a room, no more: the owner found the
 CAST = {
   'radio': ({'am_onyx': .7, 'am_fenrir': .3}, 1.14, 'en-us', 'highpass=f=320,lowpass=f=3600,acompressor=threshold=-20dB:ratio=5:makeup=3,volume=1.1'),  # squad leader on the radio
   'cheerful': ({'am_puck': .8, 'am_eric': .2}, 1.12, 'en-us', 'asetrate=24000*1.04,aresample=24000'),
-  'aussie': ({'bm_george': .5, 'am_puck': .5}, 1.12, 'en-gb', 'anull'),  # Trigger Line is read by an Australian man made with Soundza (see CLAUDE.md). This one only stands in for a page that is new
+  'aussie': ({'bm_george': .5, 'am_puck': .5}, 1.12, 'en-gb', 'anull'),  # Trigger Line is read by an Australian man made with Soundza (see CLAUDE.md). Never used for it: a new page stays quiet until it's recorded
   'commentator': ({'bm_george': .6, 'bm_lewis': .4}, 1.08, 'en-gb', 'lowpass=f=7500'),  # hushed, at the golf course
   'storyteller': ({'bm_fable': .5, 'bm_lewis': .5}, 1.1, 'en-gb', 'asetrate=24000*0.9,aresample=24000,' + ROOM),  # deep and slow
   'mechanic': ({'am_michael': .7, 'am_adam': .3}, 1.14, 'en-us', 'anull'),
@@ -28,7 +28,9 @@ js = "const vm=require('vm'),fs=require('fs');const V=vm.runInNewContext(fs.read
 jobs = json.loads(subprocess.check_output(['node', '-e', js])); want = {j['file'] for j in jobs}
 for f in os.listdir('art'):
   if f.startswith('say-') and f not in want: os.remove('art/' + f)
-todo = [j for j in jobs if not os.path.exists('art/' + j['file'])]; print(len(todo), 'pages to record')
+# read by voices made elsewhere (CLAUDE.md): a page of theirs that isn't recorded yet stays quiet, the owner wants no other voice in between
+BYHAND = {'trigger-line', 'zero-margin'}
+todo = [j for j in jobs if j['id'] not in BYHAND and not os.path.exists('art/' + j['file'])]; print(len(todo), 'pages to record')
 if todo: k = Kokoro(os.path.join(sys.argv[1], 'kokoro-v1.0.onnx'), os.path.join(sys.argv[1], 'voices-v1.0.bin'))
 # a year is said in two halves, nineteen ninety-four. Left alone it came out as nineteen hundred ninety-four
 years = lambda t: re.sub(r'\b(1[6-9]|20)([1-9]\d)\b(?![,.]\d|%)', r'\1 \2', t)

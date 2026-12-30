@@ -311,7 +311,7 @@
      ]
     },
     {
-     "title": "Fighting", "pic": "draw-tl-fighting.png",
+     "title": "Fighting", "pic": "draw-tl-fighting-2.png",
      "keys": [
       [
        "Left mouse",
@@ -360,6 +360,10 @@
       [
        "T",
        "Smoke, thrown the same way"
+      ],
+      [
+       "X or 4",
+       "Your class's launcher. Hold to aim, let go to fire"
       ]
      ]
     },
@@ -368,19 +372,19 @@
      "list": [
       [
        "Assault",
-       "Reloads 12% faster."
+       "The one for everything. Rifles that reach right across the map, the quickest reload, and a grenade tube under the barrel."
       ],
       [
        "Recon",
-       "Sprints 6% faster."
+       "Fast legs, short guns. Slip round the side and empty four grenades at their feet."
       ],
       [
        "Support",
-       "Recovers from hits sooner."
+       "Slow, stubborn and very loud. Bullets for days, and a rocket for whoever is still standing."
       ]
      ],
      "text": [
-      "Each class has its own weapons and its own ranks."
+      "Not sure? Start with Assault. Every class ranks up on its own and opens new guns as it goes."
      ]
     },
     {
