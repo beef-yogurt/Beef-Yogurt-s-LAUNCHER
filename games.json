@@ -700,7 +700,7 @@
    },
   {
    "id": "battle-chess",
-   "upcoming": {"date": "2027-01-01", "text": "Version 3.6 for Windows, Mac, Linux and Android. The browser already has it."},
+   "upcoming": {"date": "2027-01-01", "text": "Version 3.7 for Windows, Mac, Linux and Android. The browser already has it."},
    "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/battle-chess",
    "voice": "storyteller",
    "take": 6,
@@ -962,6 +962,7 @@
    "theme": "bch-theme.mp3",
    "github": "beef-yogurt/Battle-Chess",
    "dates": {
+    "3.7.0": "2026-12-29",
     "3.6.0": "2026-12-29",
     "3.5.0": "2026-12-29",
     "3.4.0": "2026-12-29",
