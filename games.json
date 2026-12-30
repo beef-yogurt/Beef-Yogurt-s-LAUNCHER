@@ -7,7 +7,7 @@
    "dates": {"2.9": "2026-12-28", "2.5": "2026-12-28", "2.4": "2026-12-28", "2.3": "2026-12-27", "2.2": "2026-12-27", "2.1": "2026-12-27"},
    "name": "Cover Break",
    "made": "December 26, 2026",
-   "art": "break-cover.jpg",
+   "art": "cb-cover.jpg",
    "logo": "cb-logo.png", "line": "cover-break-line.png",
    "type": "condensed",
    "paper": "field",
@@ -129,7 +129,7 @@
      ]
     },
     {
-     "title": "Pick a class", "pic": "break-cover.jpg", "look": "side", "at": "50% 30%", "icons": ["ico-cb-shield.svg", "ico-cb-binoculars.svg", "ico-cb-first-aid-kit.svg"],
+     "title": "Pick a class", "pic": "cb-cover.jpg", "look": "side", "at": "50% 30%", "icons": ["ico-cb-shield.svg", "ico-cb-binoculars.svg", "ico-cb-first-aid-kit.svg"],
      "list": [
       [
        "Assault",
@@ -594,7 +594,7 @@
      "early": "Early development. Not the final look.",
      "art": "zm-cover-3.jpg",
      "sticker": "coming-soon-sticker.png",
-     "logo": "zm-logo-2.png",
+     "theme": "zm-theme.mp3", "logo": "zm-logo-2.png",
      "line": "zm-line-2.png",
      "type": "condensed",
      "paper": "flightlog",

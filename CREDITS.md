@@ -20,6 +20,7 @@ The launcher itself is free to use, change and share under the [MIT license](LIC
 | Icons in the manuals | [Phosphor Icons](https://phosphoricons.com), colored. The chess squares and the goat are original | MIT |
 | Trigger Line's narrator | AI speech made with [Soundza](https://soundza.com) | Soundza license, not covered by the MIT license |
 | Battle Royale theme of Two Tap | Made with AI by [Soundza](https://soundza.com) | Soundza license, not covered by the MIT license |
+| Zero Margin's theme | Mixed by Claude from "Solo Fingerpicked Steel-String Guitar 3" (made with AI) and "Polar Wind 4" by [Soundza](https://soundza.com), with a hum made for it | Soundza license, not covered by the MIT license |
 | Voices in the manuals | Made with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) | Apache 2.0 |
 | Case and disc clicks in this copy | Made with ElevenLabs | Not covered by the MIT license |
 | Tray sounds in this copy | Pixabay, by tohubohu | [Pixabay license](https://pixabay.com/service/license-summary/), not covered by the MIT license |

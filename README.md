@@ -23,7 +23,7 @@ On a computer, the app downloads the newest version of every project for you. On
 
 ## On the shelf
 
-![Seven cases on a wooden counter in front of purple wallpaper, with a disc player](docs/launcher.jpg)
+![Cases on a wooden counter in front of purple wallpaper, with a disc player](docs/launcher.jpg)
 
 | | |
 |---|---|
