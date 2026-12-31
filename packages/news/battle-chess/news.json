@@ -1,5 +1,15 @@
 [
  {
+  "version": "3.8.1",
+  "date": "2026-12-30",
+  "title": "No more waiting",
+  "notes": [
+   "Without a clock, the enemy answers right away. On a clock it still stops to think.",
+   "Fixed: on a small phone held sideways, buttons covered part of the main menu."
+  ],
+  "clips": []
+ },
+ {
   "version": "3.8.0",
   "date": "2026-12-29",
   "title": "No more blood",
