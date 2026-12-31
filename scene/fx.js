@@ -75,7 +75,7 @@ export function effects(ren, sc, cam, key, rimL) {
     if (key.shadow.mapSize.x !== L.map) { key.shadow.map?.dispose(); key.shadow.map = null; key.shadow.mapSize.set(L.map, L.map); } dirty = false;
   }
   const api = {
-    v, MOODS, TONES, LEVELS, START, /** how high the two steps of the counter are */ tops: [0, 0], /** how much what's behind goes soft, and how far away the sharp thing is */ focus: 0, sharp: 6, /** dust moves by itself, so something has to keep drawing */ alive: () => v.on && v.air > 0 && !!LEVELS[v.level].air && !still.matches, 
+    v, MOODS, TONES, LEVELS, START, /** how high the two steps of the counter are */ tops: [0, 0], /** how much what's behind goes soft, and how far away the sharp thing is */ focus: 0, sharp: 6, /** dust moves by itself, so something has to keep drawing */ alive: () => v.on && v.air > 0 && !!LEVELS[v.level].air, 
     /** how sharp the picture is at most */ ratio: () => v.on ? LEVELS[v.level].ratio : 2, /** how long the last picture took, while things move */ time(ms) { if (!v.on) return; const i = speed.feed(ms); if (i !== null) { api.set({ level: i }); try { localStorage.setItem('fine', JSON.stringify([i, Date.now()])); } catch { } } }, resized() { dirty = true; }, change: () => { },
     set(o) { const l = v.level, on = v.on; Object.assign(v, o); if (v.level !== l || v.on !== on) { dirty = true; if (plain()) drop(); api.change(true); } else api.change(false); },
     /** these shine by themselves, so they get the glow. Values made for the screen are kept as they are */
@@ -84,7 +84,7 @@ export function effects(ren, sc, cam, key, rimL) {
     fake(m, k = .4) { fakes.push([m, m.opacity, k]); }, unfake(l) { for (let i = fakes.length; i--;) if (l.includes(fakes[i][0])) fakes.splice(i, 1); }, solid(o) { o.traverse(m => { if (!m.isMesh) return; const l = [m.material].flat(); m.castShadow = l.some(q => q.visible && !q.transparent); m.receiveShadow = l.some(q => q.isMeshStandardMaterial); }); },
     compile(s) { if (!plain() && rt) ren.setRenderTarget(rt); ren.compile(s, cam); ren.setRenderTarget(null); },
     draw(dusk, dt) {
-      const m = v.on ? MOODS[v.mood] : OLD, ex = (1.18 - .87 * dusk) * (v.on ? v.exposure : 1), k = still.matches ? 1 : 1 - Math.exp(-5 * dt); let moving = false;
+      const m = v.on ? MOODS[v.mood] : OLD, ex = (1.18 - .87 * dusk) * (v.on ? v.exposure : 1), k = 1 - Math.exp(-5 * dt); let moving = false;
       if (was.env !== m) { was.env = m; sc.environment = room(v.on ? v.mood : 'Room'); }
       goal.set(m.key[0]); lamp.key.lerp(goal, k); goal.set(m.rim[0]); lamp.rim.lerp(goal, k); lamp.k = mix(lamp.k, m.key[1], k); lamp.r = mix(lamp.r, m.rim[1], k); lamp.at.lerp(goalAt.set(...m.at), k); if (Math.abs(lamp.k - m.key[1]) + Math.abs(lamp.r - m.rim[1]) + lamp.at.distanceTo(goalAt) > .004) moving = true;
       ren.toneMappingExposure = ex; sc.environmentIntensity = (.62 - .16 * dusk) * m.env * (v.on ? v.env : 1); key.color.copy(lamp.key).lerp(AMBER, dusk * .3); rimL.color.copy(lamp.rim).lerp(AMBER, dusk * .3); key.intensity = lamp.k * (v.on ? v.key : 1); rimL.intensity = lamp.r * (v.on ? v.rim : 1); key.position.copy(lamp.at);
@@ -104,5 +104,5 @@ export function effects(ren, sc, cam, key, rimL) {
     gain() { return v.on && v.grade ? [1 + v.warm * .16 + v.tint * .05, 1 + v.warm * .02 - v.tint * .10, 1 - v.warm * .20 + v.tint * .05] : [1, 1, 1]; },
   }; const gl = ren.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info'), able = ren.extensions.has('EXT_color_buffer_float') || ren.extensions.has('EXT_color_buffer_half_float'); let first = able ? guess({ touch: matchMedia('(pointer: coarse)').matches, cores: navigator.hardwareConcurrency, memory: navigator.deviceMemory, renderer: String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) }) : 4;
   // what it found here last time. After a week it tries one level finer again
-  if (able) try { const [i, t] = JSON.parse(localStorage.getItem('fine')); if (LEVELS[i]) first = Date.now() - t < 6048e5 ? i : Math.max(0, i - 1); } catch { } v.level = first; const speed = pace(first, LEVELS.length); const still = matchMedia('(prefers-reduced-motion: reduce)'); return api;
+  if (able) try { const [i, t] = JSON.parse(localStorage.getItem('fine')); if (LEVELS[i]) first = Date.now() - t < 6048e5 ? i : Math.max(0, i - 1); } catch { } v.level = first; const speed = pace(first, LEVELS.length); return api;
 }

@@ -1,6 +1,6 @@
 // The light's pull chain. It hangs from under the last tab, swings when you move it, and has to be pulled down until it clicks.
 const Cord = onPull => {
-  const c = document.getElementById('chain'), b = document.getElementById('cord'), g = c.getContext('2d'), N = 15, calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const c = document.getElementById('chain'), b = document.getElementById('cord'), g = c.getContext('2d'), N = 15;
   let P = [], W = 0, H = 0, ax = 0, ay = 0, len = 0, give = 0, dx = 0, dy = 1, hold = null, fired = false, run = false, last = 0, rest = 0, bead = null;
   function layout() {
     if (document.documentElement.classList.contains('dive')) return; // the tabs are on their way up
@@ -24,7 +24,7 @@ const Cord = onPull => {
     if (!hold) { if (end.x > W - 9) { end.x = W - 9; end.px = end.x + (end.x - end.px) * -.4; } if (end.x < 9) end.x = 9; }
   }
   function frame(now) {
-    let t = Math.min(.05, (now - last) / 1000); last = now; if (calm.matches && !hold) { give = 0; P.forEach((p, i) => { p.x = p.px = ax; p.y = p.py = ay + len * i / (N - 1); }); } else for (const h = 1 / 240; t > 0; t -= h) step(Math.min(h, t));
+    let t = Math.min(.05, (now - last) / 1000); last = now; for (const h = 1 / 240; t > 0; t -= h) step(Math.min(h, t));
     const e = P[N - 1]; rest = !hold && Math.hypot(e.x - e.px, e.y - e.py) < .012 && Math.abs(e.x - ax) < .7 && give < .1 ? rest + 1 : 0; draw(); if (rest > 25) run = false; else requestAnimationFrame(frame);
   }
   function draw() {
@@ -38,5 +38,5 @@ const Cord = onPull => {
   b.addEventListener('pointermove', e => { if (!hold) return; const p = at(e); hold.x = p.x - hold.ox; hold.y = p.y - hold.oy; hold.far = Math.max(hold.far, Math.hypot(p.x - hold.x0, p.y - hold.y0)); wake(); });
   const drop = () => { if (!hold) return; const tap = hold.far < 4; hold = null; if (tap) P[N - 1].px = P[N - 1].x - 1.6; /* a tap only sets it swinging */ wake(); }; b.addEventListener('pointerup', drop); b.addEventListener('pointercancel', drop);
   b.addEventListener('click', e => { if (e.detail) return; onPull('down'); setTimeout(() => onPull('up'), 130); give = 14; dx = 0; dy = 1; fired = false; wake(); }); // from the keyboard
-  new ResizeObserver(layout).observe(c.parentElement); new ResizeObserver(layout).observe(document.getElementById('tabs')); document.fonts?.ready.then(layout); layout(); return { wake, /** something landed on the counter: the chain shivers */ knock(k) { if (calm.matches || hold) return; for (let i = 1; i < N; i++) P[i].px += Math.min(1.5, k) * .32 * i / N; wake(); } };
+  new ResizeObserver(layout).observe(c.parentElement); new ResizeObserver(layout).observe(document.getElementById('tabs')); document.fonts?.ready.then(layout); layout(); return { wake, /** something landed on the counter: the chain shivers */ knock(k) { if (hold) return; for (let i = 1; i < N; i++) P[i].px += Math.min(1.5, k) * .32 * i / N; wake(); } };
 };

@@ -91,12 +91,12 @@ function touch(h) {
 }
 /** the player: Power, Open and Play. Pulling a disc switches it on and opens it by itself */
 const say = (t, ms = 2200) => { note = t; draw(); clearTimeout(say.t); say.t = setTimeout(() => { note = ''; draw(); }, ms); };
-const drawer = open => { if (deck.open === open) return; deck.open = open; if (shelf && !shelf.still()) Sound.play(open ? 'tray-open' : 'tray-close'); };
+const drawer = open => { if (deck.open === open) return; deck.open = open; if (shelf) Sound.play(open ? 'tray-open' : 'tray-close'); };
 function press(a) {
   if (going || !S) return; shelf?.press(a); if (a !== 'power' || deck.on) Sound.play('press', .5); /* the start-up sound begins with its own click */ note = ''; clearTimeout(shutting);
   if (a === 'power') { deck.on = !deck.on; if (!deck.on) { drawer(false); keep = false; } }
   if (a === 'eject') { deck.on = true; drawer(!deck.open); keep = deck.open; if (deck.open && deck.disc && !S.games.some(g => g.id === deck.disc)) toTab('all'); }
-  if (a === 'start') { deck.on = true; if (deck.disc) launcher.wide?.(); keep = false; if (!shelf || shelf.still() || shelf.laid()) drawer(false); else shutting = setTimeout(() => { drawer(false); draw(); }, 1100); /* pressed while the disc is still on its way: it gets there first */ const g = S.all.find(g => g.id === deck.disc); if (g) return void enter(g); return say('No disc'); }
+  if (a === 'start') { deck.on = true; if (deck.disc) launcher.wide?.(); keep = false; if (!shelf || shelf.laid()) drawer(false); else shutting = setTimeout(() => { drawer(false); draw(); }, 1100); /* pressed while the disc is still on its way: it gets there first */ const g = S.all.find(g => g.id === deck.disc); if (g) return void enter(g); return say('No disc'); }
   draw();
 }
 /* a drawer that opened by itself shuts by itself. One you opened with the button stays open until you close it */
@@ -115,7 +115,7 @@ function drop({ id, home, back, thrown }) { if (back) { mode = 'open'; Sound.pla
 function unload(i) { clearTimeout(shutting); deck.disc = ''; Sound.play('disc-out', .5); sel = i; mode = 'open'; draw(); }
 /** everything in one go, for the keyboard: case open, disc in, play */
 async function play(g) {
-  if (going || !S) return; if (!lost.has(g.id)) launcher.wide?.(); if (!shelf || shelf.still() || g.running) { deck.disc = g.id; deck.on = true; return enter(g, true); }
+  if (going || !S) return; if (!lost.has(g.id)) launcher.wide?.(); if (!shelf || g.running) { deck.disc = g.id; deck.on = true; return enter(g, true); }
   if (lost.has(g.id)) { mode = 'open'; return say('No disc'); }
   if (deck.disc !== g.id) { going = true; try { if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(500); } deck.on = true; drawer(true); mode = 'disc'; Sound.play('disc-out', .6); draw(); await wait(950); seat(g.id); mode = 'open'; draw(); await wait(1200); } finally { going = false; } }
   if (deck.open) { drawer(false); draw(); await wait(900); } return enter(g, true);
@@ -125,7 +125,7 @@ async function play(g) {
 const washed = new Set(), wash = g => washed.add(g.id); try { localStorage.removeItem('washed'); } catch { }
 const canClean = g => !!shelf && g.state !== 'soon' && !lost.has(g.id) && deck.disc !== g.id;
 async function clean(g) {
-  if (going || !S || !canClean(g)) return; if (shelf.still()) { Sound.play('wipe', .45); wash(g); return draw(); } const from = mode, hand = mode === 'disc'; going = 'clean'; Sound.duck(true); turned = false; /* the player's drawer stays as it is */
+  if (going || !S || !canClean(g)) return; const from = mode, hand = mode === 'disc'; going = 'clean'; Sound.duck(true); turned = false; /* the player's drawer stays as it is */
   try {
     if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(650); } if (!hand) Sound.play('disc-out', .6); mode = 'disc'; draw();
     await Promise.race([new Promise(done => shelf.spit([{ at: .75, f: () => Sound.play('spit', .8) }, { at: 4.1, f: () => Sound.play('wipe', .45) }, { at: 7.5, f: done }], hand)), wait(15000)]); wash(g); if (!hand) { mode = 'open'; Sound.play('disc-out', .3); draw(); await wait(700); }
@@ -139,7 +139,7 @@ async function enter(g, sure) {
   if (going) return; if (g.running) return launcher.do('play', g.id); if (g.job) return say('Still copying'); if (!WEB && g.state === 'new') { launcher.do('install', g.id); return say('Installing'); } if (!sure && !WEB && g.state === 'update' && !S.set.auto) return news(g);
   going = true; deck.played = g.id; if (WEB) launcher.warm(g); draw();
   try {
-    if (!await launcher.do('fresh', g.id)) return; const id = g.id; if (!shelf || shelf.still()) return void await launcher.do('play', id);
+    if (!await launcher.do('fresh', g.id)) return; const id = g.id; if (!shelf) return void await launcher.do('play', id);
     const ready = launcher.do('load', id); /* the game loads while the disc settles and the drawer shuts. Flying in any sooner, the tray would lie on top of the code */ const until = async (ok, ms) => { for (const t = performance.now(); !ok() && performance.now() - t < ms;) await wait(30); };
     await until(shelf.laid, 2000); clearTimeout(shutting); drawer(false); draw(); await until(shelf.shut, 2500); const t0 = performance.now(); let deep; const inside = new Promise(r => deep = r); setTimeout(deep, 6000);
     document.documentElement.classList.add('dive'); /* the chain, the logo and the tabs lie on top of the room: they slide up under the top border before the camera flies in */ shelf.enter([{ at: .1, f: () => Sound.play('load', .8) }, { at: .4, f: () => Rain.start(g.name, 'Loading') }, { at: 3.6, f: deep }]); await inside; await Promise.race([ready, wait(9000)]); if (window.__trip) window.__trip.push(performance.now() - t0); await launcher.do('show', id); await wait(500);
@@ -188,10 +188,10 @@ const book = (() => {
     open(g) {
       born = performance.now(); id = g.id; take = g.take; recorded = !!g.voice; early = g.early || ''; pages = g.manual; el.classList.remove('knows');
       const list = [...g.manual]; if (list.length % 2) list.push({ title: '', full: g.art, pic: '', text: [], keys: [], list: [], maps: [] }); /* a book has an even number of pages: a picture, printed on the page like the others, is on the last one, never an empty page */ const face = shelf?.cover?.(g.id, side), f = [face ? `<div class="page r front"><img class="same" src="${face}" alt="${esc(g.name)}${g.sub ? ', ' + esc(g.sub) : ''}: manual"></div>` : `<div class="page r front">${g.art ? `<img src="${src(g.art)}" alt="">` : ''}<b class="${g.type}">${g.logo ? `<img src="${src(g.logo)}" alt="${esc(g.name)}">` : esc(g.name)}</b><i>Manual</i></div>`, ...list.map((p, i) => `<div class="page ${i % 2 ? 'r' : 'l'}${p.full ? ' full' : ''}">${inner(p, i + 1)}</div>`), `<div class="page l front">${g.disc ? `<img src="${src(g.disc)}" alt="">` : ''}${g.github ? `<button class="qr" data-act="github" aria-label="${esc(g.name)} on GitHub"><img src="${Shelf.code(g.github)}" alt="">Link to GitHub repository</button>` : ''}<i><img src="logo-wide.svg" alt="${esc(document.body.dataset.owner)}"></i></div>`];
-      el.style.setProperty('--c', g.color); el.dataset.paper = g.paper || ''; n = f.length / 2; clearTimeout(gone); hush(); P.innerHTML = Array.from({ length: n }, (_, i) => `<div class="leaf">${f[i * 2]}${f[i * 2 + 1]}</div>`).join(''); at = one = 0; back = document.activeElement; el.classList.remove('gone'); el.classList.toggle('wait', !!shelf && !shelf.still()); /* before it shows, or the dark backdrop flashes */ el.hidden = false; squeeze(); document.fonts?.ready.then(squeeze); show(); el.focus({ preventScroll: true }); const lift = shelf && !shelf.still(); if (!lift) { el.classList.remove('wait'); setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 350); return; }
+      el.style.setProperty('--c', g.color); el.dataset.paper = g.paper || ''; n = f.length / 2; clearTimeout(gone); hush(); P.innerHTML = Array.from({ length: n }, (_, i) => `<div class="leaf">${f[i * 2]}${f[i * 2 + 1]}</div>`).join(''); at = one = 0; back = document.activeElement; el.classList.remove('gone'); el.classList.toggle('wait', !!shelf); /* before it shows, or the dark backdrop flashes */ el.hidden = false; squeeze(); document.fonts?.ready.then(squeeze); show(); el.focus({ preventScroll: true }); const lift = shelf; if (!lift) { el.classList.remove('wait'); setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 350); return; }
       // the manual in the case comes out and up to where the pages are, then they take over
       const a = P.getBoundingClientRect(), b = $('#stage').getBoundingClientRect(), page = P.children[0].getBoundingClientRect(); shelf.set({ reading: { h: page.height, x: (innerWidth / 2) - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2) } }); gone = setTimeout(() => { el.classList.remove('wait'); gone = setTimeout(() => { if (!el.hidden && at === 0) turn(1); }, 260); }, 850);
-    }, turn, shut() { clearTimeout(gone); Voice.stop(); const end = () => { el.hidden = true; el.classList.remove('wait', 'gone'); P.innerHTML = ''; back?.focus?.(); }; if (!shelf || shelf.still()) return end(); const w = el.classList.contains('wait'); at = one = 0; show(); gone = setTimeout(() => { shelf.set({ reading: null }); if (w) return end(); el.classList.add('gone'); gone = setTimeout(end, 240); }, w ? 0 : 520); }, on: () => !el.hidden, fit() { if (!el.hidden) { squeeze(); show(); } },
+    }, turn, shut() { clearTimeout(gone); Voice.stop(); const end = () => { el.hidden = true; el.classList.remove('wait', 'gone'); P.innerHTML = ''; back?.focus?.(); }; if (!shelf) return end(); const w = el.classList.contains('wait'); at = one = 0; show(); gone = setTimeout(() => { shelf.set({ reading: null }); if (w) return end(); el.classList.add('gone'); gone = setTimeout(end, 240); }, w ? 0 : 520); }, on: () => !el.hidden, fit() { if (!el.hidden) { squeeze(); show(); } },
   };
   return api;
 })();

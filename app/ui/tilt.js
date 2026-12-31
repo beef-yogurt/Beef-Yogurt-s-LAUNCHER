@@ -1,8 +1,8 @@
 // Turning the phone, or a controller with a motion sensor, turns the case or the disc on the shelf. Tilt(turn) calls turn(x, y) with how far it turned, in radians: x is tipping it, y is turning it sideways.
 window.Tilt = turn => {
-  const RAD = Math.PI / 180, still = matchMedia('(prefers-reduced-motion: reduce)'); let last = 0;
+  const RAD = Math.PI / 180; let last = 0;
   // sensors drift a little while they lie still: learn that while nothing moves, and leave it out
-  const sensor = () => { const off = [0, 0]; let quiet = 0; return (x, y, dt) => { if (still.matches || document.hidden) return; const a = x - off[0], b = y - off[1], m = Math.hypot(a, b); if (m < 3) { if (++quiet > 30) { off[0] += a * .02; off[1] += b * .02; } } else quiet = 0; if (m < 1) return; turn(a * RAD * dt, b * RAD * dt); }; };
+  const sensor = () => { const off = [0, 0]; let quiet = 0; return (x, y, dt) => { if (document.hidden) return; const a = x - off[0], b = y - off[1], m = Math.hypot(a, b); if (m < 3) { if (++quiet > 30) { off[0] += a * .02; off[1] += b * .02; } } else quiet = 0; if (m < 1) return; turn(a * RAD * dt, b * RAD * dt); }; };
   // ---- a phone or tablet: the thing on the screen stays where it is while you look round it
   const phone = sensor(), move = e => { const r = e.rotationRate; if (!r || r.beta === null) return; const t = e.timeStamp, dt = Math.min(.05, last ? (t - last) / 1000 : 0); last = t; const a = ((screen.orientation?.angle ?? window.orientation) || 0) * RAD, c = Math.cos(a), s = Math.sin(a), x = r.beta, y = r.gamma; phone(-(x * c + y * s) * 1.6, -(y * c - x * s) * 1.6, dt); };
   if (window.DeviceMotionEvent && matchMedia('(any-pointer: coarse)').matches) {
