@@ -341,7 +341,7 @@ export function start(canvas, on) {
     /** the disc must already be in your hand */
     spit(marks, hand) { const B = Math.PI - .18; sp = { ...spitSet(), t0: performance.now(), marks, hand, x0: hand ? rx : .12, y0: hand ? B + Math.atan2(Math.sin(ry - B), Math.cos(ry - B)) : -.3 }; shown = false; vx = vy = 0; cases[sel].disc.add(sp.wet); fx.compile(sc); sp.t0 = performance.now(); wake(); },
     /** the way in: the camera flies into the player. Each mark is a time in seconds and something to do then */
-    enter(marks) { far(); zm = 0; vx = vy = 0; go = { t0: performance.now(), marks }; wake(); }, reset() { go = null; wake(); }, /** a disc is thrown out of the drawer, away from the one that takes its place */
+    enter(marks) { far(); zm = 0; vx = vy = 0; go = { t0: performance.now(), marks }; wake(); }, reset() { go = null; wake(); }, /** the disc lies still in the drawer; the drawer is all the way in */ laid: () => (pool.find(c => c.game.id === deck.disc)?.in ?? 1) >= .999, shut: () => tr <= .001, /** a disc is thrown out of the drawer, away from the one that takes its place */
     toss(id) { const c = pool.find(c => c.game.id === id); if (c) fling(c, seat.clone(), flat.clone(), new THREE.Vector3(-2.5 * Math.max(.75, ps), 2.1, .55)); }, press(a) { if (knobs[a]) knobs[a].p = 1; wake(); }, still: () => still.matches, fx, wake, wear(n) { used(age = n); wake(); },
   };
 }

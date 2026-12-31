@@ -96,7 +96,7 @@ function press(a) {
   if (going || !S) return; shelf?.press(a); if (a !== 'power' || deck.on) Sound.play('press', .5); /* the start-up sound begins with its own click */ note = ''; clearTimeout(shutting);
   if (a === 'power') { deck.on = !deck.on; if (!deck.on) { drawer(false); keep = false; } }
   if (a === 'eject') { deck.on = true; drawer(!deck.open); keep = deck.open; if (deck.open && deck.disc && !S.games.some(g => g.id === deck.disc)) toTab('all'); }
-  if (a === 'start') { deck.on = true; if (deck.disc) launcher.wide?.(); drawer(false); keep = false; const g = S.all.find(g => g.id === deck.disc); if (g) return void enter(g); return say('No disc'); }
+  if (a === 'start') { deck.on = true; if (deck.disc) launcher.wide?.(); keep = false; if (!shelf || shelf.still() || shelf.laid()) drawer(false); else shutting = setTimeout(() => { drawer(false); draw(); }, 1100); /* pressed while the disc is still on its way: it gets there first */ const g = S.all.find(g => g.id === deck.disc); if (g) return void enter(g); return say('No disc'); }
   draw();
 }
 /* a drawer that opened by itself shuts by itself. One you opened with the button stays open until you close it */
@@ -140,7 +140,8 @@ async function enter(g, sure) {
   going = true; deck.played = g.id; if (WEB) launcher.warm(g); draw();
   try {
     if (!await launcher.do('fresh', g.id)) return; const id = g.id; if (!shelf || shelf.still()) return void await launcher.do('play', id);
-    const ready = launcher.do('load', id), t0 = performance.now(); let deep; const inside = new Promise(r => deep = r); setTimeout(deep, 6000);
+    const ready = launcher.do('load', id); /* the game loads while the disc settles and the drawer shuts. Flying in any sooner, the tray would lie on top of the code */ const until = async (ok, ms) => { for (const t = performance.now(); !ok() && performance.now() - t < ms;) await wait(30); };
+    await until(shelf.laid, 2000); clearTimeout(shutting); drawer(false); draw(); await until(shelf.shut, 2500); const t0 = performance.now(); let deep; const inside = new Promise(r => deep = r); setTimeout(deep, 6000);
     document.documentElement.classList.add('dive'); /* the chain, the logo and the tabs lie on top of the room: they slide up under the top border before the camera flies in */ shelf.enter([{ at: .1, f: () => Sound.play('load', .8) }, { at: .4, f: () => Rain.start(g.name, 'Loading') }, { at: 3.6, f: deep }]); await inside; await Promise.race([ready, wait(9000)]); if (window.__trip) window.__trip.push(performance.now() - t0); await launcher.do('show', id); await wait(500);
   } finally { if (launcher.inside?.()) { /* the game lies over the shelf now, and the shelf rests until you come back */ Sound.hush(); Rain.stop(); return; } if (WEB) await wait(4000); Sound.hush(); going = false; mode = 'shelf'; Rain.stop(); shelf?.reset(); document.documentElement.classList.remove('dive'); draw(); }
 }
