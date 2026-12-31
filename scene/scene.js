@@ -191,6 +191,7 @@ export function start(canvas, on) {
   const size = () => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; ren.setPixelRatio(Math.min(devicePixelRatio, fx.ratio())); ren.setSize(w, h, false); fx.resized(); wide = w / h; cam.aspect = wide; cam.updateProjectionMatrix(); wake(); }; new ResizeObserver(size).observe(canvas);
   const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), p1 = new THREE.Vector3(), p2 = new THREE.Vector3(), eu = new THREE.Euler(), s1 = new THREE.Vector3();
   function frame(now) {
+    if (document.documentElement.classList.contains('away')) { run = false; return; } /* a game lies over the shelf */
     if (!go && !document.hidden && pool.length && flow && now - last > 3) fx.time(now - last); const dt = Math.min(.05, Math.max(0, now - last) / 1000); last = now; let busy = false;
     const to = (v, t, k = 9) => { if (still.matches) return t; const n = v + (t - v) * (1 - Math.exp(-k * dt)); if (Math.abs(t - n) > .0006) { busy = true; return n; } return t; };
     const lin = (v, t, d) => { if (still.matches) return t; const n = v < t ? Math.min(t, v + d) : Math.max(t, v - d); if (n !== t || n !== v) busy = true; /* not there yet, even if no time went by in this frame */ return n; };

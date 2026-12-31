@@ -16,11 +16,11 @@ function big(g) {
 function row(g) {
   if (g.job && g.installed) return g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop'); // an update has no bar: the disc gets cleaned, and the line in the middle says what is going on
   if (g.job) return `<div class="copy"><p><span>${g.job.phase === 'unpack' ? 'Unpacking' : 'Copying new files'}</span><span data-pct></span></p><div class="well"><i></i></div></div>${g.job.phase === 'unpack' ? '' : btn('cancel', 'Stop')}`;
-  if (going) return shelf ? '' : big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (!shelf && g.manual.length ? btn('read', 'Read manual') : '') + (shelf || g.state === 'soon' ? '' : btn('take', 'Take out disc')) + (!shelf && g.github ? btn('github', 'GitHub page') : '') + (g.news.length ? btn('news', 'What\'s new') : '') + (g.second ? btn('other', side ? g.sub : g.second.name) : '') + btn('close', 'Close case', 'end');
+  if (going) return shelf ? '' : big(g); if (mode === 'disc') return big(g) + btn('putback', 'Put it back', 'end'); if (mode === 'open') return big(g) + (!shelf && g.manual.length ? btn('read', 'Read manual') : '') + (shelf || g.state === 'soon' ? '' : btn('take', 'Take out disc')) + (!shelf && g.github ? btn('github', 'GitHub page') : '') + (g.news.length ? btn('news', 'What\'s new') : '') + (g.second ? btn('other', side ? g.sub : g.second.name) : '') + (shelf ? '' : btn('close', 'Close case', 'end')) /* on the 3D shelf a click anywhere beside the case closes it, or Escape */;
   return big(g) + (shelf ? '' : btn('open', 'Open case') + btn('turn', turned ? 'Show front' : 'Flip case')) /* on the 3D shelf you click a case to open it and drag it to turn it */ + (!WEB && g.installed && !g.running && !going ? btn('remove', 'Remove', 'end') : '');
 }
 /** every button at the bottom stays in one row: when it gets narrow, first the text moves above, then the letters shrink, then the download and GitHub buttons step aside for the case's own */
-let fitted = ''; const fitBar = () => { const b = $('#base'), t = $('#say'), key = [innerWidth, innerHeight, was, b.textContent, $('#app').hidden, $('#pad').hidden, $('#self').hidden].join(); if (key === fitted) return; fitted = key; const items = () => [...b.querySelectorAll('button, label, .copy')].filter(e => e.offsetParent !== null || getComputedStyle(e).position === 'fixed'); for (let n = 0; n < 7; n++) { b.dataset.fit = n; if (new Set(items().map(e => Math.round(e.getBoundingClientRect().bottom))).size < 2 && (n || t.scrollWidth <= t.clientWidth + 1 || !t.offsetWidth)) break; } };
+let fitted = ''; const fitBar = () => { const b = $('#base'), t = $('#say'), key = [innerWidth, innerHeight, was, b.textContent, $('#app').hidden, $('#pad').hidden, $('#self').hidden].join(); if (key === fitted) return; fitted = key; if (matchMedia('(orientation: portrait) and (max-width: 720px)').matches) { b.dataset.fit = 0; return; } /* there the buttons stand in a column at the right (style.css) */ const items = () => [...b.querySelectorAll('button, label, .copy')].filter(e => e.offsetParent !== null || getComputedStyle(e).position === 'fixed'); for (let n = 0; n < 7; n++) { b.dataset.fit = n; if (new Set(items().map(e => Math.round(e.getBoundingClientRect().bottom))).size < 2 && (n || t.scrollWidth <= t.clientWidth + 1 || !t.offsetWidth)) break; } };
 /** the line at the bottom: a problem first, then whatever is going on */
 function status() {
   const bad = S.games.find(g => g.error && !g.job); if (bad) return `${bad.name}: ${bad.error}`;
@@ -96,7 +96,7 @@ function press(a) {
   if (going || !S) return; shelf?.press(a); if (a !== 'power' || deck.on) Sound.play('press', .5); /* the start-up sound begins with its own click */ note = ''; clearTimeout(shutting);
   if (a === 'power') { deck.on = !deck.on; if (!deck.on) { drawer(false); keep = false; } }
   if (a === 'eject') { deck.on = true; drawer(!deck.open); keep = deck.open; if (deck.open && deck.disc && !S.games.some(g => g.id === deck.disc)) toTab('all'); }
-  if (a === 'start') { deck.on = true; drawer(false); keep = false; const g = S.all.find(g => g.id === deck.disc); if (g) return void enter(g); return say('No disc'); }
+  if (a === 'start') { deck.on = true; if (deck.disc) launcher.wide?.(); drawer(false); keep = false; const g = S.all.find(g => g.id === deck.disc); if (g) return void enter(g); return say('No disc'); }
   draw();
 }
 /* a drawer that opened by itself shuts by itself. One you opened with the button stays open until you close it */
@@ -115,7 +115,7 @@ function drop({ id, home, back, thrown }) { if (back) { mode = 'open'; Sound.pla
 function unload(i) { clearTimeout(shutting); deck.disc = ''; Sound.play('disc-out', .5); sel = i; mode = 'open'; draw(); }
 /** everything in one go, for the keyboard: case open, disc in, play */
 async function play(g) {
-  if (going || !S) return; if (!shelf || shelf.still() || g.running) { deck.disc = g.id; deck.on = true; return enter(g, true); }
+  if (going || !S) return; if (!lost.has(g.id)) launcher.wide?.(); if (!shelf || shelf.still() || g.running) { deck.disc = g.id; deck.on = true; return enter(g, true); }
   if (lost.has(g.id)) { mode = 'open'; return say('No disc'); }
   if (deck.disc !== g.id) { going = true; try { if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(500); } deck.on = true; drawer(true); mode = 'disc'; Sound.play('disc-out', .6); draw(); await wait(950); seat(g.id); mode = 'open'; draw(); await wait(1200); } finally { going = false; } }
   if (deck.open) { drawer(false); draw(); await wait(900); } return enter(g, true);
@@ -142,7 +142,7 @@ async function enter(g, sure) {
     if (!await launcher.do('fresh', g.id)) return; const id = g.id; if (!shelf || shelf.still()) return void await launcher.do('play', id);
     const ready = launcher.do('load', id), t0 = performance.now(); let deep; const inside = new Promise(r => deep = r); setTimeout(deep, 6000);
     document.documentElement.classList.add('dive'); /* the chain, the logo and the tabs lie on top of the room: they slide up under the top border before the camera flies in */ shelf.enter([{ at: .1, f: () => Sound.play('load', .8) }, { at: .4, f: () => Rain.start(g.name, 'Loading') }, { at: 3.6, f: deep }]); await inside; await Promise.race([ready, wait(9000)]); if (window.__trip) window.__trip.push(performance.now() - t0); await launcher.do('show', id); await wait(500);
-  } finally { if (WEB) await wait(4000); Sound.hush(); going = false; mode = 'shelf'; Rain.stop(); shelf?.reset(); document.documentElement.classList.remove('dive'); draw(); }
+  } finally { if (launcher.inside?.()) { /* the game lies over the shelf now, and the shelf rests until you come back */ Sound.hush(); Rain.stop(); return; } if (WEB) await wait(4000); Sound.hush(); going = false; mode = 'shelf'; Rain.stop(); shelf?.reset(); document.documentElement.classList.remove('dive'); draw(); }
 }
 function ask(title, body, buttons, then, cls = '') { box.className = cls; box.querySelector('h2').textContent = title; box.querySelector('.body').innerHTML = body; box.querySelector('.row').innerHTML = buttons; box.returnValue = 'no'; box.onclose = () => { if (box.returnValue !== 'no') then?.(box.returnValue); }; box.showModal(); box.querySelector('.body').scrollTop = 0; (box.querySelector('.row button') || box.querySelector('.body button'))?.focus(); }
 

@@ -171,3 +171,12 @@ dialog.dl { width: min(440px, 92vw); } .gets { display: grid; gap: 10px; } .dl .
 .night .dl .gets button { --lamp: #ffc14a; color: color-mix(in srgb, var(--lamp) 84%, #fff); background: linear-gradient(color-mix(in srgb, var(--lamp) 13%, #17131d), color-mix(in srgb, var(--lamp) 27%, #17131d)); border-color: #4b4454 #08060c #08060c #4b4454; }
 /* the line under the pictures of a project that's still being made */
 .early { display: block; font-size: calc(var(--ph) * .024); line-height: 1.2; color: #5a554c; margin: calc(var(--ph) * -.022) 0 calc(var(--ph) * .026); } .look-foot .early { margin: auto 0 calc(var(--ph) * .008); } .page .look-foot .early + .pic { margin-top: 0; } .snaps .early { position: absolute; left: 0; right: 0; bottom: calc(var(--ph) * .008); margin: 0; text-align: center; }
+/* a phone held upright: the name and the case's own buttons at the left, Direct download, GitHub and Sound big and one above the other at the right, and all of it clear of the phone's own bar at the bottom */
+@media (orientation: portrait) and (max-width: 720px) {
+  body { padding-bottom: max(6px, env(safe-area-inset-bottom)); padding-top: max(2px, env(safe-area-inset-top)); }
+  #base { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5px; margin-top: 5px; } #base footer { display: contents; } #base .row { display: flex; flex-direction: column; gap: 5px; grid-column: 1; grid-row: 2 / span 2; } #base .row:empty { display: none; }
+  #base #say { grid-column: 1; grid-row: 1; order: 0; display: flex; align-items: center; white-space: normal; line-height: 1.2; font-size: 18px; padding: 4px 10px; } #base #say:has(~ *) { min-height: 46px; } #base:has(.row:empty) #say { grid-row: 1 / span 3; }
+  #base footer > :is(button, label) { grid-column: 2; } #base :is(button, label), #base #row .go { height: 46px; font-size: 18px; padding: 0 8px; justify-content: center; min-width: 0; } #base #row .copy { flex-direction: column; align-items: stretch; } #base #row .well { width: auto; }
+}
+/* on a phone or tablet a game of this same site opens right here, over the shelf, so the whole screen stays its own */
+#inside { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 50; background: #000; opacity: 0; transition: opacity .35s; } #inside.on { opacity: 1; }
