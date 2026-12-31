@@ -23,14 +23,14 @@
      "bc-gun.jpg"
     ],
     "points": [
-     "Eleven maps and four ways to play",
+     "Twelve maps and four ways to play",
      "Three classes with six abilities",
      "20 guns, with parts to unlock",
      "Alone with bots, or online with friends"
     ]
    },
    "manual": [
-    {"title": "Stay behind something", "pic": "bc-broken-row-2.jpg", "look": "bleed", "text": ["Most fights are lost by standing in the open. What you learn here is to take cover, and to show only what you have to.", "Lean out just far enough for the shot, then get back. Before you move, know which piece of cover is next."]},
+    {"title": "Stay behind something", "pic": "bc-broken-row-3.jpg", "look": "bleed", "text": ["Most fights are lost by standing in the open. What you learn here is to take cover, and to show only what you have to.", "Lean out just far enough for the shot, then get back. Before you move, know which piece of cover is next."]},
     {
      "title": "Your mission", "pic": "bc-dome.jpg", "look": "snap",
      "text": [
@@ -150,7 +150,7 @@
      ]
     },
     {
-     "title": "Four ways to play", "pic": "bc-old-souk-2.jpg", "look": "foot", "icons": ["ico-cb-crosshair-simple.svg", "ico-cb-flag-banner.svg", "ico-cb-arrows-merge.svg", "ico-cb-flag-pennant.svg"],
+     "title": "Four ways to play", "pic": "bc-old-souk-3.jpg", "look": "foot", "icons": ["ico-cb-crosshair-simple.svg", "ico-cb-flag-banner.svg", "ico-cb-arrows-merge.svg", "ico-cb-flag-pennant.svg"],
      "list": [
       [
        "Team Deathmatch",
@@ -182,19 +182,19 @@
      "maps": [
       [
        "Open Port",
-       "bc-port.jpg"
+       "bc-port-3.jpg"
       ],
       [
        "Old Souk",
-       "bc-old-souk-2.jpg"
+       "bc-old-souk-3.jpg"
       ],
       [
        "Whiteout",
-       "bc-whiteout-2.jpg"
+       "bc-whiteout-3.jpg"
       ],
       [
        "Deep Cavern",
-       "bc-deep-cavern-2.jpg"
+       "bc-deep-cavern-3.jpg"
       ]
      ]
     },
@@ -203,15 +203,19 @@
      "maps": [
       [
        "Low Tide",
-       "bc-low-tide-2.jpg"
+       "bc-low-tide-3.jpg"
       ],
       [
        "Broken Row",
-       "bc-broken-row-2.jpg"
+       "bc-broken-row-3.jpg"
       ],
       [
        "Black Water",
-       "bc-black-water-2.jpg"
+       "bc-black-water-3.jpg"
+      ],
+      [
+       "Split Timber",
+       "bc-split-timber-3.jpg"
       ]
      ]
     },
@@ -220,19 +224,19 @@
      "maps": [
       [
        "Last Train",
-       "bc-ferrow.jpg"
+       "bc-ferrow-3.jpg"
       ],
       [
        "High Steel",
-       "bc-cradle.jpg"
+       "bc-cradle-3.jpg"
       ],
       [
        "Back Alley",
-       "bc-tinker.jpg"
+       "bc-tinker-3.jpg"
       ],
       [
        "Night Museum",
-       "bc-alder.jpg"
+       "bc-alder-3.jpg"
       ]
      ]
     }
