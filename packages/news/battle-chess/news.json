@@ -1,5 +1,15 @@
 [
  {
+  "version": "3.8.2",
+  "date": "2026-12-30",
+  "title": "A clean board",
+  "notes": [
+   "Nothing stays behind on a square after a fight: no marks, no dust, no broken bits.",
+   "With close-ups off, you can look around while pieces fight. Drag to turn the camera, tap to speed the fight up."
+  ],
+  "clips": []
+ },
+ {
   "version": "3.8.1",
   "date": "2026-12-30",
   "title": "No more waiting",
