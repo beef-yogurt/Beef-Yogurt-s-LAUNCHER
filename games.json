@@ -30,7 +30,7 @@
     ]
    },
    "manual": [
-    {"title": "Stay behind something", "pic": "bc-linden.jpg", "look": "bleed", "text": ["Most fights are lost by standing in the open. What you learn here is to take cover, and to show only what you have to.", "Lean out just far enough for the shot, then get back. Before you move, know which piece of cover is next."]},
+    {"title": "Stay behind something", "pic": "bc-broken-row-2.jpg", "look": "bleed", "text": ["Most fights are lost by standing in the open. What you learn here is to take cover, and to show only what you have to.", "Lean out just far enough for the shot, then get back. Before you move, know which piece of cover is next."]},
     {
      "title": "Your mission", "pic": "bc-dome.jpg", "look": "snap",
      "text": [
@@ -150,23 +150,23 @@
      ]
     },
     {
-     "title": "Four ways to play", "pic": "bc-saffron.jpg", "look": "foot", "icons": ["ico-cb-crosshair-simple.svg", "ico-cb-flag-banner.svg", "ico-cb-arrows-merge.svg", "ico-cb-flag-pennant.svg"],
+     "title": "Four ways to play", "pic": "bc-old-souk-2.jpg", "look": "foot", "icons": ["ico-cb-crosshair-simple.svg", "ico-cb-flag-banner.svg", "ico-cb-arrows-merge.svg", "ico-cb-flag-pennant.svg"],
      "list": [
       [
        "Team Deathmatch",
-       "First squad to the kill limit wins."
+       "First squad to the kill limit wins. On small maps."
       ],
       [
        "Conquest",
-       "Five points in a line. Take C first. Hold all five to win at once."
+       "Five points in a line. Take C first. Hold all five to win at once. On large maps."
       ],
       [
        "Onslaught",
-       "Attack one round, defend the next. Taking A and B unlocks C."
+       "Attack one round, defend the next. Taking A and B unlocks C. On medium maps."
       ],
       [
        "Holdout",
-       "One point, two rounds. The longest hold wins."
+       "One point, two rounds. The longest hold wins. On medium maps."
       ]
      ]
     },
@@ -178,20 +178,46 @@
      ]
     },
     {
-     "title": "The maps",
+     "title": "Large maps",
      "maps": [
-      [
-       "Low Tide",
-       "bc-slate.jpg"
-      ],
       [
        "Open Port",
        "bc-port.jpg"
       ],
       [
        "Old Souk",
-       "bc-saffron.jpg"
+       "bc-old-souk-2.jpg"
       ],
+      [
+       "Whiteout",
+       "bc-whiteout-2.jpg"
+      ],
+      [
+       "Deep Cavern",
+       "bc-deep-cavern-2.jpg"
+      ]
+     ]
+    },
+    {
+     "title": "Medium maps",
+     "maps": [
+      [
+       "Low Tide",
+       "bc-low-tide-2.jpg"
+      ],
+      [
+       "Broken Row",
+       "bc-broken-row-2.jpg"
+      ],
+      [
+       "Black Water",
+       "bc-black-water-2.jpg"
+      ]
+     ]
+    },
+    {
+     "title": "Small maps",
+     "maps": [
       [
        "Last Train",
        "bc-ferrow.jpg"
@@ -201,29 +227,8 @@
        "bc-cradle.jpg"
       ],
       [
-       "Whiteout",
-       "bc-kettle.jpg"
-      ]
-     ]
-    },
-    {
-     "title": "More maps",
-     "maps": [
-      [
-       "Black Water",
-       "bc-cutter.jpg"
-      ],
-      [
        "Back Alley",
        "bc-tinker.jpg"
-      ],
-      [
-       "Broken Row",
-       "bc-linden.jpg"
-      ],
-      [
-       "Deep Cavern",
-       "bc-barrow.jpg"
       ],
       [
        "Night Museum",
