@@ -10,9 +10,10 @@ The launcher itself is free to use, change and share under the [MIT license](LIC
 | App | [Electron](https://www.electronjs.org), electron-builder, electron-updater, yauzl, yazl | MIT |
 | Codes to scan | [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) | MIT |
 | Icons of the sites | [Simple Icons](https://simpleicons.org); each logo belongs to its site | CC0 |
+| Zero Margin, the game itself | By Beef Yogurt. What it uses is listed in [its own credits](https://github.com/beef-yogurt/Zero-Margin/blob/main/CREDITS.md) | Not covered by the MIT license |
 | Pine tree and rocks on Zero Margin's cover | [Poly Haven](https://polyhaven.com) and [real-3d-models](https://github.com/ChrisWu132/real-3d-models). The plane and the land are original | CC0 |
 | Logo drawing | [opentype.js](https://opentype.js.org) | MIT |
-| Lettering | Pixelify Sans, Barlow Condensed, Big Shoulders Stencil, Saira Condensed (Two Tap's logo), Anton (Zero Margin's logo and the Civic's manual), Saira Stencil One, Archivo Black, Playfair Display and Cinzel (headings in the manuals); Beef Yogurt's logo is based on Caprasimo | SIL Open Font License |
+| Lettering | Pixelify Sans, B612 (Zero Margin's disc), Barlow Condensed, Big Shoulders Stencil, Saira Condensed (Two Tap's logo), Anton (Zero Margin's logo and the Civic's manual), Saira Stencil One, Archivo Black, Playfair Display and Cinzel (headings in the manuals); Beef Yogurt's logo is based on Caprasimo | SIL Open Font License |
 | More lettering in the manuals | Special Elite and Permanent Marker | Apache License 2.0 |
 | Themes | Written for the projects, played by the FluidR3 GM instruments by Frank Wen | MIT instruments |
 | `boot.mp3`, the player starting | "Computer boot up" by freesound_community on [Pixabay](https://pixabay.com/sound-effects/), sent by the owner, shortened and evened out | Pixabay Content License, not covered by the MIT license |

@@ -29,12 +29,12 @@ On a computer, the app downloads the newest version of every project for you. On
 |---|---|
 | **Cover Break** | A tactical cover shooter, 8 against 8 |
 | **Trigger Line** | An easygoing arcade shooter that teaches you where to aim, alone with bots or online with friends |
-| **Fair Line** | Casual 3D golf: 48 courses, tournaments, a cart that drifts, and up to six players |
+| **Fair Line** | Early access. Casual 3D golf: 48 courses, tournaments, a cart that drifts, and up to six players |
 | **Civic EG** | One real 1994 Civic in 3D, down to the washers. Pull it apart and learn to fix it |
 | **StreamSim** | A simulated audience, for practicing streaming |
 | **Battle Chess** | Full chess with living statues that fight over every capture. Alone, or against a friend with a join code |
 | **Two Tap** | Coming soon. A battle royale and a survival game on one disc |
-| **Zero Margin** | Coming soon. Bush-plane freight in the mountains, all in first person |
+| **Zero Margin** | Early access. Bush-plane freight in the mountains, all in first person, alone or with friends |
 
 ## How it works
 

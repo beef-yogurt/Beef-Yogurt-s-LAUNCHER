@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Zero Margin</title>
+<link rel="icon" href="logo.webp">
+<style>html,body{margin:0;height:100%;background:#20262a;color:#eef0ec;font:600 17px system-ui,sans-serif}body{display:grid;place-items:center;text-align:center}img{width:min(56vw,340px);display:block;margin:0 auto 22px}#bar{width:min(70vw,320px);height:6px;background:#39434a;margin:14px auto 0}#bar i{display:block;height:100%;width:0;background:#d8402f}</style>
+</head>
+<body><main><img src="logo.webp" alt="Zero Margin"><div id="say">Loading</div><div id="bar"><i></i></div></main>
+<script>
+(async () => {
+  const say = document.getElementById('say'), bar = document.querySelector('#bar i'), packs = [["code.dat?v=5fa9a675828a",885344],["art.dat?v=2df89a1a7409",33367136]], all = packs.reduce((n, p) => n + p[1], 0), key = Uint8Array.from('42386953f61e259857892c92142a53227944f3adf6161bae4a61f3eb775a3fe9'.match(/../g), x => parseInt(x, 16)); let got = 0;
+  const open = async ([url]) => {
+    const r = await fetch(url); if (!r.ok) throw new Error('download ' + r.status); const parts = [];
+    for (const s = r.body.getReader();;) { const { done, value } = await s.read(); if (done) break; parts.push(value); got += value.length; bar.style.width = Math.min(100, got / all * 100) + '%'; }
+    const b = new Uint8Array(await new Blob(parts).arrayBuffer()), zip = await crypto.subtle.decrypt({ name: 'AES-CBC', iv: b.subarray(0, 16) }, await crypto.subtle.importKey('raw', key, 'AES-CBC', false, ['decrypt']), b.subarray(16));
+    const raw = new Uint8Array(await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), v = new DataView(raw.buffer), t = new TextDecoder(), f = {};
+    for (let i = 0; i < raw.length;) { const n = v.getUint32(i), l = v.getUint32(i + 4); f[t.decode(raw.subarray(i + 8, i + 8 + n))] = raw.subarray(i + 8 + n, i + 8 + n + l); i += 8 + n + l; } return f;
+  };
+  try {
+    const f = Object.assign({}, ...await Promise.all(packs.map(open))), kind = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp', woff2: 'font/woff2', mp3: 'audio/mpeg', wav: 'audio/wav', wasm: 'application/wasm', js: 'text/javascript', glb: 'model/gltf-binary' }, at = {}, here = new URL('./', document.baseURI).href;
+    let page = new TextDecoder().decode(f['index.html']); for (const n in f) if (n !== 'index.html') { at[n] = URL.createObjectURL(new Blob([f[n]], { type: kind[n.split('.').pop()] })); delete f[n]; }
+    // the game asks for its files by name; they come out of the packs instead of from the internet
+    const mine = u => { const s = String(u); return at[s.startsWith(here) ? s.slice(here.length) : s.replace(/^\.\//, '')] || u; }, get = window.fetch, src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src'), inner = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+    window.fetch = (u, o) => { const n = u instanceof Request ? u.url : u, m = mine(n); return m === n ? get.call(window, u, o) : get.call(window, m); };
+    Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(v) { src.set.call(this, mine(v)); } }); Object.defineProperty(Element.prototype, 'innerHTML', { ...inner, set(v) { inner.set.call(this, typeof v === 'string' ? v.replace(/src="\.\/([\w.-]+)"/g, (m, n) => at[n] ? `src="${at[n]}"` : m) : v); } });
+    page = page.replace(/@([\w.-]+)@/g, (m, n) => at[n] || m); document.open(); document.write(page); document.close();
+  } catch (e) { say.textContent = 'The game could not start. Check your connection, then reload the page.'; console.error(e); }
+})();
+</script>
+</body>
+</html>

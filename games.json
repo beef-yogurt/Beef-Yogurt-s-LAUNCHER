@@ -604,21 +604,25 @@
   },
   {
      "id": "zero-margin",
+     "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/zero-margin",
+     "github": "beef-yogurt/Zero-Margin",
      "voice": "mechanic",
      "take": 2,
      "name": "Zero Margin",
      "made": "December 29, 2026",
      "early": "Early development. Not the final look.",
      "art": "zm-cover-3.jpg",
-     "sticker": "coming-soon-sticker.png",
+     "sticker": "early-access-sticker.png",
+     "disc": "zm-disc.jpg",
+     "tattoo": "zm-tattoo.jpg",
      "theme": "zm-theme.mp3", "logo": "zm-logo-2.png",
      "line": "zm-line-2.png",
      "type": "condensed",
      "paper": "flightlog",
      "color": "#24487a",
      "back": {
-      "title": "One plane. One credit card.",
-      "text": "Fly freight between tiny strips in the mountains, all in first person. Crash the plane and it's gone for good.",
+      "title": "One plane. Almost no money.",
+      "text": "Fly freight between tiny strips in the mountains, all in first person. Crash the plane and getting it back costs more than most jobs pay.",
       "pics": [
        "zm-mountains.jpg",
        "zm-cockpit.jpg",
@@ -651,6 +655,44 @@
        ]
       },
       {
+       "title": "Flying", "pic": "draw-zm-flying.png",
+       "keys": [
+        ["W and S", "Throttle. W starts the engine"],
+        ["Mouse", "The stick. Hold the left button in the plane"],
+        ["Arrow keys", "Bank left and right, nose up and down"],
+        ["A and D", "Rudder, and steering on the ground"],
+        ["F", "Flaps"],
+        ["Space", "Brakes"],
+        [", and .", "Trim up and down"],
+        ["K", "Carburetor heat, against ice"],
+        ["Y", "Radio"],
+        ["C", "Look ahead"],
+        ["Alt", "Look around, hold"]
+       ],
+       "text": [
+        "On a phone, hold it sideways. The buttons are on the screen."
+       ]
+      },
+      {
+       "title": "On the ground", "pic": "draw-zm-ground.png",
+       "keys": [
+        ["E", "Use something, climb in or out"],
+        ["R", "Fix a part, hold"],
+        ["Q", "Load and move freight"],
+        ["G", "Push the plane, hold"],
+        ["V", "Brush off frost, hold"],
+        ["U", "Fit new parts"],
+        ["M", "Chart"],
+        ["Tab", "Your watch, hold"],
+        ["B", "Make a fire, or feed it"],
+        ["H", "First aid"],
+        ["L", "Lights"]
+       ],
+       "text": [
+        "A controller works too. You can set its buttons in Settings."
+       ]
+      },
+      {
        "title": "What it costs",
        "pic": "zm-landing.jpg",
        "look": "wide",
@@ -664,7 +706,7 @@
        "list": [
         [
          "Crash",
-         "The plane is gone. You need another one."
+         "A recovery company brings the plane back, for a price."
         ],
         [
          "Broken parts",
@@ -672,7 +714,7 @@
         ],
         [
          "Out of money",
-         "It goes on your credit card, and the debt grows every day."
+         "You owe the recovery company, and you fly for them until it's paid."
         ],
         [
          "The map",
@@ -681,7 +723,7 @@
        ]
       },
       {
-       "title": "Coming soon",
+       "title": "Early access",
        "pic": "zm-night.jpg",
        "look": "top",
        "at": "60% 75%",
@@ -690,8 +732,8 @@
         "ico-zm-users-three.svg"
        ],
        "text": [
-        "Zero Margin is still being made, so you can't play it yet. There is no disc in the case until it's done.",
-        "Up to four friends can run one company together, with one shared credit card."
+        "You can play Zero Margin now, but it's still being made. New things keep coming, and some will change.",
+        "Up to four pilots can run one company together, and share the money, the jobs and the planes."
        ]
       }
      ]
@@ -704,6 +746,7 @@
     "name": "Fair Line",
    "made": "December 27, 2026",
     "art": "fair-line.jpg",
+    "sticker": "early-access-sticker.png", "stuck": "left",
     "logo": "fl-logo.png", "line": "fair-line-line.png",
     "type": "condensed",
     "paper": "scorecard",
