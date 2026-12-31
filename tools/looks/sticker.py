@@ -1,4 +1,4 @@
-# A slapped-on sticker with two words, like "Coming soon": python3 tools/looks/sticker.py EARLY ACCESS early-access-sticker.png
+# A slapped-on red sticker with two words: python3 tools/looks/sticker.py COMING SOON coming-soon-sticker.png
 import os,sys
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
