@@ -1,10 +1,10 @@
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), wait = ms => new Promise(r => setTimeout(r, ms));
-let S = null, shown = '', sel = 0, mode = 'shelf', turned = false, was = '', going = false; let under = false; /* the disc is in your hand with its shiny side towards you */ const box = $('#box'); let shelf = null, deck = { on: false, open: false, disc: '' }, note = ''; const WEB = !!launcher.web, clip = (g, f) => launcher.clip ? launcher.clip(g, f) : `news/${g.id}/${f}`;
+let chain = null, S = null, shown = '', sel = 0, mode = 'shelf', turned = false, was = '', going = false; let under = false; /* the disc is in your hand with its shiny side towards you */ const box = $('#box'); let shelf = null, deck = { on: false, open: false, disc: '' }, note = ''; const WEB = !!launcher.web, clip = (g, f) => launcher.clip ? launcher.clip(g, f) : `news/${g.id}/${f}`;
 const mb = n => n >= 1e9 ? (n / 1e9).toFixed(1) + ' GB' : Math.max(1, Math.round(n / 1e6)) + ' MB';
 const day = d => { const t = new Date(d); return isNaN(t) ? '' : t.toLocaleDateString(undefined, { month: 'long', day: 'numeric' }); };
 const pct = g => g.job.phase === 'unpack' ? 100 : Math.min(100, Math.floor(100 * g.job.got / g.job.total));
 const btn = (act, text, cls = '') => `<button data-act="${act}" class="${cls}">${text}</button>`, off = text => `<button class="go" disabled>${text}</button>`, G = () => S?.games[sel];
-try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : what === 'turn' ? (turned = v, draw()) : what === 'order' ? reorder(v) : what === 'lift' ? tip('Move it where you want it, then let go') : what === 'swap' ? 0 : what === 'pass' ? shuffle() : what === 'face' ? (under = v, draw()) : what === 'pull' ? pull(v) : what === 'drop' ? drop(v) : what === 'leaf' ? (v !== side ? flipDisc(true) : draw()) : what === 'near' ? document.documentElement.classList.toggle('near', v) : what === 'port' ? Rain.port(v) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
+try { shelf = Shelf.start($('#stage'), (what, v) => what === 'select' ? pick(v) : what === 'turn' ? (turned = v, draw()) : what === 'order' ? reorder(v) : what === 'lift' ? tip('Move it where you want it, then let go') : what === 'swap' ? 0 : what === 'pass' ? shuffle() : what === 'face' ? (under = v, draw()) : what === 'pull' ? pull(v) : what === 'drop' ? drop(v) : what === 'leaf' ? (v !== side ? flipDisc(true) : draw()) : what === 'thump' ? chain?.knock(v) : what === 'near' ? document.documentElement.classList.toggle('near', v) : what === 'port' ? Rain.port(v) : touch(v)); } catch (e) { console.warn('No 3D here:', e.message); $('#stage').hidden = true; $('#flat').hidden = false; }
 
 /** what the big button does right now */
 function big(g) {
@@ -110,14 +110,14 @@ function seat(id) { const old = deck.disc; if (old && old !== id && old !== deck
 /** it lands somewhere out of sight. Now and then it hits something */
 const HITS = ['cat', 'dishes']; /* the owner's order: the first disc off the counter gets the cat, the second one breaks something, the rest just land. Loading the page again starts over */ let fallen = 0;
 function crash() { Sound.play('disc-drop', .7); const hit = HITS[fallen++]; if (hit) setTimeout(() => Sound.play(hit, .75), 820); }
-function drop({ id, home, back, thrown }) { if (back) { mode = 'open'; Sound.play('disc-out', .3); tidy(700); } if (thrown) { lost.add(id); if (G()?.id === id && G().theme) { Sound.cut(); Sound.play('scratch', .28); } crash(); if (mode === 'disc') mode = 'open'; tidy(900); } if (home) { seat(id); Sound.play('disc-out', .3); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); keep = false; draw(); }, 650); } draw(); }
+function drop({ id, home, back, thrown }) { if (back) { mode = 'open'; Sound.play('disc-out', .3); tidy(700); } if (thrown) { lost.add(id); if (G()?.id === id && G().theme) { Sound.cut(); Sound.play('scratch', .28); } crash(); if (mode === 'disc') mode = 'open'; tidy(900); } if (home) { seat(id); Sound.play('disc-out', .3); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); keep = false; draw(); }, 1300); /* first it has to lie still in the drawer */ } draw(); }
 /** a click on the disc in the open drawer puts it back in its case */
 function unload(i) { clearTimeout(shutting); deck.disc = ''; Sound.play('disc-out', .5); sel = i; mode = 'open'; draw(); }
 /** everything in one go, for the keyboard: case open, disc in, play */
 async function play(g) {
   if (going || !S) return; if (!shelf || shelf.still() || g.running) { deck.disc = g.id; deck.on = true; return enter(g, true); }
   if (lost.has(g.id)) { mode = 'open'; return say('No disc'); }
-  if (deck.disc !== g.id) { going = true; try { if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(500); } deck.on = true; drawer(true); mode = 'disc'; Sound.play('disc-out', .6); draw(); await wait(950); seat(g.id); mode = 'open'; draw(); await wait(700); } finally { going = false; } }
+  if (deck.disc !== g.id) { going = true; try { if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(500); } deck.on = true; drawer(true); mode = 'disc'; Sound.play('disc-out', .6); draw(); await wait(950); seat(g.id); mode = 'open'; draw(); await wait(1200); } finally { going = false; } }
   if (deck.open) { drawer(false); draw(); await wait(900); } return enter(g, true);
 }
 /** a disc gets cleaned the old way: spit on it, wipe it off. The Clean button does it while you look at the shiny side, and so does an update */
@@ -231,7 +231,7 @@ $('#auto').addEventListener('change', e => launcher.do('auto', e.target.checked)
 /** the light, on a pull chain. Night mode is remembered, like the sound switch */
 function light(night) { document.documentElement.classList.toggle('night', night); $('#cord').setAttribute('aria-pressed', night); shelf?.set({ night }); }
 { let dark = false; try { dark = localStorage.getItem('night') === 'on'; } catch { } light(dark);
-Cord(way => { Sound.play('cord-' + way, way === 'down' ? .6 : .35); if (way === 'down') { dark = !document.documentElement.classList.contains('night'); try { localStorage.setItem('night', dark ? 'on' : 'off'); } catch { } light(dark); } }); }
+chain = Cord(way => { Sound.play('cord-' + way, way === 'down' ? .6 : .35); if (way === 'down') { dark = !document.documentElement.classList.contains('night'); try { localStorage.setItem('night', dark ? 'on' : 'off'); } catch { } light(dark); } }); }
 /** the wall behind the shelf: Beef Yogurt's stripes, running into his purple damask wallpaper */
 const damask = new Image(); damask.onload = () => sky(); damask.src = 'damask.png';
 function sky() {

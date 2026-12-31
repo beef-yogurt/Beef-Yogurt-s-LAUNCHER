@@ -1,0 +1,2 @@
+/** A spring: knocked out of place it swings back, a little too far, and settles. Everything on the shelf that gives a little uses one */
+export const spring = (k = 420, c = 17) => ({ x: 0, v: 0, hit(v) { this.v += v; }, step(dt, to = 0) { for (let t = Math.min(.05, dt); t > 0; t -= 1 / 120) { const h = Math.min(t, 1 / 120); this.v += (-k * (this.x - to) - c * this.v) * h; this.x += this.v * h; } if (Math.abs(this.x - to) < 2e-4 && Math.abs(this.v) < 4e-3) { this.x = to; this.v = 0; return false; } return true; } });

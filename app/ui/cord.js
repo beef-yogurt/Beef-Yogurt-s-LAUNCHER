@@ -38,5 +38,5 @@ const Cord = onPull => {
   b.addEventListener('pointermove', e => { if (!hold) return; const p = at(e); hold.x = p.x - hold.ox; hold.y = p.y - hold.oy; hold.far = Math.max(hold.far, Math.hypot(p.x - hold.x0, p.y - hold.y0)); wake(); });
   const drop = () => { if (!hold) return; const tap = hold.far < 4; hold = null; if (tap) P[N - 1].px = P[N - 1].x - 1.6; /* a tap only sets it swinging */ wake(); }; b.addEventListener('pointerup', drop); b.addEventListener('pointercancel', drop);
   b.addEventListener('click', e => { if (e.detail) return; onPull('down'); setTimeout(() => onPull('up'), 130); give = 14; dx = 0; dy = 1; fired = false; wake(); }); // from the keyboard
-  new ResizeObserver(layout).observe(c.parentElement); new ResizeObserver(layout).observe(document.getElementById('tabs')); document.fonts?.ready.then(layout); layout(); return { wake };
+  new ResizeObserver(layout).observe(c.parentElement); new ResizeObserver(layout).observe(document.getElementById('tabs')); document.fonts?.ready.then(layout); layout(); return { wake, /** something landed on the counter: the chain shivers */ knock(k) { if (calm.matches || hold) return; for (let i = 1; i < N; i++) P[i].px += Math.min(1.5, k) * .32 * i / N; wake(); } };
 };
