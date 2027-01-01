@@ -11,7 +11,7 @@
 <body><main><img src="logo.webp" alt="Zero Margin"><div id="say">Loading</div><div id="bar"><i></i></div></main>
 <script>
 (async () => {
-  const say = document.getElementById('say'), bar = document.querySelector('#bar i'), packs = [["code.dat?v=89dff16f701c",905040],["art.dat?v=49df6dba7f1b",33759024]], all = packs.reduce((n, p) => n + p[1], 0), key = Uint8Array.from('42386953f61e259857892c92142a53227944f3adf6161bae4a61f3eb775a3fe9'.match(/../g), x => parseInt(x, 16)); let got = 0;
+  const say = document.getElementById('say'), bar = document.querySelector('#bar i'), packs = [["code.dat?v=c63a4fcff3c9",934496],["art.dat?v=07e89bfbb694",35089952]], all = packs.reduce((n, p) => n + p[1], 0), key = Uint8Array.from('42386953f61e259857892c92142a53227944f3adf6161bae4a61f3eb775a3fe9'.match(/../g), x => parseInt(x, 16)); let got = 0;
   const open = async ([url]) => {
     const r = await fetch(url); if (!r.ok) throw new Error('download ' + r.status); const parts = [];
     for (const s = r.body.getReader();;) { const { done, value } = await s.read(); if (done) break; parts.push(value); got += value.length; bar.style.width = Math.min(100, got / all * 100) + '%'; }
