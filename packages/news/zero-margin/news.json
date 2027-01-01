@@ -1,5 +1,18 @@
 [
  {
+  "version": "0.9.2",
+  "date": "2026-12-31",
+  "title": "New flying",
+  "notes": [
+   "Each wing, the tail and every wheel now push on their own.",
+   "Gusts rock one wing at a time, and the nose drops by itself in a stall. She still never spins.",
+   "On takeoff the tail comes up first, so you can see over the nose.",
+   "The wheels are springs: a hard landing bounces, and with the power off she settles down.",
+   "Hold a fast turn or the brake too long on the ground and she tips over or hits her propeller.",
+   "No more kick at the top of a loop."
+  ]
+ },
+ {
   "version": "0.9.1",
   "date": "2026-12-31",
   "title": "Landings you can read",
