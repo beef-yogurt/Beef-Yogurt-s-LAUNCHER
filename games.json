@@ -624,42 +624,40 @@
       "title": "One plane. Almost no money.",
       "text": "Fly freight between tiny strips in the mountains, all in first person. Crash and that plane is gone, with everything in it.",
       "pics": [
-       "zm-mountains.jpg",
-       "zm-cockpit.jpg",
-       "zm-night.jpg"
+       "zm-1-canyon.jpg",
+       "zm-1-approach.jpg",
+       "zm-1-town.jpg"
       ],
       "points": [
        "64 landing strips, half an hour from end to end",
-       "Land anywhere, or walk: there is a trail to every base",
+       "Mountains, a red canyon, and a trail to every base",
        "Every broken part costs money"
       ]
      },
      "manual": [
       {
-       "title": "Look after your stuff",
-       "pic": "zm-mountains.jpg",
-       "look": "foot",
+       "title": "Welcome to Homestead", "pic": "zm-1-town.jpg", "look": "bleed", "at": "60% 50%",
        "text": [
-        "Zero Margin is about looking after what you have: your plane, your money and yourself.",
-        "Your first plane is bare bones. Order parts, fit them yourself or pay the mechanic, and fix what's broken while it's still cheap."
+        "This is where you start: one dirt street, one small plane and not much money. You can walk into every building and talk to the people.",
+        "Fly freight, save up and fix up your plane. There's no ending, and nobody tells you where to go."
        ]
       },
       {
-       "title": "Fly the freight",
-       "pic": "zm-cockpit.jpg",
-       "look": "snap",
-     "at": "50% 60%",
-       "text": [
-        "Jobs come by email, on the computer at every base. Load the packages yourself and fly them where they need to go. You get paid when you land.",
-        "The wind pushes you around near the mountains, so look at the windsock before you land."
+       "title": "Your first job", "pic": "zm-1-mail.jpg", "look": "snap", "at": "60% 30%",
+       "icons": ["ico-zm-envelope-simple.svg", "ico-zm-package.svg", "ico-zm-airplane-tilt.svg", "ico-zm-money.svg"],
+       "list": [
+        ["Read your mail", "Every base has a computer. Jobs come as letters. Accept one and it goes on your chart."],
+        ["Load it", "Put the boxes in the front or the back. Too much weight in one end and she flies badly."],
+        ["Fly it there", "Some freight minds. Eggs break, and passengers talk."],
+        ["Get paid", "Land, unload, and the money is yours. Late pays half."]
        ]
       },
       {
        "title": "Flying", "pic": "draw-zm-flying.png",
        "keys": [
         ["W and S", "Throttle. W starts the engine"],
-        ["Mouse", "The stick. Hold the left button in the plane"],
-        ["Arrow keys", "Bank left and right, nose up and down"],
+        ["Mouse", "The stick. Hold the left button"],
+        ["Arrow keys", "Bank left and right. Down lifts the nose"],
         ["A and D", "Rudder, and steering on the ground"],
         ["F", "Flaps"],
         ["Space", "Brakes"],
@@ -670,67 +668,91 @@
         ["Alt", "Look around, hold"]
        ],
        "text": [
-        "On a phone, hold it sideways. The buttons are on the screen."
+        "A controller or a flight stick works too. On a phone, hold it sideways: the throttle is on the left, the stick on the right."
        ]
       },
       {
-       "title": "On the ground", "pic": "draw-zm-ground.png",
+       "title": "Up and down", "pic": "zm-1-final.jpg", "look": "wide", "at": "50% 59%",
+       "icons": ["ico-zm-arrow-up-right.svg", "ico-zm-arrow-down-right.svg", "ico-zm-wind.svg"],
+       "list": [
+        ["Taking off", "Full throttle. The tail comes up by itself, then she floats off."],
+        ["Landing", "Painted rocks or cones mark the edges. Watch your shadow: when it gets dark and sharp, lift the nose."],
+        ["On the ground", "Slow down before you turn. A fast turn or hard braking tips her over."]
+       ],
+       "text": [
+        "To practice without breaking anything that counts, pick Practice in the main menu."
+       ]
+      },
+      {
+       "title": "On the ground", "pic": "draw-zm-ground-2.png",
        "keys": [
         ["E", "Use something, climb in or out"],
+        ["C", "The clipboard"],
         ["R", "Fix a part, hold"],
         ["Q", "Load and move freight"],
         ["G", "Push the plane, hold"],
-        ["V", "Brush off frost, hold"],
-        ["U", "Fit new parts"],
+        ["F", "Doors"],
         ["M", "Chart"],
         ["Tab", "Your watch, hold"],
+        ["L", "Lights"],
         ["B", "Make a fire, or feed it"],
         ["H", "First aid"],
-        ["L", "Lights"]
+        ["O", "Camera"],
+        ["V", "Brush off frost, hold"],
+        ["1", "Bear spray"]
        ],
        "text": [
-        "A controller works too. You can set its buttons in Settings."
+        "Hints show you the right key until you know it."
        ]
       },
       {
-       "title": "What it costs",
-       "pic": "zm-landing.jpg",
-       "look": "wide",
-       "at": "50% 60%",
-       "icons": [
-        "ico-zm-airplane-tilt.svg",
-        "ico-zm-wrench.svg",
-        "ico-zm-credit-card.svg",
-        "ico-zm-map-trifold.svg"
-       ],
+       "title": "Look her over", "pic": "zm-1-walkaround.jpg", "look": "foot", "at": "60% 50%",
+       "text": [
+        "Take out the clipboard with C and walk around your plane. Look at a part up close, and your hand checks it off.",
+        "Green is good, yellow is worn, red is broken. Check all eight and she flies better for ten minutes."
+       ]
+      },
+      {
+       "title": "Fix it yourself", "pic": "zm-1-repair.jpg", "look": "snap", "at": "80% 30%",
+       "text": [
+        "Hold R on a broken part to fix it with a spare parts kit. It's all timing: hit each bolt as the hand passes it. Every part has its own little game.",
+        "Miss one? You only lose a moment."
+       ]
+      },
+      {
+       "title": "The hangar", "pic": "zm-1-shop.jpg", "look": "top", "at": "40% 50%",
+       "text": [
+        "Roll your plane into any hangar for repairs, fuel, paint and new parts. Look at a part and you see it on your plane before you pay.",
+        "There are four kinds of hangar. Each one sells its own parts cheaper, and a few things nobody else has."
+       ]
+      },
+      {
+       "title": "Weather and winter", "pic": "zm-1-winter.jpg", "look": "bleed", "at": "45% 55%",
+       "text": [
+        "Check the weather on the computer before you go. Wind gets rough over ridges, fog sits in the valleys in the morning, and clouds hide mountains.",
+        "The seasons change as you play. Snow comes lower, some lakes freeze, and skis start to pay off."
+       ]
+      },
+      {
+       "title": "The canyon", "pic": "zm-1-canyon.jpg", "pic2": "zm-1-cliff.jpg", "look": "two",
+       "text": [
+        "Far in the southeast the ground drops away. Fly through it, or land and climb.",
+        "Each mouse button is one hand: look at a hold, then grab it. A hand that hangs alone gets tired. Ike in Homestead sells a rope and anchors."
+       ]
+      },
+      {
+       "title": "What it costs", "pic": "zm-1-redlight.jpg", "look": "wide", "at": "50% 44%",
+       "icons": ["ico-zm-airplane-tilt.svg", "ico-zm-wrench.svg", "ico-zm-credit-card.svg", "ico-zm-map-trifold.svg"],
        "list": [
-        [
-         "Crash",
-         "That plane is gone, with its parts, its freight and the pictures you hadn't brought home. Your money and your other planes stay."
-        ],
-        [
-         "Broken parts",
-         "Each one costs money to fix."
-        ],
-        [
-         "Stuck out there",
-         "A recovery company can fetch your plane, for a price. If you can't pay, you fly for them until it's paid off."
-        ],
-        [
-         "The map",
-         "It clears as you fly. The higher you are, the more you see."
-        ]
+        ["Crash", "That plane is gone, with its parts, its freight and the pictures you hadn't brought home. Your money and your other planes stay."],
+        ["Broken parts", "Fix them while they're only worn. Later costs more."],
+        ["Stuck out there", "A recovery company can fetch your plane, for a price. If you can't pay, you fly for them until it's paid off."],
+        ["The map", "It clears as you fly. The higher you are, the more you see."]
        ]
       },
       {
-       "title": "Early access",
-       "pic": "zm-night.jpg",
-       "look": "top",
-       "at": "60% 75%",
-       "icons": [
-        "ico-zm-hourglass-medium.svg",
-        "ico-zm-users-three.svg"
-       ],
+       "title": "Early access", "pic": "zm-1-muskeg.jpg", "look": "foot", "at": "60% 60%",
+       "icons": ["ico-zm-hourglass-medium.svg", "ico-zm-users-three.svg"],
        "text": [
         "You can play Zero Margin now, but it's still being made. New things keep coming, and some will change.",
         "Up to four pilots can run one company together, and share the money, the jobs and the planes."
