@@ -1,5 +1,19 @@
 [
  {
+  "version": "0.9.1",
+  "date": "2026-12-31",
+  "title": "Landings you can read",
+  "notes": [
+   "Every runway has clear edges: painted rocks, cones or timbers, with tire ruts down the middle and low bushes beside it.",
+   "The plane's shadow gets darker and sharper as you come down, so you can see when to level off.",
+   "Smoother takeoffs, gentler stalls, and wind that changes near ridges and canyons.",
+   "Turn or brake too hard on the ground and the plane tips over.",
+   "Missing gauges are empty holes until you fit them.",
+   "Freight stays inside the plane, a new clipboard, and a plane magazine in your mail.",
+   "On phones, the throttle is on the left and the stick is on the right."
+  ]
+ },
+ {
   "version": "0.9.0",
   "date": "2026-12-31",
   "title": "Early access",
