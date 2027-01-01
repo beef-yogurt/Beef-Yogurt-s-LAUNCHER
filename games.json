@@ -622,7 +622,7 @@
      "color": "#24487a",
      "back": {
       "title": "One plane. Almost no money.",
-      "text": "Fly freight between tiny strips in the mountains, all in first person. Crash the plane and getting it back costs more than most jobs pay.",
+      "text": "Fly freight between tiny strips in the mountains, all in first person. Crash and that plane is gone, with everything in it.",
       "pics": [
        "zm-mountains.jpg",
        "zm-cockpit.jpg",
@@ -706,15 +706,15 @@
        "list": [
         [
          "Crash",
-         "A recovery company brings the plane back, for a price."
+         "That plane is gone, with its parts, its freight and the pictures you hadn't brought home. Your money and your other planes stay."
         ],
         [
          "Broken parts",
          "Each one costs money to fix."
         ],
         [
-         "Out of money",
-         "You owe the recovery company, and you fly for them until it's paid."
+         "Stuck out there",
+         "A recovery company can fetch your plane, for a price. If you can't pay, you fly for them until it's paid off."
         ],
         [
          "The map",
