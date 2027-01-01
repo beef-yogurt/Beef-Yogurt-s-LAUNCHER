@@ -1,5 +1,39 @@
 [
  {
+  "version": "3.10.0",
+  "date": "2026-12-31",
+  "title": "Finer armies, smarter enemies",
+  "notes": [
+   "All twelve armies are carved finer: armor plates, trims, worn blades, new bases and a crest of their own. Queens, kings and bishops are easier to tell apart.",
+   "Every metal, stone and cloth shines in its own way, and light and dark armies are easier to tell apart.",
+   "In a fight both pieces move together, and every blade, spark and sound lands at the same moment.",
+   "Close-ups are now one smooth shot. Settings can bring back the film cuts, or keep you in your seat.",
+   "Click a fight to speed it up. Click again to skip it.",
+   "New View button: Angled, High, Flat or Turn board. With two players on one screen, the board turns to whoever is next.",
+   "The computer thinks smarter, most of all from 1000 up. The easy levels are still easy.",
+   "Rare rules fixed: two bishops on the same color are a draw, and so is running out of time against someone who can't checkmate. In Chess960, castle by putting your king on your own rook.",
+   "Pieces in check or pinned get nervous, and a faint mark stays where a rook or queen fell."
+  ],
+  "clips": [
+   [
+    "packages/news/battle-chess/queen-4.webp",
+    "A queen takes a pawn"
+   ],
+   [
+    "packages/news/battle-chess/knight-4.webp",
+    "A Viking knight takes a bishop"
+   ],
+   [
+    "packages/news/battle-chess/viking-dragon-4.webp",
+    "A Viking dragon ship breaks through the board"
+   ],
+   [
+    "packages/news/battle-chess/checkmate-4.webp",
+    "A queen hunts down the king"
+   ]
+  ]
+ },
+ {
   "version": "3.9.0",
   "date": "2026-12-31",
   "title": "A whole new look",

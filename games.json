@@ -781,7 +781,7 @@
    },
   {
    "id": "battle-chess",
-   "upcoming": {"date": "2027-01-01", "text": "Version 3.9 for Windows, Mac, Linux and Android. The browser already has it."},
+   "upcoming": {"date": "2027-01-01", "text": "Version 3.10 for Windows, Mac, Linux and Android. The browser already has it."},
    "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/battle-chess",
    "voice": "storyteller",
    "take": 6,
@@ -818,7 +818,7 @@
      ]
     },
     {
-     "title": "Controls", "pic": "draw-ch-controls.png",
+     "title": "Controls", "pic": "draw-ch-controls-2.png",
      "keys": [
       [
        "Drag a piece",
@@ -846,11 +846,11 @@
       ],
       [
        "F",
-       "Flip the board"
+       "Turn the board"
       ],
       [
-       "T",
-       "Flat 2D view"
+       "V",
+       "Angled, high or flat view"
       ],
       [
        "R",
@@ -870,7 +870,8 @@
       ]
      ],
      "text": [
-      "On a phone, tap instead of clicking and pinch to zoom. Hold it upright or sideways."
+      "On a phone, tap instead of clicking and pinch to zoom. Hold it upright or sideways.",
+      "With two players on one screen, the board turns to whoever is next. Settings can keep it still."
      ]
     },
     {
@@ -920,7 +921,7 @@
       ]
      ],
      "text": [
-      "Every piece has three finishers and takes turns. Vikings, Samurai, Pirates and War Machines know two more that belong to them alone. Tap during a fight to speed it up."
+      "Every piece has three finishers and takes turns. Vikings, Samurai, Pirates and War Machines know two more that belong to them alone. Click a fight to speed it up. Click again to skip it."
      ]
     },
     {
@@ -982,7 +983,7 @@
       ],
       [
        "Chess960",
-       "The back row is shuffled."
+       "The back row is shuffled. To castle, put your king on your own rook."
       ],
       [
        "Horde",
@@ -1003,7 +1004,7 @@
    "theme": "bch-theme.mp3",
    "github": "beef-yogurt/Battle-Chess",
    "dates": {
-    "3.9.0": "2026-12-31", "3.8.2": "2026-12-30", "3.8.1": "2026-12-30", "3.8.0": "2026-12-29", "3.7.0": "2026-12-29",
+    "3.10.0": "2026-12-31", "3.9.0": "2026-12-31", "3.8.2": "2026-12-30", "3.8.1": "2026-12-30", "3.8.0": "2026-12-29", "3.7.0": "2026-12-29",
     "3.6.0": "2026-12-29",
     "3.5.0": "2026-12-29",
     "3.4.0": "2026-12-29",

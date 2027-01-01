@@ -38,7 +38,7 @@ const ALL = {
   'tt-match': [C.br, row('fist', 'car', 'gas', 'cup')], 'tt-soon': [C.br, row('wait', 'twodisc', 'skin')], 'tt-alive': [C.sv, row('pack', 'craft', 'vest')], 'tt-flag': [C.sv, row('zed', 'flag', 'guard')], 'tt-soon-2': [C.sv, row('wait', 'twodisc', 'skin')],
   'zm-flying': [C.zm, board(['W', 'S', 'A', 'D', 'F', 'Space', 'K', 'Y', 'C'], { l: 1 })], 'zm-ground': [C.zm, board(['E', 'R', 'Q', 'G', 'V', 'U', 'M', 'B', 'H', 'Tab', 'L'])],
   'fl-controls': [C.fl, board(['Space', 'Enter', 'A', 'D', 'W', 'S', 'Q', 'E', 'F', 'Shift', 'V'], { l: 1 })], 'fl-spin': [C.fl, row('top', 'bk', 'side', 'wind')], 'fl-friends': [C.fl, row('room', 'balls', 'cart')],
-  'ch-controls': [C.ch, board(['H', 'U', 'F', 'T', 'R', 'N', 'P', 'S'], { l: 1, w: 1 })], 'ch-dots': [C.ch, row('dot', 'ring', 'warn')], 'ch-opponents': [C.ch, row('scale', 'sword', 'tower', 'jest', 'coins')],
+  'ch-controls-2': [C.ch, board(['H', 'U', 'F', 'V', 'R', 'N', 'P', 'S'], { l: 1, w: 1 })], 'ch-dots': [C.ch, row('dot', 'ring', 'warn')], 'ch-opponents': [C.ch, row('scale', 'sword', 'tower', 'jest', 'coins')],
   'ss-source': [C.ss, row('demo', 'win', 'cam', 'air')], 'ss-mood': [C.ss, row('crowd', 'fire', 'pad', 'talk', 'look')], 'ss-happen': [C.ss, row('raid', 'train', 'wow', 'poll')], 'ss-drills': [C.ss, row('clock', 'ban', 'mic', 'ask', 'card')], 'ss-chat': [C.ss, row('read', 'greet', 'quiet')],
 };
 const b = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM, args: ['--no-sandbox'] } : {}), p = await b.newPage({ deviceScaleFactor: 1 }), font = fs.readFileSync('app/ui/fonts/barlow-condensed.woff2').toString('base64');
