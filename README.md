@@ -33,7 +33,7 @@ On a computer, the app downloads the newest version of every project for you. On
 | **Civic EG** | One real 1994 Civic in 3D, down to the washers. Pull it apart and learn to fix it |
 | **StreamSim** | A simulated audience, for practicing streaming |
 | **Battle Chess** | Full chess with living statues that fight over every capture. Alone, or against a friend with a join code |
-| **Two Tap** | Coming soon. A battle royale and a survival game on one disc |
+| **Two Tap** | Early access. Two games in one case, a disc for each: a 100 player battle royale, and zombie survival with bases to build. Alone with bots, or with friends |
 | **Zero Margin** | Early access. Bush-plane freight in the mountains, all in first person, alone or with friends |
 
 ## How it works

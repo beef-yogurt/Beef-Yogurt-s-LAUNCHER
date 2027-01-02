@@ -15,7 +15,8 @@ module.exports = id => {
   let win; const flag = path.join(home, id, 'running.json'), cue = path.join(home, id, 'show'), behind = process.argv.includes('--behind'); // started while the launcher still shows the way in: load unseen and unheard, then appear on its cue
   ipcMain.on('opt', (e, k, v) => { if (k === 'vsync' && typeof v === 'boolean') { opt.vsync = v; keep(); } if (k === 'full' && typeof v === 'boolean' && win) win.setFullScreen(v); if (k === 'restart') { app.relaunch(process.env.APPIMAGE && app.isPackaged ? { execPath: process.env.APPIMAGE, args: process.argv.slice(1) } : undefined); app.quit(); } if (k === 'quit') app.quit(); e.returnValue = { vsync: opt.vsync, full: !!win?.isFullScreen() }; });
   ipcMain.on('carry', e => { e.returnValue = null; const c = carryOver[id]; if (c) try { e.returnValue = { prefix: c.prefix, data: JSON.parse(fs.readFileSync(path.join(roaming, c.app, 'saves', 'progress.json'), 'utf8')).d }; } catch { /* the separate app was never used here */ } });
-  app.on('second-instance', () => { if (win) { if (win.isMinimized()) win.restore(); win.focus(); } });
+  /* which half of a game with two discs, such as mode=survive */ const asked = a => { const m = a.map(x => /^--ask=([a-z]{1,20}=[a-z0-9_]{1,30})$/.exec(x)).find(Boolean); return m ? '?' + m[1] : ''; }; let now = asked(process.argv);
+  app.on('second-instance', (_e, argv) => { if (!win) return; const q = asked(argv); if (q && q !== now) { now = q; win.loadURL(HOME + q); } /* the other disc went in while this one was still open */ if (win.isMinimized()) win.restore(); win.focus(); });
   app.on('window-all-closed', () => app.quit()); app.on('quit', () => { try { fs.rmSync(flag, { force: true }); } catch { /* the launcher checks the process too */ } });
   // some projects are a small server and a page. It runs here, only for this PC, and stops with the window
   const HOME = have.serve ? 'http://127.0.0.1:8787/' : 'app://game/index.html'; let server = null; app.on('quit', () => server?.kill());
@@ -38,6 +39,6 @@ module.exports = id => {
     // a controller's motion sensor, for games that let you look round by tilting it: only the game's own page, and only these controllers
     const pad = d => (d.vendorId === 0x54c && [0x5c4, 0x9cc, 0xba0, 0xce6, 0xdf2].includes(d.productId)) || (d.vendorId === 0x57e && d.productId === 0x2009);
     session.defaultSession.setDevicePermissionHandler(d => d.deviceType === 'hid' && String(d.origin).startsWith('app://game') && pad(d.device));
-    if (have.serve) await serve(); win.loadURL(HOME);
+    if (have.serve) await serve(); win.loadURL(HOME + now);
   });
 };

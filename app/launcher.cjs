@@ -23,12 +23,12 @@ module.exports = () => {
   async function fresh(id) { if (!lib.have[id]) return false; if (!lib.running(id)) { await Promise.race([lib.check(), new Promise(r => setTimeout(r, 3000))]); if (set.auto && lib.stale(id)) await lib.install(id); else if (lib.jobs[id]) await lib.jobs[id].done; } return !!lib.have[id]; }
   const cue = id => path.join(data, 'games', id, 'show'), loaded = id => { try { return !!JSON.parse(fs.readFileSync(path.join(data, 'games', id, 'running.json'), 'utf8')).loaded; } catch { return false; } };
   /** behind: the game starts and loads without its window, until show() */
-  async function play(id, behind) {
+  async function play(id, behind, ask) {
     if (opening.has(id) || !lib.have[id]) return; try { fs.rmSync(cue(id), { force: true }); } catch { /* fine */ } opening.add(id); push();
     try {
       if (!lib.have[id]) return; lib.played(id);
       const args = app.isPackaged ? [] : [here, ...process.argv.slice(1).filter(a => /^--(no-sandbox|use-angle=|enable-unsafe-swiftshader|ignore-gpu-blocklist)/.test(a))], env = { ...process.env }; delete env.ELECTRON_RUN_AS_NODE;
-      const k = spawn(app.isPackaged && process.env.APPIMAGE || process.execPath, [...args, '--play=' + id, ...(behind ? ['--behind'] : [])], { detached: true, stdio: 'ignore', env }); k.unref(); kids[id] = k;
+      const k = spawn(app.isPackaged && process.env.APPIMAGE || process.execPath, [...args, '--play=' + id, ...(ask ? ['--ask=' + ask] : []), ...(behind ? ['--behind'] : [])], { detached: true, stdio: 'ignore', env }); k.unref(); kids[id] = k;
       k.on('error', () => { lib.errors[id] = 'The game couldn\'t be started. Remove it and install it again.'; push(); });
       k.on('exit', () => { delete kids[id]; lib.tidy(id); push(); if (win && !win.isDestroyed() && !Object.keys(kids).length && win.isMinimized()) win.restore(); });
       if (behind) { for (let i = 0; i < 90 && !loaded(id) && kids[id]; i++) await new Promise(r => setTimeout(r, 100)); return; }
@@ -42,11 +42,12 @@ module.exports = () => {
   }
   const known = id => typeof id === 'string' && lib.games.some(g => g.id === id);
   ipcMain.handle('state', view);
-  ipcMain.handle('do', async (e, what, id) => {
+  ipcMain.handle('do', async (e, what, disc) => {
+    /* the second disc in a case is called id:2, and starts the game with words of its own */ let id = disc, ask = ''; if (typeof disc === 'string') { const [k, n] = disc.split(':'); id = k; const g = lib.games.find(g => g.id === k); ask = (n ? g?.second?.ask : g?.ask) || ''; }
     if (what === 'check') return look(); if (what === 'auto') { set.auto = !!id; keep(); push(); if (set.auto) look(); return; }
     if (what === 'restart' && self === 'page') return void shell.openExternal(conf.page); if (what === 'restart' && self === 'ready') { up.quitAndInstall(true, true); return; }
     if (!known(id)) return;
-    if (what === 'install') { if (!lib.have[id]) skip(id, false); return void lib.install(id); } if (what === 'cancel') { if (!lib.have[id]) skip(id, true); return lib.cancel(id); } if (what === 'fresh') return fresh(id); if (what === 'play') return play(id); if (what === 'load') return play(id, true); if (what === 'show') return show(id); if (what === 'remove') { skip(id, true); return lib.remove(id); }
+    if (what === 'install') { if (!lib.have[id]) skip(id, false); return void lib.install(id); } if (what === 'cancel') { if (!lib.have[id]) skip(id, true); return lib.cancel(id); } if (what === 'fresh') return fresh(id); if (what === 'play') return play(id, false, ask); if (what === 'load') return play(id, true, ask); if (what === 'show') return show(id); if (what === 'remove') { skip(id, true); return lib.remove(id); }
   });
 
   ipcMain.on('win', (e, what) => { if (!win) return; if (what === 'min') win.minimize(); if (what === 'max') win.isMaximized() ? win.unmaximize() : win.maximize(); if (what === 'close') win.close(); });

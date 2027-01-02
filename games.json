@@ -488,18 +488,30 @@
   {
    "id": "two-tap",
    "voice": "survivor",
-    "take": 1,
+   "take": 1,
    "name": "Two Tap",
    "made": "December 28, 2026",
-   "art": "two-tap-4.jpg", "sticker": "coming-soon-sticker.png",
+   "art": "two-tap-4.jpg",
+   "sticker": "early-access-tape.png",
+   "from": "https://two-tap-production.up.railway.app",
+   "play": "https://two-tap-production.up.railway.app/",
+   "ask": "mode=battle_royale",
+   "disc": "tt-disc-royale.jpg",
+   "tattoo": "tt-tattoo-royale.jpg",
+   "sub": "Battle Royale",
+   "booklet": {
+    "art": "tt-book-royale.jpg",
+    "color": "#b8322a"
+   },
    "theme": "tt-theme.mp3",
-   "logo": "tt-logo-4.png", "line": "two-tap-line.png",
+   "logo": "tt-logo-4.png",
+   "line": "two-tap-line.png",
    "type": "condensed",
    "paper": "poster",
    "color": "#c07a12",
    "back": {
     "title": "Drop in. Loot up. Outlast 99 others.",
-    "text": "Two games on one disc. Battle Royale comes first, and Survive follows. Both are still being made.",
+    "text": "Two games in one case, a disc for each. Battle Royale drops 100 players on one map. Survive gives you a town to take and a base to keep. Early access: still being made.",
     "pics": [
      "tt3-battle-royale.jpg",
      "tt3-chute.jpg",
@@ -513,94 +525,165 @@
    },
    "manual": [
     {
-     "title": "Know where you are", "pic": "tt3-chute.jpg", "look": "foot",
-     "text": [
-      "Good aim helps, but three other things win the match: knowing the map, standing in the right place, and making your supplies last.",
-      "Look at the map before you run. Get to a good spot early, and save your ammo for the fights that matter."
-     ]
+     "title": "Know where you are",
+     "pic": "tt3-chute.jpg",
+     "look": "foot",
+     "text": ["Good aim helps, but three other things win the match: knowing the map, standing in the right place, and making your supplies last.", "Look at the map before you run. Get to a good spot early, and save your ammo for the fights that matter."]
     },
     {
-     "title": "Drop in", "pic": "tt3-battle-royale.jpg", "look": "side", "at": "74% 50%",
-     "text": [
-      "100 players start high in the sky. Push forward to dive and get down fast. With your parachute open, a fast landing doesn't hurt.",
-      "You land with only your fists, so find a gun first."
-     ]
+     "title": "Drop in",
+     "pic": "tt3-battle-royale.jpg",
+     "look": "side",
+     "at": "74% 50%",
+     "text": ["100 players start high in the sky. Push forward to dive and get down fast. With your parachute open, a fast landing doesn't hurt.", "You land with only your fists, so find a gun first."]
     },
     {
-     "title": "How a match goes", "pic": "two-tap-4.jpg", "look": "wide", "at": "50% 52%", "icons": ["ico-br-hand-fist.svg", "ico-br-jeep.svg", "ico-br-cloud-fog.svg", "ico-br-trophy.svg"],
+     "title": "How a match goes",
+     "pic": "two-tap-4.jpg",
+     "look": "wide",
+     "at": "50% 52%",
+     "icons": [
+      "ico-br-hand-fist.svg",
+      "ico-br-jeep.svg",
+      "ico-br-cloud-fog.svg",
+      "ico-br-trophy.svg"
+     ],
      "list": [
-      [
-       "Your hands",
-       "Fists on 1. Guns on 2, 3 and 4."
-      ],
-      [
-       "Getting around",
-       "Quads, jeeps, trucks and police cars."
-      ],
-      [
-       "The gas",
-       "It closes in on the map. Stay ahead of it."
-      ],
-      [
-       "Winning",
-       "Be the last one standing."
-      ]
+      ["Your hands", "Guns on 1, 2 and 3. Throw with 4. Fists on 6."],
+      ["Getting around", "Quads, jeeps, trucks and police cars."],
+      ["The gas", "It closes in on the map. Stay ahead of it."],
+      ["Winning", "Be the last one standing."]
      ]
     },
     {
-     "title": "Coming soon", "pic": "tt3-chute.jpg", "look": "snap", "at": "30% 80%", "icons": ["ico-br-hourglass-medium.svg", "ico-br-disc.svg"],
-     "text": [
-      "Two Tap is still being made, so you can't play it yet. There are no discs in the case until it's done.",
-      "It's two games in one case. Turn the page in the middle for the other one, Survive. Your skins will work in both."
+     "title": "Moving",
+     "pic": "draw-tt-moving.png",
+     "keys": [
+      ["W A S D", "Move"],
+      ["Shift", "Run, or boost in a vehicle"],
+      ["Space", "Jump and climb over things, or handbrake"],
+      ["Ctrl or C", "Crouch"],
+      ["Z", "Lie down, or change seat"],
+      ["E", "Pick up, open, get in or out"],
+      ["Alt", "Look around without turning (hold)"],
+      ["T", "First or third person"],
+      ["Tab", "Inventory"],
+      ["M", "Map"]
      ]
+    },
+    {
+     "title": "Fighting",
+     "pic": "draw-tt-fighting.png",
+     "keys": [
+      ["Left mouse", "Fire"],
+      ["Right mouse", "Aim"],
+      ["R", "Reload"],
+      ["1, 2, 3", "Your guns"],
+      ["4", "Throw"],
+      ["5, 6", "Binoculars, fists"],
+      ["V", "Punch"],
+      ["Q", "Bandage"],
+      ["F", "First aid kit"]
+     ],
+     "text": [
+      "New here? Combat Training, under Practice, gives you guns and puts you back up within a second."
+     ]
+    },
+    {
+     "title": "Early access",
+     "pic": "tt3-chute.jpg",
+     "look": "snap",
+     "at": "30% 80%",
+     "icons": ["ico-br-hourglass-medium.svg", "ico-br-disc.svg"],
+     "text": ["You can play Two Tap now, but it's still being made. Things will change, and there will be bugs. Look for \"What's new\" on the case after an update.", "There are two discs in here. Turn the page in the middle for Survive. Take a disc out by its hub, drop it in the player and press Play. Your skins work in both."]
     }
    ],
-   "sub": "Battle Royale",
-    "booklet": { "art": "tt-book-royale.jpg", "color": "#b8322a" },
-   "disc": "tt-disc-royale.jpg",
    "second": {
     "name": "Survive",
     "paper": "notebook",
-    "color": "#2f6f96", "art": "tt-book-survive.jpg", "disc": "tt-disc-survive.jpg",
+    "color": "#2f6f96",
+    "art": "tt-book-survive.jpg",
+    "disc": "tt-disc-survive.jpg",
     "theme": "tt-survive-theme.mp3",
     "manual": [
      {
-      "title": "Make it last", "pic": "tt3-survive.jpg", "look": "bleed", "at": "50% 40%",
-      "text": [
-       "There's no last round here, and nobody wins by rushing. What you learn is to look after what you have and to plan for tomorrow.",
-       "Before you leave a safe place, know what you need and which way you're coming back."
-      ]
+      "title": "Make it last",
+      "pic": "tt3-survive.jpg",
+      "look": "bleed",
+      "at": "50% 40%",
+      "text": ["There's no last round here, and nobody wins by rushing. What you learn is to look after what you have and to plan for tomorrow.", "Before you leave a safe place, know what you need and which way you're coming back."]
      },
      {
-      "title": "Stay alive", "pic": "tt-book-survive.jpg", "look": "side", "at": "8% 50%", "icons": ["ico-sv-backpack.svg"],
+      "title": "Stay alive",
+      "pic": "tt-book-survive.jpg",
+      "look": "side",
+      "at": "8% 50%",
+      "icons": [
+       "ico-sv-backpack.svg"
+      ],
       "text": [
        "Search for supplies, craft what you can't find, and build up your armor. The game never ends, so everything you save now helps later."
       ]
      },
      {
-      "title": "Raise your flag", "pic": "tt3-survive.jpg", "look": "foot", "at": "80% 40%", "icons": ["ico-sv-skull.svg", "ico-sv-flag-pennant.svg", "ico-sv-shield-check.svg"],
+      "title": "Raise your flag",
+      "pic": "tt3-survive.jpg",
+      "look": "foot",
+      "at": "80% 40%",
+      "icons": [
+       "ico-sv-skull.svg",
+       "ico-sv-flag-pennant.svg",
+       "ico-sv-shield-check.svg"
+      ],
       "list": [
-       [
-        "Clear it out",
-        "Pick a place on the map and get rid of the zombies inside."
-       ],
-       [
-        "Raise your flag",
-        "It's somewhere in there. Now the place is yours, and safe from zombies."
-       ],
-       [
-        "Hold on to it",
-        "Other players can fight you for it and take it over."
-       ]
+       ["Clear it out", "Pick a place on the map and get rid of the zombies inside."],
+       ["Raise your flag", "It's somewhere in there. Now the place is yours, and safe from zombies."],
+       ["Hold on to it", "Board up the doors and windows. Stay away too long and the zombies come for it."]
       ]
      },
      {
-      "title": "Coming soon", "pic": "two-tap-4.jpg", "look": "snap", "at": "50% 55%", "icons": ["ico-sv-hourglass-medium.svg"],
+      "title": "Controls",
+      "pic": "draw-sv-controls.png",
+      "keys": [
+       ["W A S D", "Move, with Shift to run"],
+       ["Space", "Jump and climb over things"],
+       ["Mouse", "Aim with right, fire with left"],
+       ["1, 2, 3, 4", "Guns, and throw with 4"],
+       ["E", "Pick up, open, search, pick berries"],
+       ["Tab", "Backpack: craft, shred, wear"],
+       ["Q, F", "Bandage, first aid kit"],
+       ["G", "Flashlight"],
+       ["M", "Map"]
+      ]
+     },
+     {
+      "title": "Building",
+      "pic": "draw-sv-build.png",
+      "keys": [
+       ["B", "Build. Press again for walls, floors, camp and defense"],
+       ["1 to 0", "Pick what to build"],
+       ["Y", "Board up a door"],
+       ["L", "Put a code on a door or a locker"]
+      ],
       "text": [
-       "Survive comes after Battle Royale. Both play the same way, and your skins will work in both."
+       "Chop trees for logs, then saw them into planks in your backpack. Everything you build stays where it is when you leave."
+      ]
+     },
+     {
+      "title": "Early access",
+      "pic": "two-tap-4.jpg",
+      "look": "snap",
+      "at": "50% 55%",
+      "icons": [
+       "ico-sv-hourglass-medium.svg"
+      ],
+      "text": [
+       "You can play Survive now, but it's still being made, so things will change. Your world is kept in this browser or app. Up to three friends can join it: make a room and send them the link."
       ]
      }
-    ]
+    ],
+    "ask": "mode=survive",
+    "tattoo": "tt-tattoo-survive.jpg"
    }
   },
   {

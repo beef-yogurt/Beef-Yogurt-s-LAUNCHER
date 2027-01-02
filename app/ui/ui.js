@@ -33,19 +33,19 @@ function status() {
 /** the day the next update is planned for, until that day is over: a date that has passed never stays on show */
 const ahead = g => g?.upcoming && new Date(g.upcoming.date + 'T23:59:59') > new Date() ? g.upcoming : null;
 function draw() {
-  if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.all].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo, g.github, g.kind, g.line, g.sticker, g.sub, g.second?.name, g.second?.disc]));
+  if (!S || !S.games.length) return; if (sel >= S.games.length) sel = 0; const g = G(), list = JSON.stringify([...S.all].sort((a, b) => a.id < b.id ? -1 : 1).map(g => [g.id, g.name, g.art, g.logo, g.type, g.color, g.disc, g.back, g.made, g.tattoo, g.github, g.kind, g.line, g.sticker, g.sub, g.second?.name, g.second?.disc, g.second?.tattoo]));
   if (list !== shown) { shown = list; shelf?.games(S.all, S.games.map(g => g.id), G()?.id); } else shelf?.order(S.games.map(g => g.id));
-  if (mode === 'shelf') side = 0; const song = facing(g).theme; Sound.theme((!going || going === 'clean') && mode !== 'shelf' && song && !lost.has(g.id) ? 'art/' + song : '');
+  if (mode === 'shelf') side = 0; const song = facing(g).theme; Sound.theme((!going || going === 'clean') && mode !== 'shelf' && song && !lost.has(K(g)) ? 'art/' + song : '');
   Sound.fan(deck.on, S.games.some(g => g.running)); Sound.air((mode === 'shelf' || !g.theme) && !going && !S.games.some(g => g.running));
   const h = row(g), r = $('#row'); if (h !== was) { was = h; const had = r.contains(document.activeElement); r.innerHTML = h; if (had) r.querySelector('button:not(:disabled)')?.focus(); }
   if (g.job && !g.installed) { r.querySelector('[data-pct]').textContent = pct(g) + '%'; r.querySelector('.well i').style.setProperty('--p', pct(g) + '%'); }
-  $('#wipe').hidden = !(mode === 'disc' && under && !going && canClean(g) && !washed.has(g.id)) /* once a disc is clean, the button is gone until the page is loaded again */;
+  $('#wipe').hidden = !(mode === 'disc' && under && !going && canClean(g) && !washed.has(K(g))) /* once a disc is clean, the button is gone until the page is loaded again */;
   $('#say').textContent = status(); $('#say').classList.toggle('idle', WEB && !S.games.some(g => g.error || g.job || g.running) && S.checked && S.online); $('#auto').checked = S.set.auto; $('#self-label').hidden = WEB; $('#self').hidden = !S.self; $('#self').textContent = S.self === 'page' ? 'Get the new launcher' : 'Restart to update';
-  $('#tip').textContent = going ? '' : note || (mode === 'open' && lost.has(g.id) ? `This disc is on the floor. ${WEB ? 'Refresh the page' : 'Press F5'} to get it back` : ''); /* nothing else: the owner took out the instructions and "coming soon", the sticker says it */
-  const inside = S.all.find(x => x.id === deck.disc); deck.text = going && going !== 'clean' ? 'Loading' : note ? note : deck.open ? inside?.name || 'Open' : inside?.name || 'No disc'; document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === tab); });
+  $('#tip').textContent = going ? '' : note || (mode === 'open' && lost.has(K(g)) ? `This disc is on the floor. ${WEB ? 'Refresh the page' : 'Press F5'} to get it back` : ''); /* nothing else: the owner took out the instructions and "coming soon", the sticker says it */
+  const inside = ((g, n) => g?.second ? { name: n ? g.second.name : g.sub || g.name } : g)(whose(deck.disc), halfOf(deck.disc)); deck.text = going && going !== 'clean' ? 'Loading' : note ? note : deck.open ? inside?.name || 'Open' : inside?.name || 'No disc'; document.querySelectorAll('#tabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.tab === tab); });
   $('#stage').setAttribute('aria-label', `${g.name}, ${sel + 1} of ${S.games.length}. Enter to open the case, F to flip it, Shift and an arrow to move it`);
   if (!shelf) { $('#flat').src = 'art/' + (turned && g.back?.pics[0] || g.art); $('#flat').alt = g.name; $('#tip').textContent = turned && g.made ? 'First made ' + g.made : ''; }
-  shelf?.set({ sel, turned, deck: { ...deck }, is: Object.fromEntries(S.all.map(g => [g.id, { job: !!g.job, empty: g.state === 'soon' || lost.has(g.id), clean: washed.has(g.id) }])), /* a game that isn't out has an empty case */ side: { id: g.id, at: side }, mode }); fitBar(); spotted();
+  shelf?.set({ sel, turned, deck: { ...deck }, is: Object.fromEntries(S.all.flatMap(g => (g.second ? [0, 1] : [0]).map(n => K(g, n)).map(k => [k, { job: !!g.job, empty: g.state === 'soon' || lost.has(k), clean: washed.has(k) }]))), /* a game that isn't out has an empty case */ side: { id: g.id, at: side }, mode }); fitBar(); spotted();
 }
 /** cases sliding past each other */
 let slid = 0, sleeve = 0; const shuffle = () => { const t = performance.now(); if (t - slid < 80) return; slid = t; sleeve = (sleeve + 1 + (Math.random() * 2 | 0)) % 3; Sound.play('shuffle-' + (sleeve + 1), .28 + Math.random() * .05); };
@@ -73,7 +73,7 @@ function arrange(games) {
 function reorder({ ids, id }) { let k = 0; const mine = new Set(ids); ids = S.all.map(g => mine.has(g.id) ? ids[k++] : g.id); /* a tab shows some of them: those change places, the rest stay */ try { localStorage.setItem('order', JSON.stringify(ids)); } catch { } S = show(arrange(S.all)); turned = false; sel = S.games.findIndex(g => g.id === id); draw(); }
 /** games, tools, or everything */
 let tab = 'all';
-/* a case with two games: which of its discs is in front */ let side = 0; const facing = g => side && g?.second ? { ...g, sub: g.second.name, color: g.second.color || g.color, disc: g.second.disc, theme: g.second.theme, manual: g.second.manual, paper: g.second.paper } : g?.booklet?.color ? { ...g, color: g.booklet.color } : g, flipDisc = byHand => { if (going || mode !== 'open' || !G().second) return; side = side ? 0 : 1; if (!byHand) Sound.play('shuffle-1', .4); setTimeout(() => Sound.play('case-open', .16), byHand ? 160 : 420); draw(); };
+/* a case with two games: which of its discs is in front */ let side = 0; /* a disc's own name: the game's, and the second disc in a case has :2 behind it */ const K = (g, n = side) => n && g?.second ? g.id + ':2' : g?.id, whose = k => S.all.find(g => g.id === String(k).split(':')[0]), halfOf = k => String(k).endsWith(':2') ? 1 : 0; const facing = g => side && g?.second ? { ...g, sub: g.second.name, color: g.second.color || g.color, disc: g.second.disc, theme: g.second.theme, manual: g.second.manual, paper: g.second.paper } : g?.booklet?.color ? { ...g, color: g.booklet.color } : g, flipDisc = byHand => { if (going || mode !== 'open' || !G().second) return; side = side ? 0 : 1; if (!byHand) Sound.play('shuffle-1', .4); setTimeout(() => Sound.play('case-open', .16), byHand ? 160 : 420); draw(); };
 function show(all) { const l = all.filter(g => tab === 'all' || g.kind === tab); return { ...S, all, games: l.length ? l : all }; } // a set that isn't on show stands on the shelf at the back
 function toTab(t) { if (going || !S || t === tab) return; const id = G()?.id; tab = t; S = show(S.all); mode = 'shelf'; turned = false; sel = Math.max(0, S.games.findIndex(g => g.id === id)); Sound.play('press', .35); draw(); }
 function nudge(d) { const ids = S.games.map(g => g.id), id = ids[sel], to = sel + d; if (to < 0 || to >= ids.length) return; ids.splice(sel, 1); ids.splice(to, 0, id); reorder({ ids, id }); }
@@ -84,10 +84,10 @@ function touch(h) {
   if (h?.act === 'body') return; if (mode === 'open' && !going && (h?.act === 'shelved' || h && 'i' in h && h.i !== sel && h.act !== 'disc')) return go('shelf'); // with a case open, a click anywhere beside it closes it
   if (h?.act === 'shelved') { const g = S.all.find(g => g.id === h.id); if (!going && g) { toTab(g.kind); pick(S.games.indexOf(g)); } return; }
   if (h?.act === 'github' && !going) return page(S.games[h.i].github);
-  if (going) return; if (['power', 'eject', 'start'].includes(h?.act)) return press(h.act); if (h?.act === 'disc' && deck.disc === S.games[h.i].id && deck.open) return unload(h.i);
+  if (going) return; if (['power', 'eject', 'start'].includes(h?.act)) return press(h.act); if (h?.act === 'disc' && !h.leaf && deck.disc === K(S.games[h.i], h.side || 0) && deck.open) return unload(h.i);
   if (mode === 'disc') { if (h?.act !== 'disc') go('open'); return; } if (!h) return mode === 'open' ? go('shelf') : undefined;
   if (mode === 'shelf') { if (h.i !== sel) return pick(h.i); if (h.act === 'back') { turned = false; return draw(); } return go('open'); }
-  if (h.act === 'manual' && G().manual.length) book.open(facing(G())); else if (h.act === 'disc' && G().second) return; else if (h.act === 'disc') go('disc'); else if (h.act === 'back') go('shelf');
+  if (h.act === 'manual' && G().manual.length) book.open(facing(G())); else if (h.act === 'disc' && h.leaf && (!h.hub /* only the middle: the rest of it turns the page when you drag it, and a click there does nothing, the owner's wish */ || G().state === 'soon' || lost.has(K(G())) || deck.disc === K(G()))) return; /* an empty seat */ else if (h.act === 'disc') go('disc'); else if (h.act === 'back') go('shelf');
 }
 /** the player: Power, Open and Play. Pulling a disc switches it on and opens it by itself */
 const say = (t, ms = 2200) => { note = t; draw(); clearTimeout(say.t); say.t = setTimeout(() => { note = ''; draw(); }, ms); };
@@ -95,14 +95,14 @@ const drawer = open => { if (deck.open === open) return; deck.open = open; if (s
 function press(a) {
   if (going || !S) return; shelf?.press(a); if (a !== 'power' || deck.on) Sound.play('press', .5); /* the start-up sound begins with its own click */ note = ''; clearTimeout(shutting);
   if (a === 'power') { deck.on = !deck.on; if (!deck.on) { drawer(false); keep = false; } }
-  if (a === 'eject') { deck.on = true; drawer(!deck.open); keep = deck.open; if (deck.open && deck.disc && !S.games.some(g => g.id === deck.disc)) toTab('all'); }
-  if (a === 'start') { deck.on = true; if (deck.disc) launcher.wide?.(); keep = false; if (!shelf || shelf.laid()) drawer(false); else shutting = setTimeout(() => { drawer(false); draw(); }, 1100); /* pressed while the disc is still on its way: it gets there first */ const g = S.all.find(g => g.id === deck.disc); if (g) return void enter(g); return say('No disc'); }
+  if (a === 'eject') { deck.on = true; drawer(!deck.open); keep = deck.open; if (deck.open && deck.disc && !S.games.some(g => g.id === whose(deck.disc)?.id)) toTab('all'); }
+  if (a === 'start') { deck.on = true; if (deck.disc) launcher.wide?.(); keep = false; if (!shelf || shelf.laid()) drawer(false); else shutting = setTimeout(() => { drawer(false); draw(); }, 1100); /* pressed while the disc is still on its way: it gets there first */ const g = whose(deck.disc); if (g) return void enter(g); return say('No disc'); }
   draw();
 }
 /* a drawer that opened by itself shuts by itself. One you opened with the button stays open until you close it */
 let shutting = 0, keep = false; const tidy = ms => { if (keep || !deck.open) return; clearTimeout(shutting); shutting = setTimeout(() => { drawer(false); draw(); }, ms); };
 /** a disc is being pulled out of its case, your hand or the drawer */
-function pull(id) { clearTimeout(shutting); note = ''; const i = S.games.findIndex(g => g.id === id); if (deck.disc !== id) Sound.play('disc-out', .6); else deck.disc = ''; /* another disc in there stays until this one takes its place */ deck.on = true; drawer(true); if (i >= 0) { /* its case opens, so there is somewhere to put it back */ if (mode === 'shelf' || i !== sel) Sound.play('case-open', .28); sel = i; turned = false; mode = 'disc'; } draw(); }
+function pull(id) { clearTimeout(shutting); note = ''; const i = S.games.findIndex(g => g.id === whose(id)?.id); if (deck.disc !== id) Sound.play('disc-out', .6); else deck.disc = ''; /* another disc in there stays until this one takes its place */ deck.on = true; drawer(true); if (i >= 0) { /* its case opens, so there is somewhere to put it back */ if (mode === 'shelf' || i !== sel) Sound.play('case-open', .28); sel = i; side = halfOf(id); turned = false; mode = 'disc'; } draw(); }
 /** discs lying on the floor. Their cases stay empty until the page is loaded again */
 const lost = new Set();
 /** a disc lands on the tray. One that was in there and never got played is thrown out; one that was played goes back in its case */
@@ -110,20 +110,20 @@ function seat(id) { const old = deck.disc; if (old && old !== id && old !== deck
 /** it lands somewhere out of sight. Now and then it hits something */
 const HITS = ['cat', 'dishes']; /* the owner's order: the first disc off the counter gets the cat, the second one breaks something, the rest just land. Loading the page again starts over */ let fallen = 0;
 function crash() { Sound.play('disc-drop', .7); const hit = HITS[fallen++]; if (hit) setTimeout(() => Sound.play(hit, .75), 820); }
-function drop({ id, home, back, thrown }) { if (back) { mode = 'open'; Sound.play('disc-out', .3); tidy(700); } if (thrown) { lost.add(id); if (G()?.id === id && G().theme) { Sound.cut(); Sound.play('scratch', .28); } crash(); if (mode === 'disc') mode = 'open'; tidy(900); } if (home) { seat(id); Sound.play('disc-out', .3); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); keep = false; draw(); }, 1300); /* first it has to lie still in the drawer */ } draw(); }
+function drop({ id, home, back, thrown }) { if (back) { mode = 'open'; Sound.play('disc-out', .3); tidy(700); } if (thrown) { lost.add(id); if (K(G()) === id && facing(G()).theme) { Sound.cut(); Sound.play('scratch', .28); } crash(); if (mode === 'disc') mode = 'open'; tidy(900); } if (home) { seat(id); Sound.play('disc-out', .3); if (mode === 'disc') mode = 'open'; shutting = setTimeout(() => { drawer(false); keep = false; draw(); }, 1300); /* first it has to lie still in the drawer */ } draw(); }
 /** a click on the disc in the open drawer puts it back in its case */
-function unload(i) { clearTimeout(shutting); deck.disc = ''; Sound.play('disc-out', .5); sel = i; mode = 'open'; draw(); }
+function unload(i) { clearTimeout(shutting); side = halfOf(deck.disc); deck.disc = ''; Sound.play('disc-out', .5); sel = i; mode = 'open'; draw(); }
 /** everything in one go, for the keyboard: case open, disc in, play */
 async function play(g) {
-  if (going || !S) return; if (!lost.has(g.id)) launcher.wide?.(); if (!shelf || g.running) { deck.disc = g.id; deck.on = true; return enter(g, true); }
-  if (lost.has(g.id)) { mode = 'open'; return say('No disc'); }
-  if (deck.disc !== g.id) { going = true; try { if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(500); } deck.on = true; drawer(true); mode = 'disc'; Sound.play('disc-out', .6); draw(); await wait(950); seat(g.id); mode = 'open'; draw(); await wait(1200); } finally { going = false; } }
+  if (going || !S) return; const k = K(g); if (!lost.has(k)) launcher.wide?.(); if (!shelf || g.running) { deck.disc = k; deck.on = true; return enter(g, true); }
+  if (lost.has(k)) { mode = 'open'; return say('No disc'); }
+  if (deck.disc !== k) { going = true; try { if (mode === 'shelf') { Sound.play('case-open', .28); mode = 'open'; draw(); await wait(500); } deck.on = true; drawer(true); mode = 'disc'; Sound.play('disc-out', .6); draw(); await wait(950); seat(k); mode = 'open'; draw(); await wait(1200); } finally { going = false; } }
   if (deck.open) { drawer(false); draw(); await wait(900); } return enter(g, true);
 }
 /** a disc gets cleaned the old way: spit on it, wipe it off. The Clean button does it while you look at the shiny side, and so does an update */
 /** discs cleaned since the page was loaded: their picture shows on the shiny side and their Clean button is gone. A refresh starts over, like the discs on the floor */
-const washed = new Set(), wash = g => washed.add(g.id); try { localStorage.removeItem('washed'); } catch { }
-const canClean = g => !!shelf && g.state !== 'soon' && !lost.has(g.id) && deck.disc !== g.id;
+const washed = new Set(), wash = g => washed.add(K(g)); try { localStorage.removeItem('washed'); } catch { }
+const canClean = g => !!shelf && g.state !== 'soon' && !lost.has(K(g)) && deck.disc !== K(g);
 async function clean(g) {
   if (going || !S || !canClean(g)) return; const from = mode, hand = mode === 'disc'; going = 'clean'; Sound.duck(true); turned = false; /* the player's drawer stays as it is */
   try {
@@ -136,10 +136,10 @@ let busyAt = 0; const updating = new Set(); for (const e of ['pointerdown', 'key
 function washes() { for (const g of S.games) { if (!g.job || !g.installed) { updating.delete(g.id); continue; } if (updating.has(g.id)) continue; updating.add(g.id); if (going || mode !== 'shelf' || box.open || book.on() || document.hidden || performance.now() - busyAt < 2500 && G() !== g) continue; pick(S.games.indexOf(g)); clean(g); } }
 /** Play is pressed: the camera flies into the player, and the project loads behind the falling code until it's ready */
 async function enter(g, sure) {
-  if (going) return; if (g.running) return launcher.do('play', g.id); if (g.job) return say('Still copying'); if (!WEB && g.state === 'new') { launcher.do('install', g.id); return say('Installing'); } if (!sure && !WEB && g.state === 'update' && !S.set.auto) return news(g);
-  going = true; deck.played = g.id; if (WEB) launcher.warm(g); draw();
+  const k = whose(deck.disc) === g ? deck.disc : K(g); if (going) return; if (g.running) return launcher.do('play', k); if (g.job) return say('Still copying'); if (!WEB && g.state === 'new') { launcher.do('install', g.id); return say('Installing'); } if (!sure && !WEB && g.state === 'update' && !S.set.auto) return news(g);
+  going = true; deck.played = k; if (WEB) launcher.warm(g); draw();
   try {
-    if (!await launcher.do('fresh', g.id)) return; const id = g.id; if (!shelf) return void await launcher.do('play', id);
+    if (!await launcher.do('fresh', k)) return; const id = k; if (!shelf) return void await launcher.do('play', id);
     const ready = launcher.do('load', id); /* the game loads while the disc settles and the drawer shuts. Flying in any sooner, the tray would lie on top of the code */ const until = async (ok, ms) => { for (const t = performance.now(); !ok() && performance.now() - t < ms;) await wait(30); };
     await until(shelf.laid, 2000); clearTimeout(shutting); drawer(false); draw(); await until(shelf.shut, 2500); const t0 = performance.now(); let deep; const inside = new Promise(r => deep = r); setTimeout(deep, 6000);
     document.documentElement.classList.add('dive'); /* the chain, the logo and the tabs lie on top of the room: they slide up under the top border before the camera flies in */ shelf.enter([{ at: .1, f: () => Sound.play('load', .8) }, { at: .4, f: () => Rain.start(g.name, 'Loading') }, { at: 3.6, f: deep }]); await inside; await Promise.race([ready, wait(9000)]); if (window.__trip) window.__trip.push(performance.now() - t0); await launcher.do('show', id); await wait(500);
@@ -225,7 +225,7 @@ document.addEventListener('keydown', e => {
   if (mode === 'open' && k.toLowerCase() === 'm' && G().manual.length) return book.open(facing(G())); // for the keyboard: Enter goes step by step, M reads the manual, P does it all
   if (mode === 'disc' && (k === 'ArrowRight' || k === 'ArrowLeft')) { shelf?.flip(k === 'ArrowRight' ? 1 : -1); return e.preventDefault(); }
   if (mode === 'shelf' && k.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey) { turned = !turned; return draw(); }
-  if (k === 'Escape') { if (mode === 'disc') go('open'); else if (mode === 'open') go('shelf'); return; } if (mode === 'shelf' && (k === 'ArrowRight' || k === 'ArrowLeft')) { pick(sel + (k === 'ArrowRight' ? 1 : -1)); return e.preventDefault(); } if (k === 'Enter' && document.activeElement === $('#stage')) mode === 'shelf' ? go('open') : mode === 'open' && G().state !== 'soon' && !lost.has(G().id) && deck.disc !== G().id ? go('disc') : mode === 'disc' ? (pull(G().id), setTimeout(() => drop({ id: G().id, home: true }), 900)) : go('shelf');
+  if (k === 'Escape') { if (mode === 'disc') go('open'); else if (mode === 'open') go('shelf'); return; } if (mode === 'shelf' && (k === 'ArrowRight' || k === 'ArrowLeft')) { pick(sel + (k === 'ArrowRight' ? 1 : -1)); return e.preventDefault(); } if (k === 'Enter' && document.activeElement === $('#stage')) mode === 'shelf' ? go('open') : mode === 'open' && G().state !== 'soon' && !lost.has(K(G())) && deck.disc !== K(G()) ? go('disc') : mode === 'disc' ? (k0 => (pull(k0), setTimeout(() => drop({ id: k0, home: true }), 900)))(K(G())) : go('shelf');
 });
 if (shelf?.tilt) Tilt((x, y) => { if (!box.open && !give?.open && !going) shelf.tilt(x, y); });
 if (WEB && launcher.os) { $('#app').hidden = false; $('#app').textContent = 'Direct download'; $('#app').title = `${document.body.dataset.title} for ${launcher.os}`; }
