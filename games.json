@@ -23,9 +23,9 @@
      "bc-gun.jpg"
     ],
     "points": [
-     "Twelve maps and four ways to play",
+     "Twelve maps and five ways to play",
      "Three classes with six abilities",
-     "20 guns, with parts to unlock",
+     "20 guns, none simply better than another",
      "Alone with bots, or online with friends"
     ]
    },
@@ -36,7 +36,7 @@
      "text": [
       "Two squads of eight fight over the same ground. Nobody lasts long in the open, so move from cover to cover and push together.",
       "Bots fill every empty place, so you always have a full squad.",
-      "New here? Play Training from the menu. It takes you through all three classes and every ability in about six minutes."
+      "New here? Play Training from the menu. It takes you through all three classes and every ability in about six minutes. On the firing range you can try every gun and part."
      ]
     },
     {
@@ -85,7 +85,7 @@
      ]
     },
     {
-     "title": "Fighting", "pic": "draw-cb-fighting.png",
+     "title": "Fighting", "pic": "draw-cb-fighting-2.png",
      "keys": [
       [
        "Left mouse",
@@ -121,8 +121,9 @@
       ],
       [
        "H",
-       "Second grenade"
+       "Second grenade. You have one a life, either of the two"
       ],
+      ["C", "Plant or defuse the bomb (hold)"],
       [
        "T",
        "Melee. From behind, one hit is enough"
@@ -150,7 +151,7 @@
      ]
     },
     {
-     "title": "Four ways to play", "pic": "bc-old-souk-3.jpg", "look": "foot", "icons": ["ico-cb-crosshair-simple.svg", "ico-cb-flag-banner.svg", "ico-cb-arrows-merge.svg", "ico-cb-flag-pennant.svg"],
+     "title": "Five ways to play", "pic": "bc-old-souk-3.jpg", "look": "foot", "icons": ["ico-cb-crosshair-simple.svg", "ico-cb-flag-banner.svg", "ico-cb-arrows-merge.svg", "ico-cb-flag-pennant.svg", "ico-cb-bomb.svg"],
      "list": [
       [
        "Team Deathmatch",
@@ -167,7 +168,7 @@
       [
        "Holdout",
        "One point, two rounds. The longest hold wins. On medium maps."
-      ]
+      ], ["Sabotage", "Plant the bomb at A or B, or stop them. One life a round. On medium maps."]
      ]
     },
     {
