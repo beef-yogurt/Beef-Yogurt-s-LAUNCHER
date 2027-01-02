@@ -687,6 +687,70 @@
    }
   },
   {
+   "id": "clockwork",
+   "voice": "radio",
+   "take": 1,
+   "name": "Clockwork: Global Offensive",
+   "made": "January 2, 2027",
+   "art": "cgo-cover.jpg",
+   "sticker": "coming-soon-sticker.png",
+   "stuck": "left",
+   "logo": "cgo-logo.png",
+   "line": "clockwork-line.png",
+   "type": "condensed",
+   "paper": "watch",
+   "color": "#b8500c",
+   "back": {
+    "title": "Stop. Aim. Fire.",
+    "text": "A first-person shooter about clean movement and sharp aim. Still being made.",
+    "pics": [
+     "cgo-garden.jpg",
+     "cgo-warehouse.jpg",
+     "cgo-night.jpg"
+    ],
+    "points": [
+     "Two rifles, three pistols and a scoped rifle",
+     "Every gun kicks in its own way",
+     "One yard by day, indoors and at night"
+    ]
+   },
+   "manual": [
+    {
+     "title": "Stop, then shoot",
+     "pic": "cgo-rifle.jpg",
+     "look": "foot",
+     "text": ["Running ruins your aim. Tap the key for the other direction and you stop almost at once, ready to fire.", "Walk to stay quiet, crouch to hold steady, and jump and crouch together to get onto boxes."]
+    },
+    {
+     "title": "Know your gun",
+     "pic": "cgo-yard.jpg",
+     "look": "wide",
+     "at": "50% 60%",
+     "list": [
+      ["Rifles", "VK-7 Harrow and MR-4 Lattice. Learn how they climb."],
+      ["Pistols", "HC-50 Anvil, P-20 Pike and S-45 Hush."],
+      ["Scoped rifle", "LR-338 Meridian, for the long view."],
+      ["Your hands", "Swap the gun to your other side to see round a corner."]
+     ]
+    },
+    {
+     "title": "Three looks",
+     "maps": [
+      ["Sunny garden", "cgo-garden.jpg"],
+      ["Sunlit warehouse", "cgo-warehouse.jpg"],
+      ["Night street", "cgo-night.jpg"]
+     ]
+    },
+    {
+     "title": "Coming soon",
+     "pic": "cgo-gate.jpg",
+     "look": "snap",
+     "at": "50% 60%",
+     "text": ["Clockwork: Global Offensive is still being made, so you can't play it yet. There's no disc in the case until it's ready.", "Things in here can still change."]
+    }
+   ]
+  },
+  {
      "id": "zero-margin",
      "from": "https://beef-yogurt.github.io/Beef-Yogurt-s-LAUNCHER/play/zero-margin",
      "github": "beef-yogurt/Zero-Margin",

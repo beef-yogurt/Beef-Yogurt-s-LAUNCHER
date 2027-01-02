@@ -49,7 +49,7 @@ function draw() {
 }
 /** cases sliding past each other */
 let slid = 0, sleeve = 0; const shuffle = () => { const t = performance.now(); if (t - slid < 80) return; slid = t; sleeve = (sleeve + 1 + (Math.random() * 2 | 0)) % 3; Sound.play('shuffle-' + (sleeve + 1), .28 + Math.random() * .05); };
-/* the lettering of the manuals, ready before one is opened */ setTimeout(() => ['Field', 'Arcade', 'Marker', 'Typewriter', 'Club', 'Chess', 'Garage'].forEach(f => document.fonts?.load(`40px ${f}`).catch(() => { })), 3000);
+/* the lettering of the manuals, ready before one is opened */ setTimeout(() => ['Field', 'Arcade', 'Marker', 'Typewriter', 'Club', 'Chess', 'Garage', 'Clock'].forEach(f => document.fonts?.load(`40px ${f}`).catch(() => { })), 3000);
 const page = repo => open('https://github.com/' + repo, '_blank', 'noopener');
 /** GitHub: the page of the project in front, or the launcher's own */
 function hubIt() {
